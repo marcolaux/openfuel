@@ -24,7 +24,7 @@ INLINE_CODE_RE = re.compile(r'`([^`\n]+)`')
 BOLD_RE = re.compile(r'\*\*([^*]+)\*\*')
 ITALIC_RE = re.compile(r'(?<!\*)\*([^*\n]+)\*(?!\*)')
 MD_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)\s]+)\)')
-HTML_ATTR_RE = re.compile(r'<(?:a|img|link|script)\b[^>]*?\b(?:href|src)="([^"]+)"')
+HTML_ATTR_RE = re.compile(r'<(?:a|img|link|script|source|video)\b[^>]*?\b(?:href|src|poster)="([^"]+)"')
 HTML_ID_RE = re.compile(r'\bid="([^"]+)"')
 
 MONTHS = ('', 'January', 'February', 'March', 'April', 'May', 'June',

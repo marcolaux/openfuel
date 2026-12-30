@@ -2754,6 +2754,74 @@ td strong {
   to { transform: scaleX(1); }
 }
 
+/* ── Release trailer ─────────────────────────────────────────────────────── */
+.trailer-stage {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  /* the whole picture fits below the menu bar, in a low window too */
+  max-width: max(20rem, calc((100vh - 7.5rem) * 16 / 9));
+}
+
+.trailer-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-overlay);
+  border: 1px solid var(--hairline);
+  background: #000000;
+}
+
+.trailer-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.trailer-play {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.6rem, 3.4vw, 2.6rem);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 12, 16, 0.72);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.trailer-play[hidden] {
+  display: none;
+}
+
+.trailer-play:hover {
+  background: rgba(10, 12, 16, 0.9);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.trailer-play svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+@media (max-width: 40rem) {
+  .trailer-play {
+    bottom: 0.4rem;
+    min-height: 2.1rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* ── Asymmetric World Lead Showcase + 3-Card Feature Row ────────────────── */
 .world-feature-lead {
   margin-top: clamp(2rem, 4vw, 3rem);

@@ -54,10 +54,12 @@
           game playable in the long run as one of its goals.
         </p>
         <p class="hero-subnote">
-          Contains no game files; you bring your own installed PC copy. Version 1.0 for PS Vita is nearly ready.
+          <a class="text-link" href="https://github.com/marcolaux/openfuel/releases" rel="noopener">Version 1.0 for PS Vita</a>
+          is out. It contains no game files; you bring your own installed PC copy.
         </p>
         <div class="cta">
           <a class="btn btn-primary" href="install.html">Installing on a Vita</a>
+          <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
           <a class="btn btn-ghost" href="history.html">Read the Devlog</a>
           <a class="btn btn-ghost" href="journey.html">How it was made</a>
           <a class="btn btn-ghost" href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
@@ -106,6 +108,40 @@
             <div class="hero-slider-bar">
               <p class="hero-slider-caption" data-slider-caption>Cross-country quad race through the desert under a low sun.</p>
               <div class="hero-slider-dots" data-slider-dots role="tablist" aria-label="Choose slide"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release trailer: site/trailer.mp4, loaded only when somebody plays it -->
+    <section class="chapter" id="trailer">
+      <hr class="rule">
+      <div class="chapter-body">
+        <div class="wrap chapter-head" data-reveal>
+          <div class="chapter-left">
+            <h2 class="chapter-title">Trailer</h2>
+          </div>
+          <div class="chapter-right">
+            <p class="chapter-lede">
+              Races, weather and menus of version 1.0 in one minute, recorded in the Vita3K emulator. The music is
+              <em>Motor</em>, one of the race tracks written for OpenFUEL.
+            </p>
+          </div>
+        </div>
+
+        <div class="wrap-wide trailer-stage" data-reveal>
+          <div class="stage-well">
+            <div class="grain-wash" aria-hidden="true"></div>
+            <div class="trailer-frame" data-trailer>
+              <video controls playsinline preload="none" width="1920" height="1080" poster="../docs/images/trailer.jpg" aria-label="OpenFUEL 1.0 release trailer, 58 seconds, music without speech">
+                <source src="trailer.mp4" type="video/mp4">
+                <a href="trailer.mp4">Download the trailer (MP4, 20 MB)</a>
+              </video>
+              <button type="button" class="trailer-play" data-trailer-play hidden>
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8v12.4a.8.8 0 0 0 1.22.68l9.9-6.2a.8.8 0 0 0 0-1.36l-9.9-6.2A.8.8 0 0 0 6 3.8Z"/></svg>
+                Play trailer
+              </button>
             </div>
           </div>
         </div>
@@ -521,7 +557,7 @@
       </div>
       <div class="foot-bottom">
         <span>MIT code &amp; prose &middot; LGPL 2.1+ FFmpeg &middot; CC0 procedural music</span>
-        <span>Measured on a PS Vita (PCH-2000) &middot; Screenshots from Vita3K</span>
+        <span>Measured on a PS Vita (PCH-2000) &middot; Screenshots and trailer from Vita3K</span>
       </div>
     </div>
   </footer>

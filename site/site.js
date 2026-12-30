@@ -241,6 +241,40 @@
     restartAuto();
   });
 
+  // 3a. Release trailer: one button on the poster, the browser's own controls once it plays; links to #trailer start it too
+  document.querySelectorAll('[data-trailer]').forEach(function (frame) {
+    var video = frame.querySelector('video');
+    var button = frame.querySelector('[data-trailer-play]');
+    if (!video || !button || !video.play) return;
+
+    video.controls = false;
+    button.hidden = false;
+
+    function start() {
+      button.hidden = true;
+      video.controls = true;
+      frame.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      var started = video.play();
+      if (started && started.catch) started.catch(function () { /* the controls are there to try again */ });
+    }
+
+    button.addEventListener('click', function () {
+      start();
+      video.focus({ preventScroll: true });
+    });
+    video.addEventListener('click', function () {
+      if (!button.hidden) start();
+    });
+    if (frame.closest('#trailer')) {
+      document.querySelectorAll('a[href="#trailer"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          start();
+        });
+      });
+    }
+  });
+
   // 3b. Stage scene switchers (tabs + thumbnail filmstrip synced together, with ArrowLeft / ArrowRight navigation)
   var switchers = document.querySelectorAll('[data-scene-group]');
   switchers.forEach(function (group) {
