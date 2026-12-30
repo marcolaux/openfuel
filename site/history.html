@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog — OpenFUEL</title>
+  <meta name="description" content="OpenFUEL development log: engine progress, PlayStation Vita hardware passes, memory and streaming fixes, and multi-platform updates.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/atom+xml" title="OpenFUEL Devlog" href="feed.xml">
+</head>
+<body class="has-sky" data-sky-range="sub">
+  <div class="sky-fallback" aria-hidden="true"></div>
+  <canvas id="fuel-world-canvas" class="sky-backdrop" aria-hidden="true"></canvas>
+  <div class="sky-veil" aria-hidden="true"></div>
+
+  <header class="site-nav-bar">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="19.5" cy="8.5" r="3.2"/>
+            <path d="M2.5 19.5L9.5 10.5L15 16.5L18.8 12.5L25.5 19.5H2.5Z"/>
+            <path d="M11.5 24.5L14 19.5L16.5 24.5" opacity="0.72"/>
+          </svg>
+        </span>
+        <span>OpenFUEL</span>
+      </a>
+      <nav class="nav-links" id="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="history.html" aria-current="page">Devlog</a>
+        <a href="journey.html">How it was made</a>
+        <a href="install.html">Installing</a>
+        <a href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="scheme-btn" data-scheme-toggle>Light</button>
+        <a class="btn btn-primary nav-cta" href="install.html">Installing</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="devlog-masthead">
+      <div class="wrap devlog-masthead-inner">
+        <div class="devlog-masthead-copy">
+          <h1 class="devlog-title">Devlog</h1>
+          <p class="lede">
+            Ongoing dispatches from the OpenFUEL engine, PlayStation Vita hardware runs, audio and build tools.
+          </p>
+          <p class="meta-line">
+          <!-- BEGIN HISTORY_SUMMARY -->
+          Latest entry: <time datetime="2026-12-30">30 December 2026</time> &middot; 19 entries recorded
+          <!-- END HISTORY_SUMMARY -->
+          </p>
+        </div>
+        <div class="devlog-masthead-actions">
+          <a class="btn btn-ghost" href="feed.xml">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+            </svg>
+            <span>Subscribe via Atom</span>
+          </a>
+          <a class="btn btn-ghost" href="journey.html">Origin story (20&ndash;28 Dec)</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section class="wrap devlog-body">
+      <div class="filter-bar devlog-filters" role="toolbar" aria-label="Filter devlog entries by topic">
+          <!-- BEGIN HISTORY_FILTERS -->
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All entries <span class="chip-count">19</span></button>
+          <button type="button" class="filter-chip" data-filter="audio-films" aria-pressed="false">Audio &amp; Films <span class="chip-count">3</span></button>
+          <button type="button" class="filter-chip" data-filter="console-speed" aria-pressed="false">Console &amp; Speed <span class="chip-count">10</span></button>
+          <button type="button" class="filter-chip" data-filter="performance" aria-pressed="false">Performance <span class="chip-count">2</span></button>
+          <button type="button" class="filter-chip" data-filter="build-tools" aria-pressed="false">Build &amp; Tools <span class="chip-count">2</span></button>
+          <button type="button" class="filter-chip" data-filter="project" aria-pressed="false">Project <span class="chip-count">1</span></button>
+          <button type="button" class="filter-chip" data-filter="memory-streaming" aria-pressed="false">Memory &amp; Streaming <span class="chip-count">1</span></button>
+          <!-- END HISTORY_FILTERS -->
+      </div>
+
+      <div class="devlog-timeline">
+        <!-- BEGIN HISTORY_POSTS -->
+        <article class="log-entry devlog-entry is-latest" id="2026-12-30-music-loudness" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                <span class="devlog-latest-pill">Latest</span>
+              </div>
+              <a class="log-anchor" href="#2026-12-30-music-loudness" aria-label="Permalink to The procedural music is as loud as the game&#x27;s own">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-music-loudness">The procedural music is as loud as the game&#x27;s own</a></h2>
+              <p>Played on the console, the music written for this port was far too quiet beside the original. In a race it was about 10 decibels below the game&#x27;s own tracks, in free ride about 1.5 below.</p>
+            <ul><li><strong>Races</strong> are now about 9 decibels louder and within 1.5 of the original&#x27;s average.</li><li><strong>Free ride</strong> is about 3 decibels louder, a little above the average of the original, whose loud passages lie there.</li><li><strong>It still breathes:</strong> calm and hectic parts are about as far apart as before. The drums&#x27; highest peaks are turned down 4 milliseconds before they are heard, so nothing is cut off.</li></ul>
+            <p>The numbers were measured on a computer with the code of the game. On a PS Vita it was played the same day and judged by ear: all is well.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-radio-voices-removed" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-radio-voices-removed" aria-label="Permalink to The option for radio voices is gone">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-radio-voices-removed">The option for radio voices is gone</a></h2>
+              <p>Playing the game on the console brought up Spanish voices that nobody could explain. They came from the port&#x27;s own option RADIO VOICES, off by default, which played recordings from the PC game&#x27;s <code>MUSIC/DIALOG</code> folder. These turned out to be dialogue of an earlier game of the studio, not messages of FUEL, and FUEL itself never plays them. The option and its menu row are removed. Saves stay as they are, and the folder is no longer needed (about 50 MB).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-final-build-hour" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-final-build-hour" aria-label="Permalink to An hour on the console without a restart">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-final-build-hour">An hour on the console without a restart</a></h2>
+              <p>The build before the two sound changes above ran on a PS Vita for 58 minutes without a new start: 16 career races, two of them in Performance, and time in the free ride at three camps.</p>
+            <ul><li>It did not crash or run out of memory, and the music had no gaps.</li><li><strong>The last races ran like the first:</strong> race 5 at 29.9 pictures a second both times, race 2 at 29.6 and 29.5.</li><li><strong>Still there:</strong> a few single pictures took longer, the longest 0.1 seconds. For one of them the cause is known, the first rain or snow, see the next entry. The others are not explained yet.</li><li>A session of many hours has not been tried.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-signs-and-rain" data-category="performance">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Performance</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-signs-and-rain" aria-label="Permalink to One short stutter gone, another only partly">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-signs-and-rain">One short stutter gone, another only partly</a></h2>
+              <p>All 72 career races were measured on the console. In a few of them, single pictures took much longer than the rest. Two causes were found.</p>
+            <ul><li><strong>Signs of far gates</strong>: once a second the game worked out the exact ground below every checkpoint sign of the race, even kilometres away. That took up to 0.07 seconds. Far signs now use a simpler height until you come closer.</li><li><strong>First rain or snow</strong>: the drops and flakes were made in one go when it first rained or snowed, which took up to 0.06 seconds. They are now made in small steps, as long as the graphics memory has room for them.</li></ul>
+            <p>Measured on the console later that day: the signs are gone from the long pictures, and the longest in race 22 is 0.05 seconds instead of 0.07. The rain is only partly solved. After a fresh start the longest picture of race 28 is 0.05 seconds instead of 0.08, but in a longer session, with less memory free, the picture can still stop once for about 0.06 seconds.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-all-72-races" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-all-72-races" aria-label="Permalink to All 72 career races driven on the console">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-all-72-races">All 72 career races driven on the console</a></h2>
+              <p>Last night a PS Vita drove every career race by itself, the first 90 seconds of each, in Quality, the default. On average they ran at 29.8 pictures a second, and 99.1 % of the pictures came on time. No race crashed or ran out of memory.</p>
+            <ul><li><strong>The slowest races</strong> are 3 and 60, with 29.3 pictures a second and 95 to 96 % on time. No race is below 95 %.</li><li><strong>The slowest second</strong> of a race has 28.7 pictures in the middle race. In 59 of the 72 races it has 27 or more.</li><li><strong>In six races</strong> one second had fewer than 25 pictures. In races 3, 29 and 60 the graphics chip is at its limit. In races 36, 61 and 68 it was the short film while the vehicle is put back on the track.</li><li><strong>Two stops</strong> of about 0.15 seconds were found in races 5 and 13, where a large camp comes near.</li></ul>
+            <p>The film and the stop near a camp have been repaired since, as the entries below tell. These numbers are from before that. Driven again on the console later that day, races 36 and 61 play the film and races 5 and 13 pass the camp without a stop.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-tidy-and-licences" data-category="build-tools">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Build &amp; Tools</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-tidy-and-licences" aria-label="Permalink to Tidied up for the release, with every licence in the package">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-tidy-and-licences">Tidied up for the release, with every licence in the package</a></h2>
+              <p>Before the first release the code was gone through once more, and the package now says what is in it.</p>
+            <ul><li>About 1,000 lines that nothing used any more are gone: functions, constants and four switches of dropped experiments. The game looks and plays the same.</li><li><code>NOTICE</code> names every library linked into the program and the six CC0 sample sets behind the new music. The licence texts are in <code>licenses/</code> and inside the VPK.</li><li>The release script refuses a package that lacks one of these texts.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-camp-slices" data-category="performance">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Performance</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-camp-slices" aria-label="Permalink to No more stop when a camp comes near">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-camp-slices">No more stop when a camp comes near</a></h2>
+              <p>When you drove towards a camp, the picture could stop for about 0.15 seconds while the camp was given to the graphics chip. On the console this was seen in Career Races 5 and 13.</p>
+            <ul><li>The work is now cut into small pieces, one a picture, and part of it moved to the thread that reads the camp from the memory card.</li><li>In the emulator the longest piece takes 1.7 to 2.7 ms instead of 32 to 48. The camp is there a little sooner than before and looks the same.</li></ul>
+            <p>On the console, measured later that day, the longest single picture is now 59 ms in race 5 and 53 ms in race 13, instead of 162 and 151.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-way-back-film" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-way-back-film" aria-label="Permalink to Getting back on the track without a stutter">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-way-back-film">Getting back on the track without a stutter</a></h2>
+              <p>In race 36 the console once took 0.15 seconds for a single picture. The tornado passing by looked guilty, but it was the short film that covers the picture while the vehicle is put back on the track.</p>
+            <ul><li><strong>The cause</strong>: the black sheet of that film has a soft shadow made of 18 layers, and for a few pictures all of them lie over the whole screen. Each was drawn with the full lighting of the world, only to come out black.</li><li><strong>The change</strong>: sheet and shadow are now drawn as plain black. The film looks the same. On the console, measured on 30 December, the longest picture while it plays takes 48 ms in race 36 instead of 150, and 42 ms in race 61 instead of 117.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-openfuel-rename" data-category="project">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Project</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-openfuel-rename" aria-label="Permalink to Renamed to OpenFUEL and linked the GitHub repository">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-openfuel-rename">Renamed to OpenFUEL and linked the GitHub repository</a></h2>
+              <p>Adopted <strong>OpenFUEL</strong> (<code>openfuel</code>) as the project name to reflect the broader multi-platform plan beyond PlayStation Vita — targeting <strong>Windows, Linux, macOS</strong> and potentially <strong>Nintendo 3DS</strong> after the Vita 1.0 release.</p>
+            <ul><li>Public repository at <a href="https://github.com/marcolaux/openfuel">github.com/marcolaux/openfuel</a>.</li><li>The files to download for the PlayStation Vita are called <code>openfuel-vita-1.0.vpk</code> and <code>openfuel-vita-1.0-with-music.vpk</code>. The name under the icon stays FUEL.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-foam-and-numbers" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-foam-and-numbers" aria-label="Permalink to Foam at the lakes, a calm sun, and new numbers from the console">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-foam-and-numbers">Foam at the lakes, a calm sun, and new numbers from the console</a></h2>
+              <p>Measured on a PS Vita in Quality, with nothing late or missing: race 20 now averages 29.6 to 29.7 pictures a second, its slowest whole second 25.5 to 26.0; race 57 averages 29.9 with 28.5 in the slowest second, race 3 29.5 to 29.6 with 24.2 to 24.5.</p>
+            <ul><li><strong>The ground under the lakes</strong>, no longer drawn, saves 1.5 ms of the graphics chip per picture in race 20 and about 2 ms at its bridge. In race 3 it brings nothing that can be shown.</li><li><strong>Smoke outside the picture and the faster smaller-of-two-numbers</strong> save 0.4 and 0.5 ms of the processor in race 3. Finding plants and ground without divisions brings nothing that can be shown; it stays, the picture is the same.</li><li><strong>Foam at the shores</strong> of the lakes is back in Performance and Quality. The opaque water had lost it. Its edge is harder than in the original. It takes about 1 ms of the graphics chip beside a shore and up to 2.8 ms with a whole lake in view.</li><li><strong>The sun behind camp smoke</strong> is no longer a hard yellow or magenta disc by day.</li><li><strong>The light of the sun</strong> no longer jumps between two states in the dark corners of the picture.</li><li><strong>Red flags before a low sun</strong> stay red. In a strong glow they had turned olive, seen on the console at the first camp at 21:00. The green ground there in the late afternoon is gone too.</li><li><strong>Mornings at Crater Lake</strong> were too golden: the glow took the sun for hidden, because the map it asked does not know the hollow the camp lies in. It asks the real ground now, and flags and trees there look as in the original again.</li><li><strong>A lesson:</strong> the emulator cannot read its own picture and guesses how bright it has to be, at Sand Dunes at dusk nearly twice too bright. The console&#x27;s picture there is close to the PC. Pictures are compared at the console&#x27;s brightness from now on.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-evening-build" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-evening-build" aria-label="Permalink to Measured on the console: what helped, what went back, and the ground under the lakes">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-evening-build">Measured on the console: what helped, what went back, and the ground under the lakes</a></h2>
+              <p>The last build drove 20 times through races 20, 57 and 3 on a PS Vita, with nothing late or missing. In Quality, race 57 averages 29.9 pictures a second, race 20 29.4 to 29.5 and race 3 29.5. The slowest whole second was 28.4 in race 57, 25.0 in race 20 and 24.4 in race 3. Two changes of the entry below brought nothing there and are off again: the smaller pieces of ground behind hills, and halls and containers as walls that hide things.</p>
+            <p>New since then, not measured on the console yet:</p>
+            <ul><li><strong>The ground under the lakes</strong> is no longer drawn. The water is opaque in Performance and Quality, but its bed was sent all the same: 19,000 to 24,000 of about 60,000 triangles of ground and water at the slowest place of race 20, counted on the Mac. Thin cracks between water tiles are nearly gone with it.</li><li><strong>Less work for the processor</strong> at the start of a race: smoke outside the picture is left out, taking the smaller of two numbers no longer goes through the C library, and plants and ground find their tiles without divisions.</li><li><strong>Heavy things far away</strong> (<code>objheavypx</code>) fade out once they cover only a few pixels; in race 20 these are scrap cars. On in Performance and Quality.</li><li><strong>Dust in the wind</strong> no longer ends in a straight line on the ground.</li><li><strong>Tyre tracks</strong> keep the shadow of the vehicle; before, they shone through it as a pale patch.</li><li><strong>Less green in the golden light</strong> of the late afternoon. At the first camp at 18:30 it had come out greener than in the original.</li><li><strong>Graphics: Quality or Performance</strong> is one option for the whole game now, races and free ride alike, with a note that explains both. Quality is the default.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-ground-gaps-unseen-work" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-ground-gaps-unseen-work" aria-label="Permalink to Gaps in the ground closed, and less work for what nobody sees">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-ground-gaps-unseen-work">Gaps in the ground closed, and less work for what nobody sees</a></h2>
+              <p>Where ground tiles of two sizes meet, a thin gap could let the sky or far ground show through, for example across a distant road. Tiles now hang a small wall from their edge, and a count from 124 cameras finds no gap pixel left. This is on in all three modes.</p>
+            <p>A search through everything that was drawn without being seen ended with these changes, all on in Performance and Quality:</p>
+            <ul><li><strong>Ground behind hills</strong> is looked for in smaller pieces: 3,000 to 8,400 triangles less a picture, counted on the Mac.</li><li><strong>Halls and containers</strong> hide what stands behind them too, not only the largest walls and decks. Objects behind great walls are left out like the ground; that saves about 1 ms of the graphics chip in race 20 on the console.</li><li><strong>The golden glow</strong> skips its work where it would add nothing, for example when driving away from the sun: 41 % of the glow pictures of race 20 in the emulator.</li><li><strong>Small repeated objects</strong> such as trees and tyres lie in video memory: up to 5.9 MiB more main memory free in the emulator.</li></ul>
+            <p>Except where the console is named, these are counts from the emulator or the Mac. The console runs are under way.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-detail-follows-load" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-detail-follows-load" aria-label="Permalink to Detail of far objects follows the load, and a lighter shadow for the player&#x27;s vehicle">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-detail-follows-load">Detail of far objects follows the load, and a lighter shadow for the player&#x27;s vehicle</a></h2>
+              <p>Far objects carry up to several simpler versions of themselves in the game&#x27;s own data. When they are used now depends on how hard the graphics chip has to work:</p>
+            <ul><li><strong>Detail by load (<code>objauto</code>):</strong> the simpler versions start at 50 % of the original&#x27;s distances. When the picture has had to be drawn smaller for about ten seconds they slide to 35 %, over eight seconds, so objects change one after the other. A step to 25 % was tried and taken out again: a hall beside the road lost its windows. On in Performance and Quality; replayed on 13 recorded console races, not yet driven on the console.</li><li><strong>Shadow of the player&#x27;s vehicle (<code>carcaster</code>):</strong> it is cast from a simpler version, 2,200 triangles instead of 5,000 to 8,000, with 630 KiB less memory on average. On in Performance and Quality, not yet measured on the console.</li><li><strong>Heavy things far away (<code>objheavypx</code>):</strong> a new switch, off for now, fades out far things of 600 triangles or more once they cover only a few pixels. In race 20 these are two kinds of scrap cars. Barriers, arrow boards and tyre stacks have fewer triangles and stay, and so do guard rails.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-great-objects-in-pieces" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-great-objects-in-pieces" aria-label="Permalink to Great objects are drawn in pieces">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-great-objects-in-pieces">Great objects are drawn in pieces</a></h2>
+              <p>Bridge decks, buildings and walls that surround the car used to be drawn whole, however little of them was in view. While a place loads, their triangles are now sorted into pieces that lie together, and the picture and the sun&#x27;s shadow map draw only the pieces in view (<code>cutbig</code>, on in Performance and Quality, off in Original).</p>
+            <ul><li>In the emulator race 20 saves 700 to 4,700 triangles in the picture and 4,700 to 8,800 in the shadow map, depending on the place; race 57 saves 1,300 to 5,800 in the picture.</li><li>The pictures are the same with and without it. The gain on a real Vita is not measured yet.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-sky-sectors-and-bridge" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-sky-sectors-and-bridge" aria-label="Permalink to Sky dome trimmed to the view, bridge occlusion by need, and tiles ahead of submit">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-sky-sectors-and-bridge">Sky dome trimmed to the view, bridge occlusion by need, and tiles ahead of submit</a></h2>
+              <p>Three speed changes landed on the main line as the heaviest career races (races 3, 20 and 57) close in on the 98 % on-time goal on hardware:</p>
+            <ul><li><strong>Sky dome by view (<code>skysectors</code>):</strong> Performance mode now draws only the patches of the sky dome inside the camera frustum — 1,624 triangles instead of 9,216 from a car, with the same sky and <code>0.36 ms</code> less work on the Vita&#x27;s graphics chip measured in a flip drive of race 20.</li><li><strong>Hidden ground by GPU need (<code>landhide 3</code>):</strong> leaving out ground hidden behind the great bridge deck of race 20 helps that race on the chip but cost processor time in races without bridges. Turning it on automatically only while the graphics chip is the bottleneck keeps it active for 90 to 95 % of race 20 and nearly dormant in race 57.</li><li><strong>Tiles before the wait (<code>tileahead</code>):</strong> plant and ground tiles now update before the main thread waits on the render-submit thread, saving <code>1.5 ms</code> of processor time per picture in race 57 (<code>1.2 ms</code> in Quality) and <code>1.8 ms</code> in race 3 on the console.</li><li>Two further switches landed off by default for upcoming console flip drives: spatial table lookup for placed world objects (<code>worldsearch</code>) and bridge-wall culling for placed objects (<code>thinghide</code>).</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-gxptool-and-mac-tar" data-category="build-tools">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Build &amp; Tools</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-gxptool-and-mac-tar" aria-label="Permalink to Inspecting compiled GXM shaders on a computer, and macOS builds without xz">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-gxptool-and-mac-tar">Inspecting compiled GXM shaders on a computer, and macOS builds without xz</a></h2>
+              <p>Added <code>tools/gxptool.py</code>, which fetches VitaGX&#x27;s <code>gxptool</code> at a pinned commit into <code>.deps/</code> and builds it on the computer so compiled <code>.gxp</code> shader binaries from the cache or release packs can be disassembled and inspected directly. Reading the listings confirmed that 16-bit half inputs are already fetched at 16-bit width by Sony&#x27;s compiler.</p>
+            <p>On the setup side, <code>./build.sh</code> now unpacks the FFmpeg source archive for Bink films and <strong>MY MUSIC</strong> on macOS through the system <code>bsdtar</code> even when no separate <code>xz</code> program is installed, and names <code>xz-utils</code> explicitly in the Debian and Ubuntu prerequisites.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-races-in-a-row-memory" data-category="memory-streaming">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Memory &amp; Streaming</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-races-in-a-row-memory" aria-label="Permalink to Driving 72 races in a row without running out of memory">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-races-in-a-row-memory">Driving 72 races in a row without running out of memory</a></h2>
+              <p>Driving race after race in one session exposed a memory cliff around the sixth career race: the archive of the camp you came from stayed in RAM regardless of how far away the race took place, and freed graphics blocks waited for a rendered frame before returning — which never happens while a black loading screen is up.</p>
+            <ul><li>Distant camp archives are now dropped when memory is needed (<code>leavecamps</code>), and retired world resources give their memory back behind the black screen before the incoming place loads (<code>leavefirst</code>).</li><li>Verified across <strong>all 72 career races driven back-to-back</strong> in both Performance and Quality in the emulator without a single allocation refusal; hardware confirmation is queued for the next console wave.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-wave-e12-console-speed" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-wave-e12-console-speed" aria-label="Permalink to Whole-race PCH-2000 benchmarks, single-drive flip testing, and steady sun glow">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-wave-e12-console-speed">Whole-race PCH-2000 benchmarks, single-drive flip testing, and steady sun glow</a></h2>
+              <p>Measured full career races from start to finish on a PCH-2000 console with player settings. &quot;On time&quot; counts pictures delivered within <code>33.3 ms</code> (30 pictures a second):</p>
+            <ul><li><strong>Performance (default in races):</strong> race 9 at <strong>99.6 %</strong>, race 57 at <strong>97.9 / 97.9 %</strong>, race 3 at <strong>96.8 %</strong>, and race 20 at <strong>96.6 / 96.8 %</strong> (29.5 to 29.9 fps on average; about 24 fps in the heaviest second).</li><li><strong>Quality (default in free ride, optional in races):</strong> race 57 at <strong>92.1 / 92.4 %</strong> and race 20 at <strong>92.8 / 91.4 %</strong>; evening free ride from the first camp holds <strong>99.4 %</strong> over five minutes.</li><li><strong>Single-drive A/B testing (<code>flip</code> and <code>tools/flip_report.py</code>):</strong> because two runs of a race vary by more than half a millisecond as AI packs spread differently, pose drives can now toggle switches every few moments inside a single drive alongside a no-op control switch. Console flip drives proved and enabled partial vertex-register copies (<code>regmask</code>, <code>-0.9</code> to <code>-1.7 ms</code> CPU), per-vehicle centre haze (<code>carhaze</code>, <code>-0.6</code> to <code>-1.3 ms</code> GPU), full daytime road brightness in Performance (<code>groundext</code>), and original edge blur behind pause and result menus (<code>menublur</code>).</li><li><strong>Lighting hitches and flicker closed:</strong> pre-allocating horizon-glow targets during loading removed a <code>160–195 ms</code> stall on the first frame the glow appeared in a race, and marking sky pixels cleanly (<code>hglowskymark</code>) stopped the daytime sun glow from oscillating between frames.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/race-forest.jpg" alt="A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees" loading="lazy" data-lightbox><figcaption>A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-29-menu-boot-films-and-vpks" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-29">29 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-29-menu-boot-films-and-vpks" aria-label="Permalink to Straight into the menu, reliable zone-film audio, MY MUSIC VOLUME, and dual VPKs">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-29-menu-boot-films-and-vpks">Straight into the menu, reliable zone-film audio, MY MUSIC VOLUME, and dual VPKs</a></h2>
+              <p>Polished the player flow from launch to race results and finalized the two-package release layout:</p>
+            <ul><li><strong>Straight into the camp menu:</strong> after the intro film (skippable with any button) and the <code>LOADING</code> title picture, the menu of the first camp now opens by itself — <strong>10 seconds</strong> from launch without the film (<strong>33 seconds</strong> with it), while the 3D camp world finishes streaming behind the menu (<strong>41 seconds</strong> total without the film). In a brand-new game, the first zone&#x27;s briefing film now waits until you first drive out of camp so the menu opens just as quickly as on an existing save.</li><li><strong>Zone films keep their sound after heavy races:</strong> Bink film playback now claims its audio output port and worker threads <em>before</em> allocating video frame buffers, preventing silent zone cutscenes when heap space is tight after a race. Confirmed on the PS Vita across four post-race transitions (<code>2,190</code> audio blocks, <code>0</code> late, <code>0</code> errors).</li><li><strong>MY MUSIC VOLUME and NEON resampling:</strong> when <code>Options &gt; Audio &gt; MUSIC</code> is set to <code>ALL</code>, a new <strong>MY MUSIC VOLUME</strong> row lets you step louder personal tracks down from <code>100 %</code> to <code>10 %</code> in <code>10 %</code> increments without quieting the game&#x27;s original or procedural music. The 48 kHz resampler now processes eight filter taps at once in ARM NEON without divisions.</li><li><strong>Two VPKs from one build:</strong> <code>./build.sh</code> produces <code>openfuel-vita-1.0.vpk</code> (<code>10 MB</code>, without procedural packs) and <code>openfuel-vita-1.0-with-music.vpk</code> (<code>350 MB</code>, bundling CC0 procedural packs <em>Tide</em>, <em>Motor</em>, <em>Diesel</em> and <em>Long Road</em>), sharing the exact same <code>eboot.bin</code> and offering FFmpeg&#x27;s source archive alongside as required by the LGPL.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/my-music.jpg" alt="The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts" loading="lazy" data-lightbox><figcaption>The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts</figcaption></figure>
+            </div>
+          </div>
+        </article>
+        <!-- END HISTORY_POSTS -->
+      </div>
+
+      <aside class="card devlog-origin-banner" data-reveal>
+        <div class="devlog-origin-shots" aria-hidden="true">
+          <img src="../docs/images/first-triangle.jpg" alt="" loading="lazy">
+          <img src="../docs/images/first-drive.jpg" alt="" loading="lazy">
+          <img src="../docs/images/tornado.jpg" alt="" loading="lazy">
+        </div>
+        <div class="devlog-origin-copy">
+          <h2>Before the Devlog: 20&ndash;28 December 2026</h2>
+          <p>
+            How the port went from its first triangle on PlayStation Vita hardware to streaming the mirrored open world,
+            vehicle physics, original menus, procedural music and 30&nbsp;fps racing in nine days.
+          </p>
+          <a class="btn btn-primary" href="journey.html">Read How it was made &rarr;</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-bottom foot-bottom-compact">
+        <span>OpenFUEL &mdash; open-source reimplementation of <em>FUEL</em> (2009). Contains no game data.</span>
+        <span><a class="text-link" href="index.html">Overview</a> &middot; <a class="text-link" href="journey.html">How it was made</a> &middot; <a class="text-link" href="install.html">Installing</a> &middot; <a class="text-link" href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a> &middot; <a class="text-link" href="feed.xml">Atom</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="fuel-world.js"></script>
+</body>
+</html>

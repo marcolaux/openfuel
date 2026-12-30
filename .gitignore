@@ -1,0 +1,19 @@
+# build output
+/build/
+/build-*/
+*.vpk
+*.self
+*.velf
+*.sfo
+
+# fetched third-party sources (record commits in third_party/README.md)
+/third_party/*/
+__pycache__/
+tools/local.env
+
+# what build.sh downloads
+/.deps
+# retail data must not end up here
+/out/
+# the music packs: more than a git host takes, so a release offers them as files of their own
+/data/music/*.pack

@@ -1,0 +1,376 @@
+FFmpeg 7.1.1 for the films of the game (tools/build_ffmpeg_vita.sh). Licence: LGPL 2.1 or later, as the files it changes.
+  libavcodec: Bink video, several frames at once, NEON for the block transforms.
+  libavutil:  transforms in float only, up to 4096 samples, the longest of Bink audio (RDFT of 2048 samples times two channels;
+              its DCT has 1024). The tables of the others are 16 MiB of zeroed memory that the console sets aside all the time.
+              av_tx_init() refuses them with a message.
+
+--- a/libavcodec/Makefile
++++ b/libavcodec/Makefile
+@@ -5,6 +5,7 @@
+           adts_parser.h                                                 \
+           avcodec.h                                                     \
+           avdct.h                                                       \
++          binkrows.h                                                    \
+           avfft.h                                                       \
+           bsf.h                                                         \
+           codec.h                                                       \
+--- a/libavcodec/bink.c
++++ b/libavcodec/bink.c
+@@ -31,6 +31,7 @@
+ #include "avcodec.h"
+ #include "binkdata.h"
+ #include "binkdsp.h"
++#include "binkrows.h"
+ #include "blockdsp.h"
+ #include "codec_internal.h"
+ #include "decode.h"
+@@ -124,6 +125,7 @@
+     int            has_alpha;
+     int            swap_planes;
+     unsigned       frame_num;
++    const BinkRows *rows;                ///< set while avcodec_bink_decode_rows() runs
+ 
+     Bundle         bundle[BINKB_NB_SRC]; ///< bundles for decoding all data types
+     Tree           col_high[16];         ///< trees for decoding high nibble in "colours" data type
+@@ -1044,6 +1046,8 @@
+ 
+         for (i = 0; i < height; i++)
+             memset(dst + i * stride, fill, width);
++        if (c->rows)
++            c->rows->done(c->rows->opaque, plane_idx, bh);
+         goto end;
+     }
+ 
+@@ -1081,6 +1085,10 @@
+             return ret;
+         if ((ret = read_runs(c->avctx, gb, &c->bundle[BINK_SRC_RUN])) < 0)
+             return ret;
++
++        /* 15 lines down, 7 more of the block, and one when 15 pixels to the side leave the line */
++        if (c->rows && c->last->data[plane_idx])
++            c->rows->wait(c->rows->opaque, plane_idx, FFMIN(by + 3, bh));
+ 
+         dst  = frame->data[plane_idx]  + 8*by*stride;
+         prev = (c->last->data[plane_idx] ? c->last->data[plane_idx]
+@@ -1244,6 +1252,8 @@
+                 return AVERROR_INVALIDDATA;
+             }
+         }
++        if (c->rows)
++            c->rows->done(c->rows->opaque, plane_idx, by + 1);
+     }
+ 
+ end:
+@@ -1308,6 +1318,38 @@
+ 
+     /* always report that the buffer was completely consumed */
+     return pkt->size;
++}
++
++int avcodec_bink_decode_rows(AVCodecContext *avctx, const uint8_t *data, int size, const BinkRows *rows)
++{
++    BinkContext * const c = avctx->priv_data;
++    AVFrame frame = { 0 };
++    GetBitContext gb;
++    int ret;
++
++    if (c->version <= 'b' || c->has_alpha)
++        return AVERROR_PATCHWELCOME;
++    if ((ret = init_get_bits8(&gb, data, size)) < 0)
++        return ret;
++    for (int i = 0; i < 3; i++) {
++        frame.data[i]        = rows->dst[i];
++        c->last->data[i]     = rows->ref[i];
++        frame.linesize[i]    =
++        c->last->linesize[i] = rows->linesize[i];
++    }
++    if (c->version >= 'i')
++        skip_bits_long(&gb, 32);
++
++    c->rows = rows;
++    for (int plane = 0; plane < 3 && ret >= 0; plane++) {
++        ret = bink_decode_plane(c, &frame, &gb, (!plane || !c->swap_planes) ? plane : (plane ^ 3), !!plane);
++        if (get_bits_count(&gb) >= size * 8)
++            break;
++    }
++    c->rows = NULL;
++    /* they are the caller's */
++    memset(c->last->data, 0, sizeof(c->last->data));
++    return FFMIN(ret, 0);
+ }
+ 
+ static av_cold void bink_init_vlcs(void)
+--- a/libavcodec/binkdsp.c
++++ b/libavcodec/binkdsp.c
+@@ -149,10 +149,132 @@
+     }
+ }
+ 
++#if defined(__ARM_NEON) || defined(__ARM_NEON__)
++#include <arm_neon.h>
++
++/* The same arithmetic as above, four columns at a time. */
++static inline void bink_idct_4_neon(int32x4_t s[8])
++{
++#define MULV(k, x) vshrq_n_s32(vmulq_n_s32(x, k), 11)
++    const int32x4_t a0 = vaddq_s32(s[0], s[4]);
++    const int32x4_t a1 = vsubq_s32(s[0], s[4]);
++    const int32x4_t a2 = vaddq_s32(s[2], s[6]);
++    const int32x4_t a3 = vsubq_s32(MULV(A1, vsubq_s32(s[2], s[6])), a2);
++    const int32x4_t a4 = vaddq_s32(s[5], s[3]);
++    const int32x4_t a5 = vsubq_s32(s[5], s[3]);
++    const int32x4_t a6 = vaddq_s32(s[1], s[7]);
++    const int32x4_t a7 = vsubq_s32(s[1], s[7]);
++    const int32x4_t b0 = vaddq_s32(a4, a6);
++    const int32x4_t b1 = MULV(A3, vaddq_s32(a5, a7));
++    const int32x4_t b2 = vaddq_s32(vsubq_s32(MULV(A4, a5), b0), b1);
++    const int32x4_t b3 = vsubq_s32(MULV(A1, vsubq_s32(a6, a4)), b2);
++    const int32x4_t b4 = vsubq_s32(vaddq_s32(MULV(A2, a7), b3), b1);
++    const int32x4_t c0 = vaddq_s32(a0, a2), c1 = vaddq_s32(a1, a3);
++    const int32x4_t c2 = vsubq_s32(a1, a3), c3 = vsubq_s32(a0, a2);
++#undef MULV
++    s[0] = vaddq_s32(c0, b0);
++    s[1] = vaddq_s32(c1, b2);
++    s[2] = vaddq_s32(c2, b3);
++    s[3] = vsubq_s32(c3, b4);
++    s[4] = vaddq_s32(c3, b4);
++    s[5] = vsubq_s32(c2, b3);
++    s[6] = vsubq_s32(c1, b2);
++    s[7] = vsubq_s32(c0, b0);
++}
++
++static inline void transpose_4_neon(int32x4_t s[4])
++{
++    const int32x4x2_t a = vtrnq_s32(s[0], s[1]);
++    const int32x4x2_t b = vtrnq_s32(s[2], s[3]);
++    s[0] = vcombine_s32(vget_low_s32(a.val[0]),  vget_low_s32(b.val[0]));
++    s[1] = vcombine_s32(vget_low_s32(a.val[1]),  vget_low_s32(b.val[1]));
++    s[2] = vcombine_s32(vget_high_s32(a.val[0]), vget_high_s32(b.val[0]));
++    s[3] = vcombine_s32(vget_high_s32(a.val[1]), vget_high_s32(b.val[1]));
++}
++
++static inline void bink_idct_neon(uint8x8_t out[8], const int32_t *block)
++{
++    int32x4_t l[8], r[8], t[8], b[8];
++    int i;
++
++    for (i = 0; i < 8; i++) {
++        l[i] = vld1q_s32(block + 8 * i);
++        r[i] = vld1q_s32(block + 8 * i + 4);
++    }
++    bink_idct_4_neon(l);
++    bink_idct_4_neon(r);
++    transpose_4_neon(l);
++    transpose_4_neon(l + 4);
++    transpose_4_neon(r);
++    transpose_4_neon(r + 4);
++    for (i = 0; i < 4; i++) {
++        t[i]     = l[i];
++        t[i + 4] = r[i];
++        b[i]     = l[i + 4];
++        b[i + 4] = r[i + 4];
++    }
++    bink_idct_4_neon(t);
++    bink_idct_4_neon(b);
++    transpose_4_neon(t);
++    transpose_4_neon(t + 4);
++    transpose_4_neon(b);
++    transpose_4_neon(b + 4);
++    for (i = 0; i < 4; i++) {
++        const int32x4_t round = vdupq_n_s32(0x7F);
++#define ROW(x, y) vmovn_u16(vreinterpretq_u16_s16(vcombine_s16(vshrn_n_s32(vaddq_s32(x, round), 8), \
++                                                              vshrn_n_s32(vaddq_s32(y, round), 8))))
++        out[i]     = ROW(t[i], t[i + 4]);
++        out[i + 4] = ROW(b[i], b[i + 4]);
++#undef ROW
++    }
++}
++
++static void bink_idct_add_neon(uint8_t *dest, int linesize, int32_t *block)
++{
++    uint8x8_t out[8];
++
++    bink_idct_neon(out, block);
++    for (int i = 0; i < 8; i++, dest += linesize)
++        vst1_u8(dest, vadd_u8(vld1_u8(dest), out[i]));
++}
++
++static void bink_idct_put_neon(uint8_t *dest, int linesize, int32_t *block)
++{
++    uint8x8_t out[8];
++
++    bink_idct_neon(out, block);
++    for (int i = 0; i < 8; i++, dest += linesize)
++        vst1_u8(dest, out[i]);
++}
++
++static void scale_block_neon(const uint8_t src[64], uint8_t *dst, int linesize)
++{
++    for (int i = 0; i < 8; i++, src += 8, dst += 2 * linesize) {
++        const uint8x8_t v = vld1_u8(src);
++        const uint8x8x2_t z = vzip_u8(v, v);
++        const uint8x16_t w = vcombine_u8(z.val[0], z.val[1]);
++        vst1q_u8(dst, w);
++        vst1q_u8(dst + linesize, w);
++    }
++}
++
++static void add_pixels8_neon(uint8_t *restrict pixels, int16_t *block, int line_size)
++{
++    for (int i = 0; i < 8; i++, pixels += line_size, block += 8)
++        vst1_u8(pixels, vadd_u8(vld1_u8(pixels), vmovn_u16(vreinterpretq_u16_s16(vld1q_s16(block)))));
++}
++#endif
++
+ av_cold void ff_binkdsp_init(BinkDSPContext *c)
+ {
+     c->idct_add    = bink_idct_add_c;
+     c->idct_put    = bink_idct_put_c;
+     c->scale_block = scale_block_c;
+     c->add_pixels8 = add_pixels8_c;
++#if defined(__ARM_NEON) || defined(__ARM_NEON__)
++    c->idct_add    = bink_idct_add_neon;
++    c->idct_put    = bink_idct_put_neon;
++    c->scale_block = scale_block_neon;
++    c->add_pixels8 = add_pixels8_neon;
++#endif
+ }
+--- /dev/null
++++ b/libavcodec/binkrows.h
+@@ -0,0 +1,32 @@
++/*
++ * Decoding of several Bink frames at once, each behind the one before it.
++ * Added to FFmpeg 7.1.1 by the PS Vita port of FUEL; the licence is that of bink.c (LGPL 2.1 or later).
++ *
++ * A Bink frame needs the frame before it only where a block copies from it, and such a block lies at most 15 lines away.
++ * So a frame can be decoded while the one before it is still being worked on, if it stays a few rows of blocks behind.
++ * One opened AVCodecContext of the "bink" decoder per thread; the caller owns the pictures.
++ */
++#ifndef AVCODEC_BINKROWS_H
++#define AVCODEC_BINKROWS_H
++
++#include <stdint.h>
++#include "avcodec.h"
++
++typedef struct BinkRows {
++    uint8_t *dst[3];        ///< planes of the picture to decode to (YUV 4:2:0)
++    uint8_t *ref[3];        ///< planes of the picture before it, NULL for the first one of a film
++    int      linesize[3];   ///< of both pictures
++    void    *opaque;
++    /// Returns when the first `rows` rows of 8x8 blocks of a plane of `ref` are final.
++    void   (*wait)(void *opaque, int plane, int rows);
++    /// The first `rows` rows of a plane of `dst` are final.
++    void   (*done)(void *opaque, int plane, int rows);
++} BinkRows;
++
++/**
++ * Decode one packet, padded as an AVPacket is. Planes of which nothing is reported were not in the packet.
++ * @return 0, or an error; then the rows that were not reported hold no picture
++ */
++int avcodec_bink_decode_rows(AVCodecContext *avctx, const uint8_t *data, int size, const BinkRows *rows);
++
++#endif /* AVCODEC_BINKROWS_H */
+--- a/libavutil/Makefile
++++ b/libavutil/Makefile
+@@ -183,8 +183,6 @@
+        tea.o                                                            \
+        tx.o                                                             \
+        tx_float.o                                                       \
+-       tx_double.o                                                      \
+-       tx_int32.o                                                       \
+        uuid.o                                                           \
+        version.o                                                        \
+        video_enc_params.o                                               \
+--- a/libavutil/tx.c
++++ b/libavutil/tx.c
+@@ -339,8 +339,6 @@
+ /* Array of all compiled codelet lists. Order is irrelevant. */
+ static const FFTXCodelet * const * const codelet_list[] = {
+     ff_tx_codelet_list_float_c,
+-    ff_tx_codelet_list_double_c,
+-    ff_tx_codelet_list_int32_c,
+     ff_tx_null_list,
+ #if HAVE_X86ASM
+     ff_tx_codelet_list_float_x86,
+@@ -910,6 +908,15 @@
+ 
+     if (!len || type >= AV_TX_NB || !ctx || !tx)
+         return AVERROR(EINVAL);
++
++    /* Built for Bink audio alone: its longest transform is the RDFT of 2048 samples times two channels. The tables for
++     * longer ones and for double and int32 would hold 16 MiB of memory all the time. */
++    if (len > 4096 || (type != AV_TX_FLOAT_FFT && type != AV_TX_FLOAT_MDCT && type != AV_TX_FLOAT_RDFT &&
++                       type != AV_TX_FLOAT_DCT && type != AV_TX_FLOAT_DCT_I && type != AV_TX_FLOAT_DST_I)) {
++        av_log(NULL, AV_LOG_ERROR, "This FFmpeg has no transform of type %d with %d samples: "
++               "tools/ffmpeg-bink-rows.patch leaves out all but float up to 4096\n", type, len);
++        return AVERROR(ENOSYS);
++    }
+ 
+     if (!(flags & AV_TX_UNALIGNED))
+         flags |= FF_TX_ALIGNED;
+--- a/libavutil/tx_template.c
++++ b/libavutil/tx_template.c
+@@ -24,6 +24,7 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+  */
+ 
++#include "avassert.h"
+ #include "mem.h"
+ 
+ #define TABLE_DEF(name, size) \
+@@ -40,15 +41,6 @@
+     SR_TABLE(1024)     \
+     SR_TABLE(2048)     \
+     SR_TABLE(4096)     \
+-    SR_TABLE(8192)     \
+-    SR_TABLE(16384)    \
+-    SR_TABLE(32768)    \
+-    SR_TABLE(65536)    \
+-    SR_TABLE(131072)   \
+-    SR_TABLE(262144)   \
+-    SR_TABLE(524288)   \
+-    SR_TABLE(1048576)   \
+-    SR_TABLE(2097152)   \
+ 
+ #define SR_TABLE(len) \
+     TABLE_DEF(len, len/4 + 1);
+@@ -150,6 +142,7 @@
+     int factor_2 = ff_ctz(len);
+     if (factor_2) {
+         int idx = factor_2 - 3;
++        av_assert0(idx < (int)FF_ARRAY_ELEMS(sr_tabs_init_funcs)); /* av_tx_init() refuses what is longer */
+         for (int i = 0; i <= idx; i++)
+             ff_thread_once(&sr_tabs_init_once[i],
+                             sr_tabs_init_funcs[i]);
+@@ -719,15 +712,6 @@
+ DECL_SR_CODELET(1024,512,256)
+ DECL_SR_CODELET(2048,1024,512)
+ DECL_SR_CODELET(4096,2048,1024)
+-DECL_SR_CODELET(8192,4096,2048)
+-DECL_SR_CODELET(16384,8192,4096)
+-DECL_SR_CODELET(32768,16384,8192)
+-DECL_SR_CODELET(65536,32768,16384)
+-DECL_SR_CODELET(131072,65536,32768)
+-DECL_SR_CODELET(262144,131072,65536)
+-DECL_SR_CODELET(524288,262144,131072)
+-DECL_SR_CODELET(1048576,524288,262144)
+-DECL_SR_CODELET(2097152,1048576,524288)
+ 
+ static av_cold int TX_NAME(ff_tx_fft_init)(AVTXContext *s,
+                                            const FFTXCodelet *cd,
+@@ -2155,15 +2139,6 @@
+     &TX_NAME(ff_tx_fft1024_ns_def),
+     &TX_NAME(ff_tx_fft2048_ns_def),
+     &TX_NAME(ff_tx_fft4096_ns_def),
+-    &TX_NAME(ff_tx_fft8192_ns_def),
+-    &TX_NAME(ff_tx_fft16384_ns_def),
+-    &TX_NAME(ff_tx_fft32768_ns_def),
+-    &TX_NAME(ff_tx_fft65536_ns_def),
+-    &TX_NAME(ff_tx_fft131072_ns_def),
+-    &TX_NAME(ff_tx_fft262144_ns_def),
+-    &TX_NAME(ff_tx_fft524288_ns_def),
+-    &TX_NAME(ff_tx_fft1048576_ns_def),
+-    &TX_NAME(ff_tx_fft2097152_ns_def),
+ 
+     /* Prime factor codelets */
+     &TX_NAME(ff_tx_fft3_ns_def),

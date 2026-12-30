@@ -1,0 +1,1134 @@
+FFmpeg 7.1.1 for the player's own music (tools/build_user_music.sh), after ffmpeg-bink-rows.patch. Licence: LGPL 2.1 or later, as
+the files it changes. Less memory, the same sound:
+  Tables, 320 KiB: the powers of large MP3 values are worked out as they come, a table that AAC needs only to make another one
+  is gone, and so are the long sine windows, which none of these decoders uses.
+  AAC: what only HE-AAC (260 KiB for each pair of channels), its parametric stereo (134 KiB) and the main profile (16 KiB for
+  each channel) need is made when the first data for it comes. xHE-AAC (USAC) and the kinds for calls (LD, ELD) are refused.
+  Tables that one format needs (MP3, AAC, HE-AAC, parametric stereo) are taken from um_malloc when it is opened and given back by
+  ff_um_tables_free (libavutil/mem.c), instead of lying in the module for all. The windows of Vorbis are worked out for the file.
+  Messages of the log and the options that nobody sets are gone (UM_WITH_MESSAGES keeps the messages), and what is only for
+  LD, ELD and USAC.
+  Vorbis: code books of up to 8,192 entries instead of 65,536 (the largest of libvorbis has 6,561), so that opening a file does
+  not take 400 KiB more than playing it.
+
+--- a/libavcodec/aac/aacdec.c
++++ b/libavcodec/aac/aacdec.c
+@@ -1036,17 +1036,16 @@
+     case AOT_AAC_SSR:
+     case AOT_AAC_LTP:
+     case AOT_ER_AAC_LC:
+-    case AOT_ER_AAC_LD:
+         if ((ret = decode_ga_specific_config(ac, avctx, gb, get_bit_alignment,
+                                              &oc->m4ac, m4ac->chan_config)) < 0)
+             return ret;
+         break;
++#if 0 /* LD and ELD are for calls, xHE-AAC is rare; each takes memory that all the others would have to give */
+     case AOT_ER_AAC_ELD:
+         if ((ret = decode_eld_specific_config(ac, avctx, gb,
+                                               &oc->m4ac, m4ac->chan_config)) < 0)
+             return ret;
+         break;
+-#if CONFIG_AAC_DECODER
+     case AOT_USAC:
+         if ((ret = ff_aac_usac_config_decode(ac, avctx, gb,
+                                              oc, m4ac->chan_config)) < 0)
+@@ -1154,12 +1153,8 @@
+     if (ret < 0)                                                             \
+         return ret
+ 
+-    MDCT_INIT(ac->mdct96,   ac->mdct96_fn,     96, 1.0/96);
+     MDCT_INIT(ac->mdct120,  ac->mdct120_fn,   120, 1.0/120);
+     MDCT_INIT(ac->mdct128,  ac->mdct128_fn,   128, 1.0/128);
+-    MDCT_INIT(ac->mdct480,  ac->mdct480_fn,   480, 1.0/480);
+-    MDCT_INIT(ac->mdct512,  ac->mdct512_fn,   512, 1.0/512);
+-    MDCT_INIT(ac->mdct768,  ac->mdct768_fn,   768, 1.0/768);
+     MDCT_INIT(ac->mdct960,  ac->mdct960_fn,   960, 1.0/960);
+     MDCT_INIT(ac->mdct1024, ac->mdct1024_fn, 1024, 1.0/1024);
+ #undef MDCT_INIT
+@@ -1182,7 +1177,8 @@
+     if (avctx->sample_rate > 96000)
+         return AVERROR_INVALIDDATA;
+ 
+-    ff_aacdec_common_init_once();
++    if (ff_aacdec_common_init_once() < 0)
++        return AVERROR(ENOMEM);
+ 
+     ac->avctx = avctx;
+     ac->oc[1].m4ac.sample_rate = avctx->sample_rate;
+@@ -2410,7 +2406,7 @@
+ 
+     ac->tags_mapped = 0;
+ 
+-    if (ac->oc[1].m4ac.object_type == AOT_USAC) {
++    if (0) { /* AOT_USAC, see above */
+         if (ac->is_fixed) {
+             avpriv_report_missing_feature(ac->avctx,
+                                           "AAC USAC fixed-point decoding");
+--- a/libavcodec/aac/aacdec.h
++++ b/libavcodec/aac/aacdec.h
+@@ -266,7 +266,8 @@
+     SingleChannelElement ch[2];
+     // CCE specific
+     ChannelCoupling coup;
+-    // USAC stereo coupling data
++    void *sbr; ///< SpectralBandReplication, made when the first data for it comes
++    // USAC stereo coupling data. The last one: it is not there, this FFmpeg refuses USAC
+     AACUsacStereo us;
+ } ChannelElement;
+ 
+@@ -353,14 +354,14 @@
+     uint16_t core_frame_len;
+     uint16_t stream_identifier;
+ 
+-    AACUsacElemConfig elems[64];
++    AACUsacElemConfig elems[1]; /* 64, if USAC were not refused; so the two below */
+     int nb_elems;
+ 
+     struct {
+         uint8_t nb_album;
+-        AACUSACLoudnessInfo album_info[64];
++        AACUSACLoudnessInfo album_info[1];
+         uint8_t nb_info;
+-        AACUSACLoudnessInfo info[64];
++        AACUSACLoudnessInfo info[1];
+     } loudness;
+ } AACUSACConfig;
+ 
+--- a/libavcodec/aac/aacdec_dsp_template.c
++++ b/libavcodec/aac/aacdec_dsp_template.c
+@@ -31,6 +31,7 @@
+ 
+ #include "aacdec.h"
+ #include "libavcodec/lpc_functions.h"
++#include "libavutil/mem.h"
+ 
+ #include "libavcodec/aactab.h"
+ 
+@@ -384,71 +385,6 @@
+ }
+ 
+ /**
+- * Conduct IMDCT and windowing for 768-point frames.
+- */
+-static void AAC_RENAME(imdct_and_windowing_768)(AACDecContext *ac, SingleChannelElement *sce)
+-{
+-    IndividualChannelStream *ics = &sce->ics;
+-    INTFLOAT *in    = sce->AAC_RENAME(coeffs);
+-    INTFLOAT *out   = sce->AAC_RENAME(output);
+-    INTFLOAT *saved = sce->AAC_RENAME(saved);
+-    const INTFLOAT *swindow      = ics->use_kb_window[0] ? AAC_RENAME(aac_kbd_short_96) : AAC_RENAME(sine_96);
+-    const INTFLOAT *lwindow_prev = ics->use_kb_window[1] ? AAC_RENAME(aac_kbd_long_768) : AAC_RENAME(sine_768);
+-    const INTFLOAT *swindow_prev = ics->use_kb_window[1] ? AAC_RENAME(aac_kbd_short_96) : AAC_RENAME(sine_96);
+-    INTFLOAT *buf  = ac->AAC_RENAME(buf_mdct);
+-    INTFLOAT *temp = ac->AAC_RENAME(temp);
+-    int i;
+-
+-    // imdct
+-    if (ics->window_sequence[0] == EIGHT_SHORT_SEQUENCE) {
+-        for (i = 0; i < 8; i++)
+-            ac->mdct96_fn(ac->mdct96, buf + i * 96, in + i * 96, sizeof(INTFLOAT));
+-    } else {
+-        ac->mdct768_fn(ac->mdct768, buf, in, sizeof(INTFLOAT));
+-    }
+-
+-    /* window overlapping
+-     * NOTE: To simplify the overlapping code, all 'meaningless' short to long
+-     * and long to short transitions are considered to be short to short
+-     * transitions. This leaves just two cases (long to long and short to short)
+-     * with a little special sauce for EIGHT_SHORT_SEQUENCE.
+-     */
+-
+-    if ((ics->window_sequence[1] == ONLY_LONG_SEQUENCE || ics->window_sequence[1] == LONG_STOP_SEQUENCE) &&
+-        (ics->window_sequence[0] == ONLY_LONG_SEQUENCE || ics->window_sequence[0] == LONG_START_SEQUENCE)) {
+-        ac->fdsp->vector_fmul_window(    out,               saved,            buf,         lwindow_prev, 384);
+-    } else {
+-        memcpy(                          out,               saved,            336 * sizeof(*out));
+-
+-        if (ics->window_sequence[0] == EIGHT_SHORT_SEQUENCE) {
+-            ac->fdsp->vector_fmul_window(out + 336 + 0*96, saved + 336,     buf + 0*96, swindow_prev, 48);
+-            ac->fdsp->vector_fmul_window(out + 336 + 1*96, buf + 0*96 + 48, buf + 1*96, swindow,      48);
+-            ac->fdsp->vector_fmul_window(out + 336 + 2*96, buf + 1*96 + 48, buf + 2*96, swindow,      48);
+-            ac->fdsp->vector_fmul_window(out + 336 + 3*96, buf + 2*96 + 48, buf + 3*96, swindow,      48);
+-            ac->fdsp->vector_fmul_window(temp,             buf + 3*96 + 48, buf + 4*96, swindow,      48);
+-            memcpy(                      out + 336 + 4*96, temp, 48 * sizeof(*out));
+-        } else {
+-            ac->fdsp->vector_fmul_window(out + 336,        saved + 336,     buf,        swindow_prev, 48);
+-            memcpy(                      out + 432,        buf + 48,        336 * sizeof(*out));
+-        }
+-    }
+-
+-    // buffer update
+-    if (ics->window_sequence[0] == EIGHT_SHORT_SEQUENCE) {
+-        memcpy(                      saved,       temp + 48,         48 * sizeof(*saved));
+-        ac->fdsp->vector_fmul_window(saved + 48,  buf + 4*96 + 48, buf + 5*96, swindow, 48);
+-        ac->fdsp->vector_fmul_window(saved + 144, buf + 5*96 + 48, buf + 6*96, swindow, 48);
+-        ac->fdsp->vector_fmul_window(saved + 240, buf + 6*96 + 48, buf + 7*96, swindow, 48);
+-        memcpy(                      saved + 336, buf + 7*96 + 48,  48 * sizeof(*saved));
+-    } else if (ics->window_sequence[0] == LONG_START_SEQUENCE) {
+-        memcpy(                      saved,       buf + 384,       336 * sizeof(*saved));
+-        memcpy(                      saved + 336, buf + 7*96 + 48,  48 * sizeof(*saved));
+-    } else { // LONG_STOP or ONLY_LONG
+-        memcpy(                      saved,       buf + 384,       384 * sizeof(*saved));
+-    }
+-}
+-
+-/**
+  * Conduct IMDCT and windowing.
+  */
+ static void AAC_RENAME(imdct_and_windowing_960)(AACDecContext *ac, SingleChannelElement *sce)
+@@ -538,69 +474,6 @@
+     memcpy(saved, buf + 256, 256 * sizeof(*saved));
+ }
+ 
+-static void AAC_RENAME(imdct_and_windowing_eld)(AACDecContext *ac, SingleChannelElement *sce)
+-{
+-    UINTFLOAT *in   = sce->AAC_RENAME(coeffs);
+-    INTFLOAT *out   = sce->AAC_RENAME(output);
+-    INTFLOAT *saved = sce->AAC_RENAME(saved);
+-    INTFLOAT *buf   = ac->AAC_RENAME(buf_mdct);
+-    int i;
+-    const int n  = ac->oc[1].m4ac.frame_length_short ? 480 : 512;
+-    const int n2 = n >> 1;
+-    const int n4 = n >> 2;
+-    const INTFLOAT *const window = n == 480 ? AAC_RENAME(ff_aac_eld_window_480) :
+-                                           AAC_RENAME(ff_aac_eld_window_512);
+-
+-    // Inverse transform, mapped to the conventional IMDCT by
+-    // Chivukula, R.K.; Reznik, Y.A.; Devarajan, V.,
+-    // "Efficient algorithms for MPEG-4 AAC-ELD, AAC-LD and AAC-LC filterbanks,"
+-    // International Conference on Audio, Language and Image Processing, ICALIP 2008.
+-    // URL: http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=4590245&isnumber=4589950
+-    for (i = 0; i < n2; i+=2) {
+-        INTFLOAT temp;
+-        temp =  in[i    ]; in[i    ] = -in[n - 1 - i]; in[n - 1 - i] = temp;
+-        temp = -in[i + 1]; in[i + 1] =  in[n - 2 - i]; in[n - 2 - i] = temp;
+-    }
+-
+-    if (n == 480)
+-        ac->mdct480_fn(ac->mdct480, buf, in, sizeof(INTFLOAT));
+-    else
+-        ac->mdct512_fn(ac->mdct512, buf, in, sizeof(INTFLOAT));
+-
+-    for (i = 0; i < n; i+=2) {
+-        buf[i + 0] = -(UINTFLOAT)(USE_FIXED + 1)*buf[i + 0];
+-        buf[i + 1] =  (UINTFLOAT)(USE_FIXED + 1)*buf[i + 1];
+-    }
+-    // Like with the regular IMDCT at this point we still have the middle half
+-    // of a transform but with even symmetry on the left and odd symmetry on
+-    // the right
+-
+-    // window overlapping
+-    // The spec says to use samples [0..511] but the reference decoder uses
+-    // samples [128..639].
+-    for (i = n4; i < n2; i ++) {
+-        out[i - n4] = AAC_MUL31(   buf[    n2 - 1 - i] , window[i       - n4]) +
+-                      AAC_MUL31( saved[        i + n2] , window[i +   n - n4]) +
+-                      AAC_MUL31(-saved[n + n2 - 1 - i] , window[i + 2*n - n4]) +
+-                      AAC_MUL31(-saved[  2*n + n2 + i] , window[i + 3*n - n4]);
+-    }
+-    for (i = 0; i < n2; i ++) {
+-        out[n4 + i] = AAC_MUL31(   buf[              i] , window[i + n2       - n4]) +
+-                      AAC_MUL31(-saved[      n - 1 - i] , window[i + n2 +   n - n4]) +
+-                      AAC_MUL31(-saved[          n + i] , window[i + n2 + 2*n - n4]) +
+-                      AAC_MUL31( saved[2*n + n - 1 - i] , window[i + n2 + 3*n - n4]);
+-    }
+-    for (i = 0; i < n4; i ++) {
+-        out[n2 + n4 + i] = AAC_MUL31(   buf[    i + n2] , window[i +   n - n4]) +
+-                           AAC_MUL31(-saved[n2 - 1 - i] , window[i + 2*n - n4]) +
+-                           AAC_MUL31(-saved[n + n2 + i] , window[i + 3*n - n4]);
+-    }
+-
+-    // buffer update
+-    memmove(saved + n, saved, 2 * n * sizeof(*saved));
+-    memcpy( saved,       buf,     n * sizeof(*saved));
+-}
+-
+ static void AAC_RENAME(clip_output)(AACDecContext *ac, ChannelElement *che,
+                                     int type, int samples)
+ {
+@@ -637,6 +510,12 @@
+ {
+     int sfb, k;
+ 
++    if (!sce->AAC_RENAME(predictor_state)) { /* 16 KiB, for the main profile only */
++        sce->AAC_RENAME(predictor_state) = av_mallocz(MAX_PREDICTORS * sizeof(PredictorState));
++        sce->ics.predictor_initialized = 0;
++        if (!sce->AAC_RENAME(predictor_state))
++            return;
++    }
+     if (!sce->ics.predictor_initialized) {
+         reset_all_predictors(sce->AAC_RENAME(predictor_state));
+         sce->ics.predictor_initialized = 1;
+@@ -675,10 +554,8 @@
+     SET(apply_prediction);
+ 
+     SET(imdct_and_windowing);
+-    SET(imdct_and_windowing_768);
+     SET(imdct_and_windowing_960);
+     SET(imdct_and_windowing_ld);
+-    SET(imdct_and_windowing_eld);
+ 
+     SET(apply_dependent_coupling);
+     SET(apply_independent_coupling);
+--- a/libavcodec/aac/aacdec_float.c
++++ b/libavcodec/aac/aacdec_float.c
+@@ -31,6 +31,7 @@
+ 
+ #define USE_FIXED 0
+ 
++#include "libavutil/mem.h"
+ #include "libavutil/thread.h"
+ 
+ #include "libavcodec/aac_defines.h"
+@@ -44,14 +45,10 @@
+ #include "libavutil/mathematics.h"
+ #include "libavcodec/aacsbr.h"
+ 
+-DECLARE_ALIGNED(32, static float, sine_96)[96];
+ DECLARE_ALIGNED(32, static float, sine_120)[120];
+-DECLARE_ALIGNED(32, static float, sine_768)[768];
+ DECLARE_ALIGNED(32, static float, sine_960)[960];
+ DECLARE_ALIGNED(32, static float, aac_kbd_long_960)[960];
+ DECLARE_ALIGNED(32, static float, aac_kbd_short_120)[120];
+-DECLARE_ALIGNED(32, static float, aac_kbd_long_768)[768];
+-DECLARE_ALIGNED(32, static float, aac_kbd_short_96)[96];
+ 
+ static void init_tables_float_fn(void)
+ {
+@@ -67,8 +64,6 @@
+     ff_sine_window_init(sine_120, 120);
+     ff_init_ff_sine_windows(9);
+ 
+-    ff_aac_sbr_init();
+-
+     ff_aac_float_common_init();
+ }
+ 
+@@ -176,6 +171,8 @@
+     if (!ac->fdsp)
+         return AVERROR(ENOMEM);
+ 
++    if (ff_um_table(&ff_cbrt_tab, &init_float_once, (1 << 13) * sizeof(*ff_cbrt_tab)) < 0)
++        return AVERROR(ENOMEM);
+     ff_thread_once(&init_float_once, init_tables_float_fn);
+ 
+     return ff_aac_decode_init(avctx);
+--- a/libavcodec/aac/aacdec_tab.c
++++ b/libavcodec/aac/aacdec_tab.c
+@@ -33,6 +33,7 @@
+ #include "libavcodec/vlc.h"
+ 
+ #include "libavutil/attributes.h"
++#include "libavutil/mem.h"
+ #include "libavutil/thread.h"
+ 
+ const int8_t ff_tags_per_config[16] = { 0, 1, 1, 2, 3, 3, 4, 5, 0, 0, 0, 5, 5, 16, 5, 0 };
+@@ -260,14 +261,15 @@
+ 
+ const VLCElem *ff_aac_sbr_vlc[10];
+ 
++#define SPECTRAL_ELEMS (304 + 270 + 550 + 300 + 328 + \
++                        294 + 306 + 268 + 510 + 366 + 462)
++#define SBR_ELEMS      (1098 + 1092 + 768 + 1026 + 1058 + \
++                        1052 +  544 + 544 +  592 + 512)
++static VLCElem *spectral_buf, *sbr_buf; // ff_um_table
++
+ static av_cold void aacdec_common_init(void)
+ {
+-    static VLCElem vlc_buf[(304 + 270 + 550 + 300 + 328 +
+-                            294 + 306 + 268 + 510 + 366 + 462) +
+-                           (1098 + 1092 + 768 + 1026 + 1058 +
+-                            1052 +  544 + 544 +  592 + 512)];
+-    VLCInitState state = VLC_INIT_STATE(vlc_buf);
+-    const uint8_t (*tab)[2] = sbr_huffman_tab;
++    VLCInitState state = { .table = spectral_buf, .size = SPECTRAL_ELEMS };
+ 
+     for (unsigned i = 0; i < 11; i++) {
+ #define TAB_WRAP_SIZE(name) name[i], sizeof(name[i][0]), sizeof(name[i][0])
+@@ -287,8 +289,18 @@
+                           ff_aac_scalefactor_code,
+                           sizeof(ff_aac_scalefactor_code[0]),
+                           sizeof(ff_aac_scalefactor_code[0]), 0);
++}
+ 
+-    // SBR VLC table initialization
++av_cold int ff_aacdec_sbr_tables(void)
++{
++    VLCInitState state;
++    const uint8_t (*tab)[2] = sbr_huffman_tab;
++
++    if (sbr_buf)
++        return 0;
++    if (ff_um_table(&sbr_buf, NULL, SBR_ELEMS * sizeof(*sbr_buf)) < 0)
++        return AVERROR(ENOMEM);
++    state = (VLCInitState){ .table = sbr_buf, .size = SBR_ELEMS };
+     for (int i = 0; i < FF_ARRAY_ELEMS(ff_aac_sbr_vlc); i++) {
+         ff_aac_sbr_vlc[i] =
+             ff_vlc_init_tables_from_lengths(&state, 9, sbr_huffman_nb_codes[i],
+@@ -297,12 +309,14 @@
+                                             sbr_vlc_offsets[i], 0);
+         tab += sbr_huffman_nb_codes[i];
+     }
+-
+-    ff_ps_init_common();
++    return 0;
+ }
+ 
+-av_cold void ff_aacdec_common_init_once(void)
++av_cold int ff_aacdec_common_init_once(void)
+ {
+     static AVOnce init_static_once = AV_ONCE_INIT;
++    if (ff_um_table(&spectral_buf, &init_static_once, SPECTRAL_ELEMS * sizeof(*spectral_buf)) < 0)
++        return AVERROR(ENOMEM);
+     ff_thread_once(&init_static_once, aacdec_common_init);
++    return 0;
+ }
+--- a/libavcodec/aac/aacdec_tab.h
++++ b/libavcodec/aac/aacdec_tab.h
+@@ -36,7 +36,8 @@
+ #include "libavutil/channel_layout.h"
+ 
+ FF_VISIBILITY_PUSH_HIDDEN
+-void ff_aacdec_common_init_once(void);
++int ff_aacdec_common_init_once(void);
++int ff_aacdec_sbr_tables(void); // for HE-AAC, with its first data
+ 
+ extern const VLCElem *ff_aac_sbr_vlc[10];
+ 
+--- a/libavcodec/aacps.c
++++ b/libavcodec/aacps.c
+@@ -27,6 +27,9 @@
+ #include "libavutil/mathematics.h"
+ #include "libavutil/mem_internal.h"
+ #include "aacps.h"
++#include "libavutil/error.h"
++#include "libavutil/mem.h"
++#include "libavutil/thread.h"
+ #if USE_FIXED
+ #include "aacps_fixed_tablegen.h"
+ #else
+@@ -737,6 +740,11 @@
+     return 0;
+ }
+ 
+-av_cold void AAC_RENAME(ff_ps_init)(void) {
+-    ps_tableinit();
++av_cold int AAC_RENAME(ff_ps_init)(void)
++{
++    static AVOnce once = AV_ONCE_INIT;
++    if (ff_ps_init_common() < 0 || ff_um_table(&ps_tables, &once, sizeof(*ps_tables)) < 0)
++        return AVERROR(ENOMEM);
++    ff_thread_once(&once, ps_tableinit);
++    return 0;
+ }
+--- a/libavcodec/aacps.h
++++ b/libavcodec/aacps.h
+@@ -91,8 +91,8 @@
+ extern const int8_t ff_k_to_i_20[];
+ extern const int8_t ff_k_to_i_34[];
+ 
+-void ff_ps_init_common(void);
+-void AAC_RENAME(ff_ps_init)(void);
++int ff_ps_init_common(void);
++int AAC_RENAME(ff_ps_init)(void); // the tables, with the first data for them
+ 
+ static inline void AAC_RENAME(ff_ps_ctx_init)(PSContext *ps)
+ {
+--- a/libavcodec/aacps_common.c
++++ b/libavcodec/aacps_common.c
+@@ -22,6 +22,9 @@
+ #include <stdint.h>
+ #include "libavutil/common.h"
+ #include "aacps.h"
++#include "libavutil/error.h"
++#include "libavutil/mem.h"
++#include "libavutil/thread.h"
+ #include "get_bits.h"
+ #include "aacpsdata.c"
+ 
+@@ -288,13 +291,19 @@
+     return bits_left;
+ }
+ 
+-av_cold void ff_ps_init_common(void)
++#define PS_VLC_ELEMS ((1544 + 832 + 1024 + 1036) + (544 + 544) + (32 + 32 + 32 + 32))
++static VLCElem *vlc_buf; // ff_um_table
++
++av_cold int ff_ps_init_common(void)
+ {
+-    static VLCElem vlc_buf[(1544 + 832 + 1024 + 1036) +
+-                           (544 + 544) + (32 + 32 + 32 + 32)];
+-    VLCInitState state = VLC_INIT_STATE(vlc_buf);
++    VLCInitState state;
+     const uint8_t (*tab)[2] = aacps_huff_tabs;
+ 
++    if (vlc_buf)
++        return 0;
++    if (ff_um_table(&vlc_buf, NULL, PS_VLC_ELEMS * sizeof(*vlc_buf)) < 0)
++        return AVERROR(ENOMEM);
++    state = (VLCInitState){ .table = vlc_buf, .size = PS_VLC_ELEMS };
+     for (int i = 0; i < FF_ARRAY_ELEMS(vlc_ps); i++) {
+         vlc_ps[i] =
+             ff_vlc_init_tables_from_lengths(&state, i <= 5 ? 9 : 5, huff_sizes[i],
+@@ -303,4 +312,5 @@
+                                             huff_offset[i], 0);
+         tab += huff_sizes[i];
+     }
++    return 0;
+ }
+--- a/libavcodec/aacps_tablegen.h
++++ b/libavcodec/aacps_tablegen.h
+@@ -39,16 +39,26 @@
+ #define NR_ALLPASS_BANDS34 50
+ #define PS_AP_LINKS 3
+ #define TABLE_CONST
+-static float pd_re_smooth[8*8*8];
+-static float pd_im_smooth[8*8*8];
+-static float HA[46][8][4];
+-static float HB[46][8][4];
+-static DECLARE_ALIGNED(16, float, f20_0_8) [ 8][8][2];
+-static DECLARE_ALIGNED(16, float, f34_0_12)[12][8][2];
+-static DECLARE_ALIGNED(16, float, f34_1_8) [ 8][8][2];
+-static DECLARE_ALIGNED(16, float, f34_2_4) [ 4][8][2];
+-static TABLE_CONST DECLARE_ALIGNED(16, float, Q_fract_allpass)[2][50][3][2];
+-static DECLARE_ALIGNED(16, float, phi_fract)[2][50][2];
++static struct PSTables {
++    DECLARE_ALIGNED(16, float, f20_0_8_) [ 8][8][2];
++    DECLARE_ALIGNED(16, float, f34_0_12_)[12][8][2];
++    DECLARE_ALIGNED(16, float, f34_1_8_) [ 8][8][2];
++    DECLARE_ALIGNED(16, float, f34_2_4_) [ 4][8][2];
++    DECLARE_ALIGNED(16, float, Q_fract_allpass_)[2][50][3][2];
++    DECLARE_ALIGNED(16, float, phi_fract_)[2][50][2];
++    float HA_[46][8][4], HB_[46][8][4];
++    float pd_re_smooth_[8*8*8], pd_im_smooth_[8*8*8];
++} *ps_tables; // ff_um_table
++#define f20_0_8         ps_tables->f20_0_8_
++#define f34_0_12        ps_tables->f34_0_12_
++#define f34_1_8         ps_tables->f34_1_8_
++#define f34_2_4         ps_tables->f34_2_4_
++#define Q_fract_allpass ps_tables->Q_fract_allpass_
++#define phi_fract       ps_tables->phi_fract_
++#define HA              ps_tables->HA_
++#define HB              ps_tables->HB_
++#define pd_re_smooth    ps_tables->pd_re_smooth_
++#define pd_im_smooth    ps_tables->pd_im_smooth_
+ 
+ static const float g0_Q8[] = {
+     0.00746082949812f, 0.02270420949825f, 0.04546865930473f, 0.07266113929591f,
+--- a/libavcodec/aacsbr_template.c
++++ b/libavcodec/aacsbr_template.c
+@@ -38,20 +38,13 @@
+ #include "libavutil/qsort.h"
+ #include "libavutil/mem.h"
+ 
+-typedef struct ExtChannelElement {
+-    ChannelElement ch;
+-    PredictorState predictor_state[2][MAX_PREDICTORS];
+-    SpectralBandReplication sbr;
+-} ExtChannelElement;
+-
+ static inline SpectralBandReplication *get_sbr(ChannelElement *ch)
+ {
+-    return &((ExtChannelElement*)ch)->sbr;
++    return ch->sbr;
+ }
+ 
+ av_cold void AAC_RENAME(ff_aac_sbr_init)(void)
+ {
+-    AAC_RENAME(ff_ps_init)();
+ }
+ 
+ /** Places SBR in pure upsampling mode. */
+@@ -67,20 +60,20 @@
+     memset(&sbr->spectrum_params, -1, sizeof(SpectrumParameters));
+ }
+ 
+-av_cold int AAC_RENAME(ff_aac_sbr_ctx_alloc_init)(AACDecContext *ac,
+-                                                  ChannelElement **che, int id_aac)
++/* 260 KiB that only HE-AAC needs, and most files are not: made with the first data for it. NULL: no memory */
++static SpectralBandReplication *need_sbr(ChannelElement *che, int id_aac)
+ {
+-    SpectralBandReplication *sbr;
+-    ExtChannelElement *ext = av_mallocz(sizeof(*ext));
++    SpectralBandReplication *sbr = che->sbr;
+     int ret;
+     float scale;
+ 
+-    if (!ext)
+-        return AVERROR(ENOMEM);
+-    *che = &ext->ch;
+-    sbr  = &ext->sbr;
+-    ext->ch.ch[0].AAC_RENAME(predictor_state) = ext->predictor_state[0];
+-    ext->ch.ch[1].AAC_RENAME(predictor_state) = ext->predictor_state[1];
++    if (sbr)
++        return sbr;
++    if (ff_aacdec_sbr_tables() < 0)
++        return NULL;
++    sbr = av_mallocz(sizeof(*sbr));
++    if (!sbr)
++        return NULL;
+ 
+     sbr->kx[0] = sbr->kx[1];
+     sbr->id_aac = id_aac;
+@@ -95,28 +88,40 @@
+     ret = av_tx_init(&sbr->mdct, &sbr->mdct_fn,
+                      USE_FIXED ? AV_TX_INT32_MDCT : AV_TX_FLOAT_MDCT,
+                      1, 64, &scale, 0);
+-    if (ret < 0)
+-        return ret;
+-
+     scale = USE_FIXED ? -1.0 : -2.0 * 32768;
+-    ret = av_tx_init(&sbr->mdct_ana, &sbr->mdct_ana_fn,
+-                     USE_FIXED ? AV_TX_INT32_MDCT : AV_TX_FLOAT_MDCT,
+-                     1, 64, &scale, 0);
+-    if (ret < 0)
+-        return ret;
++    if (ret >= 0)
++        ret = av_tx_init(&sbr->mdct_ana, &sbr->mdct_ana_fn,
++                         USE_FIXED ? AV_TX_INT32_MDCT : AV_TX_FLOAT_MDCT,
++                         1, 64, &scale, 0);
++    if (ret < 0) {
++        av_tx_uninit(&sbr->mdct);
++        av_free(sbr);
++        return NULL;
++    }
+ 
+-    AAC_RENAME(ff_ps_ctx_init)(&sbr->ps);
+     AAC_RENAME(ff_sbrdsp_init)(&sbr->dsp);
+     aacsbr_func_ptr_init(&sbr->c);
++    return che->sbr = sbr;
++}
+ 
+-    return 0;
++av_cold int AAC_RENAME(ff_aac_sbr_ctx_alloc_init)(AACDecContext *ac,
++                                                  ChannelElement **che, int id_aac)
++{
++    *che = av_mallocz(offsetof(ChannelElement, us));
++    return *che ? 0 : AVERROR(ENOMEM);
+ }
+ 
+ av_cold void AAC_RENAME(ff_aac_sbr_ctx_close)(ChannelElement *che)
+ {
+     SpectralBandReplication *sbr = get_sbr(che);
++    av_freep(&che->ch[0].AAC_RENAME(predictor_state));
++    av_freep(&che->ch[1].AAC_RENAME(predictor_state));
++    if (!sbr)
++        return;
+     av_tx_uninit(&sbr->mdct);
+     av_tx_uninit(&sbr->mdct_ana);
++    av_freep(&sbr->ps);
++    av_freep(&che->sbr);
+ }
+ 
+ static int qsort_comparison_function_int16(const void *a, const void *b)
+@@ -974,7 +979,14 @@
+             skip_bits_long(gb, *num_bits_left); // bs_fill_bits
+             *num_bits_left = 0;
+         } else {
+-            *num_bits_left -= ff_ps_read_data(ac->avctx, gb, &sbr->ps.common, *num_bits_left);
++            if (!sbr->ps && AAC_RENAME(ff_ps_init)() >= 0 && (sbr->ps = av_mallocz(sizeof(*sbr->ps))))
++                AAC_RENAME(ff_ps_ctx_init)(sbr->ps);
++            if (!sbr->ps) {
++                skip_bits_long(gb, *num_bits_left);
++                *num_bits_left = 0;
++                break;
++            }
++            *num_bits_left -= ff_ps_read_data(ac->avctx, gb, &sbr->ps->common, *num_bits_left);
+             ac->avctx->profile = AV_PROFILE_AAC_HE_V2;
+             // ensure the warning is not printed if PS extension is present
+             ac->warned_he_aac_mono = 1;
+@@ -1135,11 +1147,13 @@
+                                             GetBitContext *gb_host, int crc,
+                                             int cnt, int id_aac)
+ {
+-    SpectralBandReplication *sbr = get_sbr(che);
++    SpectralBandReplication *sbr = need_sbr(che, id_aac);
+     unsigned int num_sbr_bits = 0, num_align_bits;
+     unsigned bytes_read;
+     GetBitContext gbc = *gb_host, *gb = &gbc;
+     skip_bits_long(gb_host, cnt*8 - 4);
++    if (!sbr)
++        return cnt;
+ 
+     sbr->reset = 0;
+ 
+@@ -1211,10 +1225,12 @@
+                                 int sbr_ch, int indep_flag)
+ {
+     int ret;
+-    SpectralBandReplication *sbr = get_sbr(che);
++    SpectralBandReplication *sbr = need_sbr(che, sbr_ch == 2 ? TYPE_CPE : TYPE_SCE);
+     int info_present = 1;
+     int header_present = 1;
+ 
++    if (!sbr)
++        return AVERROR(ENOMEM);
+     sbr->reset = 0;
+     sbr->usac = 1;
+ 
+@@ -1673,12 +1689,14 @@
+                                   int id_aac, void *L_, void *R_)
+ {
+     INTFLOAT *L = L_, *R = R_;
+-    SpectralBandReplication *sbr = get_sbr(che);
+-    int downsampled = ac->oc[1].m4ac.ext_sample_rate < sbr->sample_rate;
++    SpectralBandReplication *sbr = need_sbr(che, id_aac);
++    int downsampled = sbr && ac->oc[1].m4ac.ext_sample_rate < sbr->sample_rate;
+     int ch;
+     int nch = (id_aac == TYPE_CPE) ? 2 : 1;
+     int err;
+ 
++    if (!sbr)
++        return;
+     if (id_aac != sbr->id_aac) {
+         av_log(ac->avctx, id_aac == TYPE_LFE ? AV_LOG_VERBOSE : AV_LOG_WARNING,
+             "element type mismatch %d != %d\n", id_aac, sbr->id_aac);
+@@ -1744,8 +1762,8 @@
+     }
+ 
+     if (ac->oc[1].m4ac.ps == 1) {
+-        if (sbr->ps.common.start) {
+-            AAC_RENAME(ff_ps_apply)(&sbr->ps, sbr->X[0], sbr->X[1], sbr->kx[1] + sbr->m[1]);
++        if (sbr->ps && sbr->ps->common.start) {
++            AAC_RENAME(ff_ps_apply)(sbr->ps, sbr->X[0], sbr->X[1], sbr->kx[1] + sbr->m[1]);
+         } else {
+             memcpy(sbr->X[1], sbr->X[0], sizeof(sbr->X[0]));
+         }
+--- a/libavcodec/cbrt_data.h
++++ b/libavcodec/cbrt_data.h
+@@ -33,8 +33,8 @@
+ #else
+ void ff_cbrt_tableinit(void);
+ void ff_cbrt_tableinit_fixed(void);
+-extern uint32_t ff_cbrt_tab[1 << 13];
+-extern uint32_t ff_cbrt_tab_fixed[1 << 13];
++extern uint32_t *ff_cbrt_tab; // ff_um_table
++extern uint32_t *ff_cbrt_tab_fixed;
+ #endif
+ 
+ #endif
+--- a/libavcodec/cbrt_tablegen.h
++++ b/libavcodec/cbrt_tablegen.h
+@@ -35,39 +35,14 @@
+ #define CBRT(x) av_float2int((float)(x))
+ #endif
+ 
+-uint32_t AAC_RENAME(ff_cbrt_tab)[1 << 13];
++uint32_t *AAC_RENAME(ff_cbrt_tab);
+ 
++/* The caller has made room for it (ff_um_table) */
+ av_cold void AAC_RENAME(ff_cbrt_tableinit)(void)
+ {
+-    static double cbrt_tab_dbl[1 << 13];
+-    if (!AAC_RENAME(ff_cbrt_tab)[(1<<13) - 1]) {
+-        int i, j, k;
+-        double cbrt_val;
+-
+-        for (i = 1; i < 1<<13; i++)
+-            cbrt_tab_dbl[i] = 1;
+-
+-        /* have to take care of non-squarefree numbers */
+-        for (i = 2; i < 90; i++) {
+-            if (cbrt_tab_dbl[i] == 1) {
+-                cbrt_val = i * cbrt(i);
+-                for (k = i; k < 1<<13; k *= i)
+-                    for (j = k; j < 1<<13; j += k)
+-                        cbrt_tab_dbl[j] *= cbrt_val;
+-            }
+-        }
+-
+-        for (i = 91; i <= 8191; i+= 2) {
+-            if (cbrt_tab_dbl[i] == 1) {
+-                cbrt_val = i * cbrt(i);
+-                for (j = i; j < 1<<13; j += i)
+-                    cbrt_tab_dbl[j] *= cbrt_val;
+-            }
+-        }
+-
+-        for (i = 0; i < 1<<13; i++)
+-            AAC_RENAME(ff_cbrt_tab)[i] = CBRT(cbrt_tab_dbl[i]);
+-    }
++    /* One by one: a little slower than by the prime factors, but without another table of 64 KiB */
++    for (int i = 1; i < 1<<13; i++)
++        AAC_RENAME(ff_cbrt_tab)[i] = CBRT(i * cbrt(i));
+ }
+ 
+ #endif /* AVCODEC_CBRT_TABLEGEN_H */
+--- a/libavcodec/mpegaudio_tablegen.h
++++ b/libavcodec/mpegaudio_tablegen.h
+@@ -39,8 +39,9 @@
+ 
+ #if defined(BUILD_TABLES) || USE_FLOATS
+ #define FLOAT_TABLE
+-static float exp_table_float[512];
+-static float expval_table_float[512][16];
++static struct MPAPowers { float exp[512], expval[512][16]; } *mpa_powers; // ff_um_table
++#define exp_table_float    mpa_powers->exp
++#define expval_table_float mpa_powers->expval
+ #endif
+ 
+ #define IMDCT_SCALAR 1.759
+--- a/libavcodec/mpegaudiodata.h
++++ b/libavcodec/mpegaudiodata.h
+@@ -79,6 +79,7 @@
+ 
+ /* Initialize tables shared between the fixed and
+  * floating point MPEG audio decoders. */
++int ff_mpegaudiodec_common_tables(void); // before it
+ void ff_mpegaudiodec_common_init_static(void);
+ FF_VISIBILITY_POP_HIDDEN
+ 
+--- a/libavcodec/mpegaudiodec_common.c
++++ b/libavcodec/mpegaudiodec_common.c
+@@ -29,11 +29,11 @@
+ 
+ #include "libavutil/avassert.h"
+ #include "libavutil/libm.h"
++#include "libavutil/mem.h"
+ #include "libavutil/thread.h"
+ 
+ #include "mpegaudiodata.h"
+ 
+-#include "mpegaudiodec_common_tablegen.h"
+ 
+ uint16_t ff_scale_factor_modshift[64];
+ 
+@@ -65,8 +65,9 @@
+ 
+ /* mpegaudio layer 3 huffman tables */
+ const VLCElem *ff_huff_vlc[16];
+-static VLCElem huff_vlc_tables[128 + 128 + 128 + 130 + 128 + 154 + 166 + 142 +
+-                               204 + 190 + 170 + 542 + 460 + 662 + 414];
++#define HUFF_VLC_ELEMS (128 + 128 + 128 + 130 + 128 + 154 + 166 + 142 + \
++                        204 + 190 + 170 + 542 + 460 + 662 + 414)
++static VLCElem *huff_vlc_tables; // ff_um_table
+ VLC ff_huff_quad_vlc[2];
+ static VLCElem huff_quad_vlc_tables[64 + 16];
+ 
+@@ -401,7 +402,7 @@
+ 
+ static av_cold void mpegaudiodec_common_init_static(void)
+ {
+-    VLCInitState state = VLC_INIT_STATE(huff_vlc_tables);
++    VLCInitState state = { .table = huff_vlc_tables, .size = HUFF_VLC_ELEMS };
+     const uint8_t *huff_sym = mpa_huffsymbols, *huff_lens = mpa_hufflens;
+     int offset;
+ 
+@@ -470,12 +471,17 @@
+             }
+         }
+     }
+-    mpegaudiodec_common_tableinit();
+ }
+ 
++static AVOnce init_static_once = AV_ONCE_INIT;
++
++av_cold int ff_mpegaudiodec_common_tables(void)
++{
++    return ff_um_table(&huff_vlc_tables, &init_static_once, HUFF_VLC_ELEMS * sizeof(*huff_vlc_tables));
++}
++
+ av_cold void ff_mpegaudiodec_common_init_static(void)
+ {
+-    static AVOnce init_static_once = AV_ONCE_INIT;
+ 
+     ff_thread_once(&init_static_once, mpegaudiodec_common_init_static);
+ }
+--- a/libavcodec/mpegaudiodec_template.c
++++ b/libavcodec/mpegaudiodec_template.c
+@@ -224,8 +224,12 @@
+     unsigned int m;
+     int e;
+ 
+-    e  = ff_table_4_3_exp  [4 * value + (exponent & 3)];
+-    m  = ff_table_4_3_value[4 * value + (exponent & 3)];
++    /* Only values from 15 on come here, a few in a loud frame: worked out as they come instead of from tables of 160 KiB */
++    static const double exp2_lut[4] = {
++        1.00000000000000000000, 1.18920711500272106672, M_SQRT2, 1.68179283050742908606,
++    };
++    m = llrint(frexp(value / 1.759 * cbrt(value) * exp2_lut[exponent & 3], &e) * (1LL << 31));
++    e = 31 - 5 + 100 - FRAC_BITS - e;
+     e -= exponent >> 2;
+ #ifdef DEBUG
+     if(e < 1)
+@@ -310,6 +314,10 @@
+     if (avctx->codec_id == AV_CODEC_ID_MP3ADU)
+         s->adu_mode = 1;
+ 
++#if USE_FLOATS
++    if (ff_um_table(&mpa_powers, &init_static_once, sizeof(*mpa_powers)) < 0 || ff_mpegaudiodec_common_tables() < 0)
++        return AVERROR(ENOMEM);
++#endif
+     ff_thread_once(&init_static_once, decode_init_static);
+ 
+     return 0;
+--- a/libavcodec/options.c
++++ b/libavcodec/options.c
+@@ -36,7 +36,18 @@
+ #include <string.h>
+ 
+ FF_DISABLE_DEPRECATION_WARNINGS
+-#include "options_table.h"
++/* In place of options_table.h: nobody sets one by its name here, so only the defaults count, and of those only the ones that are
++ * not zero and that a decoder for sound looks at. 30 KiB less with the texts. */
++#define OFFSET(x) offsetof(AVCodecContext, x)
++#define D AV_OPT_FLAG_AUDIO_PARAM | AV_OPT_FLAG_DECODING_PARAM
++static const AVOption avcodec_options[] = {
++    { "threads",            NULL, OFFSET(thread_count),       AV_OPT_TYPE_INT, { .i64 = 1 }, 0, INT_MAX, D },
++    { "thread_type",        NULL, OFFSET(thread_type),        AV_OPT_TYPE_INT, { .i64 = FF_THREAD_FRAME | FF_THREAD_SLICE }, 0, INT_MAX, D },
++    { "bug",                NULL, OFFSET(workaround_bugs),    AV_OPT_TYPE_INT, { .i64 = FF_BUG_AUTODETECT }, INT_MIN, INT_MAX, D },
++    { "request_sample_fmt", NULL, OFFSET(request_sample_fmt), AV_OPT_TYPE_SAMPLE_FMT, { .i64 = AV_SAMPLE_FMT_NONE }, -1, INT_MAX, D },
++    { "max_samples",        NULL, OFFSET(max_samples),        AV_OPT_TYPE_INT64, { .i64 = INT_MAX }, 0, INT_MAX, D },
++    { NULL },
++};
+ FF_ENABLE_DEPRECATION_WARNINGS
+ 
+ static const char* context_to_name(void* ptr) {
+--- a/libavcodec/sbr.h
++++ b/libavcodec/sbr.h
+@@ -171,7 +171,7 @@
+     ///The number of frequency bands in f_master
+     AAC_SIGNE          n_master;
+     SBRData            data[2];
+-    PSContext          ps;
++    PSContext         *ps; ///< made when the first data for it comes: 134 KiB
+     ///N_Low and N_High respectively, the number of frequency bands for low and high resolution
+     AAC_SIGNE          n[2];
+     ///Number of noise floor bands
+--- a/libavcodec/sinewin_tablegen.h
++++ b/libavcodec/sinewin_tablegen.h
+@@ -41,9 +41,7 @@
+ SINETABLE( 256);
+ SINETABLE( 512);
+ SINETABLE(1024);
+-SINETABLE(2048);
+-SINETABLE(4096);
+-SINETABLE(8192);
++/* The longer ones, 56 KiB, are for WMA and other codecs that this FFmpeg does not have */
+ #else
+ #include "libavcodec/sinewin_tables.h"
+ #endif
+@@ -52,7 +50,6 @@
+     NULL, NULL, NULL, NULL, NULL, // unused
+     ff_sine_32,   ff_sine_64,   ff_sine_128,
+     ff_sine_256,  ff_sine_512,  ff_sine_1024,
+-    ff_sine_2048, ff_sine_4096, ff_sine_8192,
+ };
+ 
+ // Generate a sine window.
+@@ -76,9 +73,6 @@
+ INIT_FF_SINE_WINDOW_INIT_FUNC(8)
+ INIT_FF_SINE_WINDOW_INIT_FUNC(9)
+ INIT_FF_SINE_WINDOW_INIT_FUNC(10)
+-INIT_FF_SINE_WINDOW_INIT_FUNC(11)
+-INIT_FF_SINE_WINDOW_INIT_FUNC(12)
+-INIT_FF_SINE_WINDOW_INIT_FUNC(13)
+ 
+ static void (*const sine_window_init_func_array[])(void) = {
+     init_ff_sine_window_5,
+@@ -87,14 +81,10 @@
+     init_ff_sine_window_8,
+     init_ff_sine_window_9,
+     init_ff_sine_window_10,
+-    init_ff_sine_window_11,
+-    init_ff_sine_window_12,
+-    init_ff_sine_window_13,
+ };
+ 
+-static AVOnce init_sine_window_once[9] = {
+-    AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT,
+-    AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT
++static AVOnce init_sine_window_once[6] = {
++    AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT, AV_ONCE_INIT
+ };
+ #endif
+ 
+--- a/libavcodec/vorbis_data.c
++++ b/libavcodec/vorbis_data.c
+@@ -50,6 +50,7 @@
+     { 0 }
+ };
+ 
++#if 0 /* vorbisdec.c works out those that a file needs */
+ DECLARE_ALIGNED(16, static const float, vwin64)[32] = {
+     0.0009460463F, 0.0085006468F, 0.0235352254F, 0.0458950567F,
+     0.0753351908F, 0.1115073077F, 0.1539457973F, 0.2020557475F,
+@@ -2113,6 +2114,7 @@
+     0.9999999999F, 1.0000000000F, 1.0000000000F, 1.0000000000F,
+     1.0000000000F, 1.0000000000F, 1.0000000000F, 1.0000000000F,
+ };
++#endif
+ 
+ const float ff_vorbis_floor1_inverse_db_table[256]={
+     1.0649863e-07F, 1.1341951e-07F, 1.2079015e-07F, 1.2863978e-07F,
+@@ -2181,7 +2183,9 @@
+     0.82788260F,    0.88168307F,    0.9389798F,     1.F,
+ };
+ 
++#if 0
+ const float * const ff_vorbis_vwin[8] = {
+       vwin64,  vwin128,  vwin256,  vwin512,
+     vwin1024, vwin2048, vwin4096, vwin8192
+ };
++#endif
+--- a/libavcodec/vorbisdec.c
++++ b/libavcodec/vorbisdec.c
+@@ -47,7 +47,7 @@
+ 
+ #define V_NB_BITS 8
+ #define V_NB_BITS2 11
+-#define V_MAX_VLCS (1 << 16)
++#define V_MAX_VLCS (1 << 13)
+ #define V_MAX_PARTITIONS (1 << 20)
+ 
+ typedef struct vorbis_codebook {
+@@ -143,7 +143,7 @@
+     uint32_t      bitrate_nominal;
+     uint32_t      bitrate_minimum;
+     uint32_t      blocksize[2];
+-    const float  *win[2];
++    float        *win[2];
+     uint16_t      codebook_count;
+     vorbis_codebook *codebooks;
+     uint8_t       floor_count;
+@@ -191,10 +191,26 @@
+ 
+ // Free all allocated memory -----------------------------------------
+ 
++/* The two a file needs are worked out: all eight as tables took 32 KiB */
++static av_cold int make_window(float **win, int n)
++{
++    av_freep(win);
++    *win = av_malloc_array(n, sizeof(**win));
++    if (!*win)
++        return AVERROR(ENOMEM);
++    for (int i = 0; i < n; i++) {
++        double s = sin((i + 0.5) / n * M_PI_2);
++        (*win)[i] = sin(M_PI_2 * s * s);
++    }
++    return 0;
++}
++
+ static void vorbis_free(vorbis_context *vc)
+ {
+     int i;
+ 
++    av_freep(&vc->win[0]);
++    av_freep(&vc->win[1]);
+     av_freep(&vc->channel_residues);
+     av_freep(&vc->saved);
+     av_freep(&vc->fdsp);
+@@ -1003,8 +1019,8 @@
+     }
+     vc->blocksize[0] = (1 << bl0);
+     vc->blocksize[1] = (1 << bl1);
+-    vc->win[0] = ff_vorbis_vwin[bl0 - 6];
+-    vc->win[1] = ff_vorbis_vwin[bl1 - 6];
++    if (make_window(&vc->win[0], vc->blocksize[0] / 2) < 0 || make_window(&vc->win[1], vc->blocksize[1] / 2) < 0)
++        return AVERROR(ENOMEM);
+ 
+     if ((get_bits1(gb)) == 0) {
+         av_log(vc->avctx, AV_LOG_ERROR, " Vorbis id header packet corrupt (framing flag not set). \n");
+--- a/libavutil/internal.h
++++ b/libavutil/internal.h
+@@ -114,6 +114,10 @@
+  */
+ void avpriv_request_sample(void *avc,
+                            const char *msg, ...) av_printf_format(2, 3);
++#ifndef UM_WITH_MESSAGES
++#define avpriv_report_missing_feature(avc, ...) ((void)(avc))
++#define avpriv_request_sample(avc, ...) ((void)(avc))
++#endif
+ 
+ #if HAVE_LIBC_MSVCRT
+ #include <crtversion.h>
+--- a/libavutil/log.c
++++ b/libavutil/log.c
+@@ -1,3 +1,4 @@
++#define UM_WITH_MESSAGES
+ /*
+  * log functions
+  * Copyright (c) 2003 Michel Bardiaux
+--- a/libavutil/log.h
++++ b/libavutil/log.h
+@@ -236,6 +236,9 @@
+  *        subsequent arguments are converted to output.
+  */
+ void av_log(void *avcl, int level, const char *fmt, ...) av_printf_format(3, 4);
++#ifndef UM_WITH_MESSAGES /* Nobody reads them: without their texts the decoders are much smaller */
++#define av_log(avcl, level, ...) ((void)(avcl))
++#endif
+ 
+ /**
+  * Send the specified message to the log once with the initial_level and then with
+@@ -257,6 +260,9 @@
+  *        must not be accessed by 2 Threads simultaneously.
+  */
+ void av_log_once(void* avcl, int initial_level, int subsequent_level, int *state, const char *fmt, ...) av_printf_format(5, 6);
++#ifndef UM_WITH_MESSAGES
++#define av_log_once(avcl, first, next, state, ...) ((void)(avcl), (void)(state))
++#endif
+ 
+ 
+ /**
+--- a/libavutil/mem.c
++++ b/libavutil/mem.c
+@@ -253,6 +253,40 @@
+     av_free(val);
+ }
+ 
++static struct { void *slot; char *once; } um_tables[16];
++
++int ff_um_table(void *slot, char *once, size_t size)
++{
++    void *val;
++
++    memcpy(&val, slot, sizeof(val));
++    if (val)
++        return 0;
++    for (int i = 0; i < FF_ARRAY_ELEMS(um_tables); i++)
++        if (!um_tables[i].slot) {
++            val = av_mallocz(size);
++            if (!val)
++                return AVERROR(ENOMEM);
++            memcpy(slot, &val, sizeof(val));
++            um_tables[i].slot = slot;
++            um_tables[i].once = once;
++            if (once)
++                *once = 0;
++            return 0;
++        }
++    return AVERROR(ENOMEM);
++}
++
++void ff_um_tables_free(void)
++{
++    for (int i = 0; i < FF_ARRAY_ELEMS(um_tables) && um_tables[i].slot; i++) {
++        av_freep(um_tables[i].slot);
++        if (um_tables[i].once)
++            *um_tables[i].once = 0;
++        um_tables[i].slot = NULL;
++    }
++}
++
+ void *av_mallocz(size_t size)
+ {
+     void *ptr = av_malloc(size);
+--- a/libavutil/mem.h
++++ b/libavutil/mem.h
+@@ -378,6 +378,15 @@
+ void av_freep(void *ptr);
+ 
+ /**
++ * A table that only one kind of file needs: made when that file is opened, given back by ff_um_tables_free. Zeros.
++ * @param slot address of the pointer to it, which becomes NULL again
++ * @param once address of its AVOnce, which begins anew with it, or NULL
++ * @return 0, also when it is there already, or AVERROR(ENOMEM)
++ */
++int ff_um_table(void *slot, char *once, size_t size);
++void ff_um_tables_free(void);
++
++/**
+  * Duplicate a string.
+  *
+  * @param s String to be duplicated

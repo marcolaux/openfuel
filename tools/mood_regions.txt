@@ -1,0 +1,58 @@
+# Regions of tools/mood_measure.py: camp time region x0 y0 x1 y1, in pixels of the common 838x544 picture
+# (PC and port alike). * matches every camp or time; the most exact lines win; several lines of one name are one region.
+# Correct them with the pictures sheets/regions_*.png of a run. "hud" is left out of every region, "whole" is added.
+
+# compass, minimap, dials
+* * hud 0 32 838 68
+* * hud 28 370 180 505
+* * hud 632 352 838 544
+
+# ground in light: the open ground left and right of the car, in front of the camp
+* * ground_light 20 228 180 266
+* * ground_light 660 228 818 266
+# ground in shade: the ground under the car
+* * ground_shade 312 512 520 542
+# the player's vehicle, the side turned away from the camp
+* * car 340 225 500 320
+# camp lorries behind the flare: at night lit by the camp's lamps
+* * lorries 345 115 500 170
+# the rear lamp of the buggy (it is on at 22:00)
+* * rearlamp 405 332 433 357
+
+# sky, camp by camp (the same camera at every hour)
+firstcamp * sky 0 0 225 30
+craterlake * sky 188 0 400 30
+craterlake * sky 188 70 225 90
+grandcanyon * sky 180 0 370 30
+grandcanyon * sky 265 72 372 130
+grandcanyon * sky 722 70 835 120
+rainier * sky 252 0 285 30
+rainier * sky 262 68 285 92
+saltlake * sky 180 0 500 30
+saltlake * sky 285 70 340 110
+saltlake * sky 440 70 505 110
+sanddunes * sky 300 70 500 105
+sanddunes * sky 560 0 660 30
+
+# the sun and round it: only where it is in or close to the picture
+sanddunes * sun 205 68 265 105
+sanddunes * sunside 150 70 330 150
+firstcamp * sun 240 0 420 30
+firstcamp * sun 150 70 270 110
+firstcamp * sunside 190 100 420 190
+grandcanyon * sunside 0 70 110 130
+rainier * sunside 150 0 290 100
+
+# the smoke over the camp fire, and its red core
+craterlake * smoke 280 88 345 145
+craterlake * flare 312 145 342 165
+firstcamp * smoke 400 90 455 150
+firstcamp * flare 418 155 445 178
+grandcanyon * smoke 275 95 335 150
+grandcanyon * flare 310 155 340 175
+rainier * smoke 285 95 350 150
+rainier * flare 312 152 342 172
+saltlake * smoke 275 88 340 145
+saltlake * flare 312 140 345 165
+sanddunes * smoke 295 95 345 150
+sanddunes * flare 318 152 348 175

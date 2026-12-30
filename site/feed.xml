@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>urn:openfuel:history</id>
+  <title>OpenFUEL — History &amp; Devlog</title>
+  <subtitle>Progress, hardware measurements and release notes for OpenFUEL, the open-source reimplementation of FUEL (2009).</subtitle>
+  <updated>2026-12-30T12:00:00Z</updated>
+  <link href="history.html" rel="alternate"/>
+  <link href="feed.xml" rel="self"/>
+  <author>
+    <name>OpenFUEL contributors</name>
+  </author>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-music-loudness</id>
+    <title>The procedural music is as loud as the game&#x27;s own</title>
+    <updated>2026-12-30T23:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-30-music-loudness" rel="alternate"/>
+    <summary>Played on the console, the music written for this port was far too quiet beside the original. In a race it was about 10 decibels below the game&#x27;s own tracks, in free ride about 1.5 below. Races are now about 9 decibels...</summary>
+    <content type="html">&lt;p&gt;Played on the console, the music written for this port was far too quiet beside the original. In a race it was about 10 decibels below the game&amp;#x27;s own tracks, in free ride about 1.5 below.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Races&lt;/strong&gt; are now about 9 decibels louder and within 1.5 of the original&amp;#x27;s average.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Free ride&lt;/strong&gt; is about 3 decibels louder, a little above the average of the original, whose loud passages lie there.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;It still breathes:&lt;/strong&gt; calm and hectic parts are about as far apart as before. The drums&amp;#x27; highest peaks are turned down 4 milliseconds before they are heard, so nothing is cut off.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;The numbers were measured on a computer with the code of the game. On a PS Vita it was played the same day and judged by ear: all is well.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-radio-voices-removed</id>
+    <title>The option for radio voices is gone</title>
+    <updated>2026-12-30T22:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-30-radio-voices-removed" rel="alternate"/>
+    <summary>Playing the game on the console brought up Spanish voices that nobody could explain. They came from the port&#x27;s own option RADIO VOICES, off by default, which played recordings from the PC game&#x27;s MUSIC/DIALOG folder...</summary>
+    <content type="html">&lt;p&gt;Playing the game on the console brought up Spanish voices that nobody could explain. They came from the port&amp;#x27;s own option RADIO VOICES, off by default, which played recordings from the PC game&amp;#x27;s &lt;code&gt;MUSIC/DIALOG&lt;/code&gt; folder. These turned out to be dialogue of an earlier game of the studio, not messages of FUEL, and FUEL itself never plays them. The option and its menu row are removed. Saves stay as they are, and the folder is no longer needed (about 50 MB).&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-final-build-hour</id>
+    <title>An hour on the console without a restart</title>
+    <updated>2026-12-30T21:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-30-final-build-hour" rel="alternate"/>
+    <summary>The build before the two sound changes above ran on a PS Vita for 58 minutes without a new start: 16 career races, two of them in Performance, and time in the free ride at three camps. It did not crash or run out of...</summary>
+    <content type="html">&lt;p&gt;The build before the two sound changes above ran on a PS Vita for 58 minutes without a new start: 16 career races, two of them in Performance, and time in the free ride at three camps.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;It did not crash or run out of memory, and the music had no gaps.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The last races ran like the first:&lt;/strong&gt; race 5 at 29.9 pictures a second both times, race 2 at 29.6 and 29.5.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Still there:&lt;/strong&gt; a few single pictures took longer, the longest 0.1 seconds. For one of them the cause is known, the first rain or snow, see the next entry. The others are not explained yet.&lt;/li&gt;&lt;li&gt;A session of many hours has not been tried.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-signs-and-rain</id>
+    <title>One short stutter gone, another only partly</title>
+    <updated>2026-12-30T20:00:00Z</updated>
+    <category term="Performance"/>
+    <link href="history.html#2026-12-30-signs-and-rain" rel="alternate"/>
+    <summary>All 72 career races were measured on the console. In a few of them, single pictures took much longer than the rest. Two causes were found. Signs of far gates: once a second the game worked out the exact ground below...</summary>
+    <content type="html">&lt;p&gt;All 72 career races were measured on the console. In a few of them, single pictures took much longer than the rest. Two causes were found.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Signs of far gates&lt;/strong&gt;: once a second the game worked out the exact ground below every checkpoint sign of the race, even kilometres away. That took up to 0.07 seconds. Far signs now use a simpler height until you come closer.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;First rain or snow&lt;/strong&gt;: the drops and flakes were made in one go when it first rained or snowed, which took up to 0.06 seconds. They are now made in small steps, as long as the graphics memory has room for them.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;Measured on the console later that day: the signs are gone from the long pictures, and the longest in race 22 is 0.05 seconds instead of 0.07. The rain is only partly solved. After a fresh start the longest picture of race 28 is 0.05 seconds instead of 0.08, but in a longer session, with less memory free, the picture can still stop once for about 0.06 seconds.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-all-72-races</id>
+    <title>All 72 career races driven on the console</title>
+    <updated>2026-12-30T19:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-30-all-72-races" rel="alternate"/>
+    <summary>Last night a PS Vita drove every career race by itself, the first 90 seconds of each, in Quality, the default. On average they ran at 29.8 pictures a second, and 99.1 % of the pictures came on time. No race crashed or...</summary>
+    <content type="html">&lt;p&gt;Last night a PS Vita drove every career race by itself, the first 90 seconds of each, in Quality, the default. On average they ran at 29.8 pictures a second, and 99.1 % of the pictures came on time. No race crashed or ran out of memory.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;The slowest races&lt;/strong&gt; are 3 and 60, with 29.3 pictures a second and 95 to 96 % on time. No race is below 95 %.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The slowest second&lt;/strong&gt; of a race has 28.7 pictures in the middle race. In 59 of the 72 races it has 27 or more.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;In six races&lt;/strong&gt; one second had fewer than 25 pictures. In races 3, 29 and 60 the graphics chip is at its limit. In races 36, 61 and 68 it was the short film while the vehicle is put back on the track.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Two stops&lt;/strong&gt; of about 0.15 seconds were found in races 5 and 13, where a large camp comes near.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;The film and the stop near a camp have been repaired since, as the entries below tell. These numbers are from before that. Driven again on the console later that day, races 36 and 61 play the film and races 5 and 13 pass the camp without a stop.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-tidy-and-licences</id>
+    <title>Tidied up for the release, with every licence in the package</title>
+    <updated>2026-12-30T18:00:00Z</updated>
+    <category term="Build &amp; Tools"/>
+    <link href="history.html#2026-12-30-tidy-and-licences" rel="alternate"/>
+    <summary>Before the first release the code was gone through once more, and the package now says what is in it. About 1,000 lines that nothing used any more are gone: functions, constants and four switches of dropped experiments...</summary>
+    <content type="html">&lt;p&gt;Before the first release the code was gone through once more, and the package now says what is in it.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;About 1,000 lines that nothing used any more are gone: functions, constants and four switches of dropped experiments. The game looks and plays the same.&lt;/li&gt;&lt;li&gt;&lt;code&gt;NOTICE&lt;/code&gt; names every library linked into the program and the six CC0 sample sets behind the new music. The licence texts are in &lt;code&gt;licenses/&lt;/code&gt; and inside the VPK.&lt;/li&gt;&lt;li&gt;The release script refuses a package that lacks one of these texts.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-camp-slices</id>
+    <title>No more stop when a camp comes near</title>
+    <updated>2026-12-30T17:00:00Z</updated>
+    <category term="Performance"/>
+    <link href="history.html#2026-12-30-camp-slices" rel="alternate"/>
+    <summary>When you drove towards a camp, the picture could stop for about 0.15 seconds while the camp was given to the graphics chip. On the console this was seen in Career Races 5 and 13. The work is now cut into small pieces...</summary>
+    <content type="html">&lt;p&gt;When you drove towards a camp, the picture could stop for about 0.15 seconds while the camp was given to the graphics chip. On the console this was seen in Career Races 5 and 13.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;The work is now cut into small pieces, one a picture, and part of it moved to the thread that reads the camp from the memory card.&lt;/li&gt;&lt;li&gt;In the emulator the longest piece takes 1.7 to 2.7 ms instead of 32 to 48. The camp is there a little sooner than before and looks the same.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;On the console, measured later that day, the longest single picture is now 59 ms in race 5 and 53 ms in race 13, instead of 162 and 151.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-way-back-film</id>
+    <title>Getting back on the track without a stutter</title>
+    <updated>2026-12-29T16:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-way-back-film" rel="alternate"/>
+    <summary>In race 36 the console once took 0.15 seconds for a single picture. The tornado passing by looked guilty, but it was the short film that covers the picture while the vehicle is put back on the track. The cause: the...</summary>
+    <content type="html">&lt;p&gt;In race 36 the console once took 0.15 seconds for a single picture. The tornado passing by looked guilty, but it was the short film that covers the picture while the vehicle is put back on the track.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;The cause&lt;/strong&gt;: the black sheet of that film has a soft shadow made of 18 layers, and for a few pictures all of them lie over the whole screen. Each was drawn with the full lighting of the world, only to come out black.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The change&lt;/strong&gt;: sheet and shadow are now drawn as plain black. The film looks the same. On the console, measured on 30 December, the longest picture while it plays takes 48 ms in race 36 instead of 150, and 42 ms in race 61 instead of 117.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-openfuel-rename</id>
+    <title>Renamed to OpenFUEL and linked the GitHub repository</title>
+    <updated>2026-12-29T15:00:00Z</updated>
+    <category term="Project"/>
+    <link href="history.html#2026-12-29-openfuel-rename" rel="alternate"/>
+    <summary>Adopted OpenFUEL (openfuel) as the project name to reflect the broader multi-platform plan beyond PlayStation Vita — targeting Windows, Linux, macOS and potentially Nintendo 3DS after the Vita 1.0 release. Public...</summary>
+    <content type="html">&lt;p&gt;Adopted &lt;strong&gt;OpenFUEL&lt;/strong&gt; (&lt;code&gt;openfuel&lt;/code&gt;) as the project name to reflect the broader multi-platform plan beyond PlayStation Vita — targeting &lt;strong&gt;Windows, Linux, macOS&lt;/strong&gt; and potentially &lt;strong&gt;Nintendo 3DS&lt;/strong&gt; after the Vita 1.0 release.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;Public repository at &lt;a href=&quot;https://github.com/marcolaux/openfuel&quot;&gt;github.com/marcolaux/openfuel&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;The files to download for the PlayStation Vita are called &lt;code&gt;openfuel-vita-1.0.vpk&lt;/code&gt; and &lt;code&gt;openfuel-vita-1.0-with-music.vpk&lt;/code&gt;. The name under the icon stays FUEL.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-foam-and-numbers</id>
+    <title>Foam at the lakes, a calm sun, and new numbers from the console</title>
+    <updated>2026-12-29T14:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-foam-and-numbers" rel="alternate"/>
+    <summary>Measured on a PS Vita in Quality, with nothing late or missing: race 20 now averages 29.6 to 29.7 pictures a second, its slowest whole second 25.5 to 26.0; race 57 averages 29.9 with 28.5 in the slowest second, race 3...</summary>
+    <content type="html">&lt;p&gt;Measured on a PS Vita in Quality, with nothing late or missing: race 20 now averages 29.6 to 29.7 pictures a second, its slowest whole second 25.5 to 26.0; race 57 averages 29.9 with 28.5 in the slowest second, race 3 29.5 to 29.6 with 24.2 to 24.5.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;The ground under the lakes&lt;/strong&gt;, no longer drawn, saves 1.5 ms of the graphics chip per picture in race 20 and about 2 ms at its bridge. In race 3 it brings nothing that can be shown.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Smoke outside the picture and the faster smaller-of-two-numbers&lt;/strong&gt; save 0.4 and 0.5 ms of the processor in race 3. Finding plants and ground without divisions brings nothing that can be shown; it stays, the picture is the same.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Foam at the shores&lt;/strong&gt; of the lakes is back in Performance and Quality. The opaque water had lost it. Its edge is harder than in the original. It takes about 1 ms of the graphics chip beside a shore and up to 2.8 ms with a whole lake in view.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The sun behind camp smoke&lt;/strong&gt; is no longer a hard yellow or magenta disc by day.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The light of the sun&lt;/strong&gt; no longer jumps between two states in the dark corners of the picture.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Red flags before a low sun&lt;/strong&gt; stay red. In a strong glow they had turned olive, seen on the console at the first camp at 21:00. The green ground there in the late afternoon is gone too.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Mornings at Crater Lake&lt;/strong&gt; were too golden: the glow took the sun for hidden, because the map it asked does not know the hollow the camp lies in. It asks the real ground now, and flags and trees there look as in the original again.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;A lesson:&lt;/strong&gt; the emulator cannot read its own picture and guesses how bright it has to be, at Sand Dunes at dusk nearly twice too bright. The console&amp;#x27;s picture there is close to the PC. Pictures are compared at the console&amp;#x27;s brightness from now on.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-evening-build</id>
+    <title>Measured on the console: what helped, what went back, and the ground under the lakes</title>
+    <updated>2026-12-29T13:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-evening-build" rel="alternate"/>
+    <summary>The last build drove 20 times through races 20, 57 and 3 on a PS Vita, with nothing late or missing. In Quality, race 57 averages 29.9 pictures a second, race 20 29.4 to 29.5 and race 3 29.5. The slowest whole second...</summary>
+    <content type="html">&lt;p&gt;The last build drove 20 times through races 20, 57 and 3 on a PS Vita, with nothing late or missing. In Quality, race 57 averages 29.9 pictures a second, race 20 29.4 to 29.5 and race 3 29.5. The slowest whole second was 28.4 in race 57, 25.0 in race 20 and 24.4 in race 3. Two changes of the entry below brought nothing there and are off again: the smaller pieces of ground behind hills, and halls and containers as walls that hide things.&lt;/p&gt;
+            &lt;p&gt;New since then, not measured on the console yet:&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;The ground under the lakes&lt;/strong&gt; is no longer drawn. The water is opaque in Performance and Quality, but its bed was sent all the same: 19,000 to 24,000 of about 60,000 triangles of ground and water at the slowest place of race 20, counted on the Mac. Thin cracks between water tiles are nearly gone with it.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Less work for the processor&lt;/strong&gt; at the start of a race: smoke outside the picture is left out, taking the smaller of two numbers no longer goes through the C library, and plants and ground find their tiles without divisions.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Heavy things far away&lt;/strong&gt; (&lt;code&gt;objheavypx&lt;/code&gt;) fade out once they cover only a few pixels; in race 20 these are scrap cars. On in Performance and Quality.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Dust in the wind&lt;/strong&gt; no longer ends in a straight line on the ground.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Tyre tracks&lt;/strong&gt; keep the shadow of the vehicle; before, they shone through it as a pale patch.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Less green in the golden light&lt;/strong&gt; of the late afternoon. At the first camp at 18:30 it had come out greener than in the original.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Graphics: Quality or Performance&lt;/strong&gt; is one option for the whole game now, races and free ride alike, with a note that explains both. Quality is the default.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-ground-gaps-unseen-work</id>
+    <title>Gaps in the ground closed, and less work for what nobody sees</title>
+    <updated>2026-12-29T12:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-ground-gaps-unseen-work" rel="alternate"/>
+    <summary>Where ground tiles of two sizes meet, a thin gap could let the sky or far ground show through, for example across a distant road. Tiles now hang a small wall from their edge, and a count from 124 cameras finds no gap...</summary>
+    <content type="html">&lt;p&gt;Where ground tiles of two sizes meet, a thin gap could let the sky or far ground show through, for example across a distant road. Tiles now hang a small wall from their edge, and a count from 124 cameras finds no gap pixel left. This is on in all three modes.&lt;/p&gt;
+            &lt;p&gt;A search through everything that was drawn without being seen ended with these changes, all on in Performance and Quality:&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Ground behind hills&lt;/strong&gt; is looked for in smaller pieces: 3,000 to 8,400 triangles less a picture, counted on the Mac.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Halls and containers&lt;/strong&gt; hide what stands behind them too, not only the largest walls and decks. Objects behind great walls are left out like the ground; that saves about 1 ms of the graphics chip in race 20 on the console.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The golden glow&lt;/strong&gt; skips its work where it would add nothing, for example when driving away from the sun: 41 % of the glow pictures of race 20 in the emulator.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Small repeated objects&lt;/strong&gt; such as trees and tyres lie in video memory: up to 5.9 MiB more main memory free in the emulator.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;Except where the console is named, these are counts from the emulator or the Mac. The console runs are under way.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-detail-follows-load</id>
+    <title>Detail of far objects follows the load, and a lighter shadow for the player&#x27;s vehicle</title>
+    <updated>2026-12-29T11:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-detail-follows-load" rel="alternate"/>
+    <summary>Far objects carry up to several simpler versions of themselves in the game&#x27;s own data. When they are used now depends on how hard the graphics chip has to work: Detail by load (objauto): the simpler versions start at 50...</summary>
+    <content type="html">&lt;p&gt;Far objects carry up to several simpler versions of themselves in the game&amp;#x27;s own data. When they are used now depends on how hard the graphics chip has to work:&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Detail by load (&lt;code&gt;objauto&lt;/code&gt;):&lt;/strong&gt; the simpler versions start at 50 % of the original&amp;#x27;s distances. When the picture has had to be drawn smaller for about ten seconds they slide to 35 %, over eight seconds, so objects change one after the other. A step to 25 % was tried and taken out again: a hall beside the road lost its windows. On in Performance and Quality; replayed on 13 recorded console races, not yet driven on the console.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Shadow of the player&amp;#x27;s vehicle (&lt;code&gt;carcaster&lt;/code&gt;):&lt;/strong&gt; it is cast from a simpler version, 2,200 triangles instead of 5,000 to 8,000, with 630 KiB less memory on average. On in Performance and Quality, not yet measured on the console.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Heavy things far away (&lt;code&gt;objheavypx&lt;/code&gt;):&lt;/strong&gt; a new switch, off for now, fades out far things of 600 triangles or more once they cover only a few pixels. In race 20 these are two kinds of scrap cars. Barriers, arrow boards and tyre stacks have fewer triangles and stay, and so do guard rails.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-great-objects-in-pieces</id>
+    <title>Great objects are drawn in pieces</title>
+    <updated>2026-12-29T10:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-great-objects-in-pieces" rel="alternate"/>
+    <summary>Bridge decks, buildings and walls that surround the car used to be drawn whole, however little of them was in view. While a place loads, their triangles are now sorted into pieces that lie together, and the picture and...</summary>
+    <content type="html">&lt;p&gt;Bridge decks, buildings and walls that surround the car used to be drawn whole, however little of them was in view. While a place loads, their triangles are now sorted into pieces that lie together, and the picture and the sun&amp;#x27;s shadow map draw only the pieces in view (&lt;code&gt;cutbig&lt;/code&gt;, on in Performance and Quality, off in Original).&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;In the emulator race 20 saves 700 to 4,700 triangles in the picture and 4,700 to 8,800 in the shadow map, depending on the place; race 57 saves 1,300 to 5,800 in the picture.&lt;/li&gt;&lt;li&gt;The pictures are the same with and without it. The gain on a real Vita is not measured yet.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-sky-sectors-and-bridge</id>
+    <title>Sky dome trimmed to the view, bridge occlusion by need, and tiles ahead of submit</title>
+    <updated>2026-12-29T09:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-sky-sectors-and-bridge" rel="alternate"/>
+    <summary>Three speed changes landed on the main line as the heaviest career races (races 3, 20 and 57) close in on the 98 % on-time goal on hardware: Sky dome by view (skysectors): Performance mode now draws only the patches of...</summary>
+    <content type="html">&lt;p&gt;Three speed changes landed on the main line as the heaviest career races (races 3, 20 and 57) close in on the 98 % on-time goal on hardware:&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Sky dome by view (&lt;code&gt;skysectors&lt;/code&gt;):&lt;/strong&gt; Performance mode now draws only the patches of the sky dome inside the camera frustum — 1,624 triangles instead of 9,216 from a car, with the same sky and &lt;code&gt;0.36 ms&lt;/code&gt; less work on the Vita&amp;#x27;s graphics chip measured in a flip drive of race 20.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Hidden ground by GPU need (&lt;code&gt;landhide 3&lt;/code&gt;):&lt;/strong&gt; leaving out ground hidden behind the great bridge deck of race 20 helps that race on the chip but cost processor time in races without bridges. Turning it on automatically only while the graphics chip is the bottleneck keeps it active for 90 to 95 % of race 20 and nearly dormant in race 57.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Tiles before the wait (&lt;code&gt;tileahead&lt;/code&gt;):&lt;/strong&gt; plant and ground tiles now update before the main thread waits on the render-submit thread, saving &lt;code&gt;1.5 ms&lt;/code&gt; of processor time per picture in race 57 (&lt;code&gt;1.2 ms&lt;/code&gt; in Quality) and &lt;code&gt;1.8 ms&lt;/code&gt; in race 3 on the console.&lt;/li&gt;&lt;li&gt;Two further switches landed off by default for upcoming console flip drives: spatial table lookup for placed world objects (&lt;code&gt;worldsearch&lt;/code&gt;) and bridge-wall culling for placed objects (&lt;code&gt;thinghide&lt;/code&gt;).&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-gxptool-and-mac-tar</id>
+    <title>Inspecting compiled GXM shaders on a computer, and macOS builds without xz</title>
+    <updated>2026-12-29T08:00:00Z</updated>
+    <category term="Build &amp; Tools"/>
+    <link href="history.html#2026-12-29-gxptool-and-mac-tar" rel="alternate"/>
+    <summary>Added tools/gxptool.py, which fetches VitaGX&#x27;s gxptool at a pinned commit into .deps/ and builds it on the computer so compiled .gxp shader binaries from the cache or release packs can be disassembled and inspected...</summary>
+    <content type="html">&lt;p&gt;Added &lt;code&gt;tools/gxptool.py&lt;/code&gt;, which fetches VitaGX&amp;#x27;s &lt;code&gt;gxptool&lt;/code&gt; at a pinned commit into &lt;code&gt;.deps/&lt;/code&gt; and builds it on the computer so compiled &lt;code&gt;.gxp&lt;/code&gt; shader binaries from the cache or release packs can be disassembled and inspected directly. Reading the listings confirmed that 16-bit half inputs are already fetched at 16-bit width by Sony&amp;#x27;s compiler.&lt;/p&gt;
+            &lt;p&gt;On the setup side, &lt;code&gt;./build.sh&lt;/code&gt; now unpacks the FFmpeg source archive for Bink films and &lt;strong&gt;MY MUSIC&lt;/strong&gt; on macOS through the system &lt;code&gt;bsdtar&lt;/code&gt; even when no separate &lt;code&gt;xz&lt;/code&gt; program is installed, and names &lt;code&gt;xz-utils&lt;/code&gt; explicitly in the Debian and Ubuntu prerequisites.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-races-in-a-row-memory</id>
+    <title>Driving 72 races in a row without running out of memory</title>
+    <updated>2026-12-29T07:00:00Z</updated>
+    <category term="Memory &amp; Streaming"/>
+    <link href="history.html#2026-12-29-races-in-a-row-memory" rel="alternate"/>
+    <summary>Driving race after race in one session exposed a memory cliff around the sixth career race: the archive of the camp you came from stayed in RAM regardless of how far away the race took place, and freed graphics blocks...</summary>
+    <content type="html">&lt;p&gt;Driving race after race in one session exposed a memory cliff around the sixth career race: the archive of the camp you came from stayed in RAM regardless of how far away the race took place, and freed graphics blocks waited for a rendered frame before returning — which never happens while a black loading screen is up.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;Distant camp archives are now dropped when memory is needed (&lt;code&gt;leavecamps&lt;/code&gt;), and retired world resources give their memory back behind the black screen before the incoming place loads (&lt;code&gt;leavefirst&lt;/code&gt;).&lt;/li&gt;&lt;li&gt;Verified across &lt;strong&gt;all 72 career races driven back-to-back&lt;/strong&gt; in both Performance and Quality in the emulator without a single allocation refusal; hardware confirmation is queued for the next console wave.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-wave-e12-console-speed</id>
+    <title>Whole-race PCH-2000 benchmarks, single-drive flip testing, and steady sun glow</title>
+    <updated>2026-12-29T06:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-29-wave-e12-console-speed" rel="alternate"/>
+    <summary>Measured full career races from start to finish on a PCH-2000 console with player settings. &quot;On time&quot; counts pictures delivered within 33.3 ms (30 pictures a second): Performance (default in races): race 9 at 99.6 %...</summary>
+    <content type="html">&lt;p&gt;Measured full career races from start to finish on a PCH-2000 console with player settings. &amp;quot;On time&amp;quot; counts pictures delivered within &lt;code&gt;33.3 ms&lt;/code&gt; (30 pictures a second):&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Performance (default in races):&lt;/strong&gt; race 9 at &lt;strong&gt;99.6 %&lt;/strong&gt;, race 57 at &lt;strong&gt;97.9 / 97.9 %&lt;/strong&gt;, race 3 at &lt;strong&gt;96.8 %&lt;/strong&gt;, and race 20 at &lt;strong&gt;96.6 / 96.8 %&lt;/strong&gt; (29.5 to 29.9 fps on average; about 24 fps in the heaviest second).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Quality (default in free ride, optional in races):&lt;/strong&gt; race 57 at &lt;strong&gt;92.1 / 92.4 %&lt;/strong&gt; and race 20 at &lt;strong&gt;92.8 / 91.4 %&lt;/strong&gt;; evening free ride from the first camp holds &lt;strong&gt;99.4 %&lt;/strong&gt; over five minutes.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Single-drive A/B testing (&lt;code&gt;flip&lt;/code&gt; and &lt;code&gt;tools/flip_report.py&lt;/code&gt;):&lt;/strong&gt; because two runs of a race vary by more than half a millisecond as AI packs spread differently, pose drives can now toggle switches every few moments inside a single drive alongside a no-op control switch. Console flip drives proved and enabled partial vertex-register copies (&lt;code&gt;regmask&lt;/code&gt;, &lt;code&gt;-0.9&lt;/code&gt; to &lt;code&gt;-1.7 ms&lt;/code&gt; CPU), per-vehicle centre haze (&lt;code&gt;carhaze&lt;/code&gt;, &lt;code&gt;-0.6&lt;/code&gt; to &lt;code&gt;-1.3 ms&lt;/code&gt; GPU), full daytime road brightness in Performance (&lt;code&gt;groundext&lt;/code&gt;), and original edge blur behind pause and result menus (&lt;code&gt;menublur&lt;/code&gt;).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Lighting hitches and flicker closed:&lt;/strong&gt; pre-allocating horizon-glow targets during loading removed a &lt;code&gt;160–195 ms&lt;/code&gt; stall on the first frame the glow appeared in a race, and marking sky pixels cleanly (&lt;code&gt;hglowskymark&lt;/code&gt;) stopped the daytime sun glow from oscillating between frames.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/race-forest.jpg&quot; alt=&quot;A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-29-menu-boot-films-and-vpks</id>
+    <title>Straight into the menu, reliable zone-film audio, MY MUSIC VOLUME, and dual VPKs</title>
+    <updated>2026-12-29T05:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-29-menu-boot-films-and-vpks" rel="alternate"/>
+    <summary>Polished the player flow from launch to race results and finalized the two-package release layout: Straight into the camp menu: after the intro film (skippable with any button) and the LOADING title picture, the menu of...</summary>
+    <content type="html">&lt;p&gt;Polished the player flow from launch to race results and finalized the two-package release layout:&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Straight into the camp menu:&lt;/strong&gt; after the intro film (skippable with any button) and the &lt;code&gt;LOADING&lt;/code&gt; title picture, the menu of the first camp now opens by itself — &lt;strong&gt;10 seconds&lt;/strong&gt; from launch without the film (&lt;strong&gt;33 seconds&lt;/strong&gt; with it), while the 3D camp world finishes streaming behind the menu (&lt;strong&gt;41 seconds&lt;/strong&gt; total without the film). In a brand-new game, the first zone&amp;#x27;s briefing film now waits until you first drive out of camp so the menu opens just as quickly as on an existing save.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Zone films keep their sound after heavy races:&lt;/strong&gt; Bink film playback now claims its audio output port and worker threads &lt;em&gt;before&lt;/em&gt; allocating video frame buffers, preventing silent zone cutscenes when heap space is tight after a race. Confirmed on the PS Vita across four post-race transitions (&lt;code&gt;2,190&lt;/code&gt; audio blocks, &lt;code&gt;0&lt;/code&gt; late, &lt;code&gt;0&lt;/code&gt; errors).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;MY MUSIC VOLUME and NEON resampling:&lt;/strong&gt; when &lt;code&gt;Options &amp;gt; Audio &amp;gt; MUSIC&lt;/code&gt; is set to &lt;code&gt;ALL&lt;/code&gt;, a new &lt;strong&gt;MY MUSIC VOLUME&lt;/strong&gt; row lets you step louder personal tracks down from &lt;code&gt;100 %&lt;/code&gt; to &lt;code&gt;10 %&lt;/code&gt; in &lt;code&gt;10 %&lt;/code&gt; increments without quieting the game&amp;#x27;s original or procedural music. The 48 kHz resampler now processes eight filter taps at once in ARM NEON without divisions.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Two VPKs from one build:&lt;/strong&gt; &lt;code&gt;./build.sh&lt;/code&gt; produces &lt;code&gt;openfuel-vita-1.0.vpk&lt;/code&gt; (&lt;code&gt;10 MB&lt;/code&gt;, without procedural packs) and &lt;code&gt;openfuel-vita-1.0-with-music.vpk&lt;/code&gt; (&lt;code&gt;350 MB&lt;/code&gt;, bundling CC0 procedural packs &lt;em&gt;Tide&lt;/em&gt;, &lt;em&gt;Motor&lt;/em&gt;, &lt;em&gt;Diesel&lt;/em&gt; and &lt;em&gt;Long Road&lt;/em&gt;), sharing the exact same &lt;code&gt;eboot.bin&lt;/code&gt; and offering FFmpeg&amp;#x27;s source archive alongside as required by the LGPL.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/my-music.jpg&quot; alt=&quot;The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+</feed>

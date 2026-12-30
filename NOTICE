@@ -1,0 +1,42 @@
+The MIT licence in LICENSE covers this project's own code and texts, and nothing else.
+
+A release also contains compiled shader programs (data/shaders/), most of them compiled from the shader source of the
+PC game FUEL, and the game's artwork on the PS Vita home screen (data/livearea/). Both belong to the rights holders of
+FUEL and are not under the project's licence. Screenshots under docs/images/ show the game's content.
+
+FUEL was made by Asobo Studio and published by Codemasters. This project is not affiliated with, endorsed by or
+supported by either of them or their successors. It contains no game data: you need your own copy of the game.
+
+The procedural music of a release (the packs described in data/music/: free ride and races) was made for this project from CC0 recordings; its sources and its
+licence are in data/music/README.md. It is not the game's music. The recordings are single notes and drum strokes from these
+sample sets, all published under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/):
+
+  Black And Green Guitars, by Karoryfer Samples   https://github.com/sfzinstruments/karoryfer.black-and-green-guitars
+  Growlybass, by Karoryfer Samples                https://github.com/sfzinstruments/karoryfer.growlybass
+  Pastabass, by Karoryfer Samples                 https://github.com/sfzinstruments/karoryfer.pastabass
+  Big Rusty Drums, by Karoryfer Samples           https://github.com/sfzinstruments/karoryfer.big-rusty-drums
+  Frankensnare, by Karoryfer Samples              https://github.com/sfzinstruments/karoryfer.frankensnare
+  Electric Guitar FSBS (direct), by FreePats      https://github.com/freepats/electric-guitar-FSBS-direct
+
+The VPK contains parts of FFmpeg (https://ffmpeg.org): the reader and the decoders for Bink, version 7.1.1, changed by
+tools/ffmpeg-bink-rows.patch (several pictures at once, and only the audio transforms Bink needs). FFmpeg is licensed under the GNU Lesser General Public License, version 2.1 or later; its
+text is in licenses/FFmpeg-LGPLv2.1.txt, here and in the VPK. The source is
+ffmpeg-7.1.1.tar.xz, offered beside the VPKs of a release and at https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz (SHA-256
+733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1); tools/build_ffmpeg_vita.sh fetches, checks, changes
+and builds it, and "./build.sh" links the program with it, so that you can put in a changed FFmpeg. "./build.sh"
+without the step "bink" makes a program without it.
+
+FFmpeg 7.1.1 is in the VPK a second time, as the module user_music.suprx with the decoders for the files of MY MUSIC (MP3, AAC,
+ALAC, Vorbis, Opus, FLAC), changed by tools/ffmpeg-music-tables.patch (smaller tables). The same licence and source apply.
+tools/build_user_music.sh fetches, checks, changes and builds it; a changed module can also simply replace the file in the VPK.
+A few files of FFmpeg have a notice of their own: licenses/FFmpeg-other-notices.txt.
+
+Every program made with the VitaSDK (https://vitasdk.org) contains parts of it. In the VPK these are, with their texts in licenses/:
+
+  newlib, the C library, changed for the PS Vita by the VitaSDK: several BSD-like and MIT-like licences   newlib.txt, VitaSDK.txt
+  the stubs that connect the program to the system software (vita-headers): MIT                          VitaSDK.txt
+  libstdc++ and libgcc of GCC 15.2.0: GNU GPL, version 3, with the GCC Runtime Library Exception 3.1      GCC-runtime.txt
+
+The program calls Sony's shader compiler libshacccg.suprx when it is on the console. It is not in the VPK.
+
+Bink is a format of RAD Game Tools / Epic Games.

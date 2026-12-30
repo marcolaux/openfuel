@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installing &amp; controls — OpenFUEL</title>
+  <meta name="description" content="How to put OpenFUEL onto a PlayStation Vita from a release VPK or build it with one command from your own PC copy of FUEL.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/atom+xml" title="OpenFUEL History" href="feed.xml">
+</head>
+<body class="has-sky" data-sky-range="sub">
+  <div class="sky-fallback" aria-hidden="true"></div>
+  <canvas id="fuel-world-canvas" class="sky-backdrop" aria-hidden="true"></canvas>
+  <div class="sky-veil" aria-hidden="true"></div>
+
+  <header class="site-nav-bar">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="19.5" cy="8.5" r="3.2"/>
+            <path d="M2.5 19.5L9.5 10.5L15 16.5L18.8 12.5L25.5 19.5H2.5Z"/>
+            <path d="M11.5 24.5L14 19.5L16.5 24.5" opacity="0.72"/>
+          </svg>
+        </span>
+        <span>OpenFUEL</span>
+      </a>
+      <nav class="nav-links" id="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="history.html">Devlog</a>
+        <a href="journey.html">How it was made</a>
+        <a href="install.html" aria-current="page">Installing</a>
+        <a href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="scheme-btn" data-scheme-toggle>Light</button>
+        <a class="btn btn-primary nav-cta" href="install.html#short-way">Installing</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-head">
+      <div class="wrap">
+        <h1 class="h-section">Installing &amp; controls</h1>
+        <p class="lede">
+          From your own PC copy of <em>FUEL</em> to driving on a PlayStation Vita. Either copy the game and install a
+          release VPK, or build the VPK yourself with <code>./build.sh</code>.
+        </p>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <div class="wrap doc-layout">
+      <aside class="toc-sidebar" aria-label="Sections">
+        <ul class="toc-nav">
+          <li><a href="#short-way">The short way (VPK)</a></li>
+          <li><a href="#first-start">First start</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#settings">Graphics &amp; settings</a></li>
+          <li><a href="#music-films">Music, My Music &amp; films</a></li>
+          <li><a href="#build-yourself">Building it yourself</a></li>
+          <li><a href="#shaders">Shaders &amp; messages</a></li>
+          <li><a href="#troubleshooting">When something goes wrong</a></li>
+        </ul>
+      </aside>
+
+      <div class="prose prose-surface">
+        <section class="chapter-block" id="short-way" data-reveal>
+          <h2>The short way: copy the game, install the VPK</h2>
+          <p>
+            You need a <strong>PS Vita with homebrew</strong> (HENkaku / Ens&#333;), VitaShell, about <strong>4.5 GB free</strong>
+            (<strong>5.3 GB</strong> for the version with procedural music), your own installed copy of <strong>FUEL for PC</strong>,
+            and one of the two VPKs from <a class="text-link" href="https://github.com/marcolaux/openfuel/releases" rel="noopener">GitHub Releases</a>.
+            No computer programs or shader compiler are needed.
+          </p>
+          <ol>
+            <li><strong>Copy the whole game.</strong> Connect the Vita over USB in VitaShell and copy everything in the folder of the installed PC game (the one with <code>FUEL.exe</code>) to <code>ux0:data/fuel</code>, so <code>ux0:data/fuel/WORLD/USA1.DPC</code> exists (4.1 GB).</li>
+            <li><strong>Install the VPK</strong> with VitaShell.</li>
+            <li><strong>Start FUEL.</strong> To update later, install the new VPK over the old one.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Holds</th>
+                  <th>Size</th>
+                  <th>Installed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>openfuel-vita-1.0.vpk</code></td>
+                  <td>Everything except the procedural music</td>
+                  <td>10 MB</td>
+                  <td>33 MB</td>
+                </tr>
+                <tr>
+                  <td><code>openfuel-vita-1.0-with-music.vpk</code></td>
+                  <td>The same program, plus procedural music for free ride and races</td>
+                  <td>350 MB</td>
+                  <td>446 MB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter-block" id="first-start" data-reveal>
+          <h2>First start</h2>
+          <p>
+            The intro film starts about 4 seconds after launch (any button skips it), followed by the title picture. The
+            menu opens on its own at <strong>10 seconds</strong> without the film, while the first camp finishes loading
+            behind it (~41 seconds in all). Progress is saved under <code>ux0:data/fuel/saves</code>; the port keeps its
+            own notes in <code>ux0:data/fuelgx</code>.
+          </p>
+          <figure class="prose-figure">
+            <img src="../docs/images/start-title.jpg" alt="The title picture: the FUEL logo between motorbikes and a buggy, LOADING at the bottom right" loading="lazy" data-lightbox>
+            <figcaption>The title picture stands while the menu loads behind it.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter-block" id="controls" data-reveal>
+          <h2>Controls</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Vita</th><th>While driving</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>Left stick</kbd> or <kbd>D-pad</kbd></td><td>Steer, lean</td></tr>
+                <tr><td><kbd>Right stick</kbd></td><td>Look around</td></tr>
+                <tr><td><kbd>R</kbd> or <kbd>Cross</kbd></td><td>Accelerate</td></tr>
+                <tr><td><kbd>L</kbd></td><td>Brake, reverse</td></tr>
+                <tr><td><kbd>Square</kbd></td><td>Handbrake</td></tr>
+                <tr><td><kbd>Triangle</kbd></td><td>Back to the track</td></tr>
+                <tr><td><kbd>Circle</kbd></td><td>Hide or show the 3D GPS</td></tr>
+                <tr><td><kbd>Select</kbd></td><td>The map</td></tr>
+                <tr><td><kbd>Start</kbd></td><td>Pause menu</td></tr>
+                <tr><td><kbd>L</kbd> + <kbd>Start</kbd></td><td>Next camera view</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            In menus: D-pad or left stick to choose, <kbd>Cross</kbd> to accept, <kbd>Circle</kbd> to go back, <kbd>L</kbd>
+            and <kbd>R</kbd> to change the page.
+          </p>
+          <p>
+            Accelerate, brake, handbrake, back to the track, GPS, camera view and the map can be put on other buttons:
+            <strong>Options &gt; Controls</strong>, then <kbd>Square</kbd>. &ldquo;Default controls&rdquo; at the bottom puts
+            everything back.
+          </p>
+          <figure class="prose-figure">
+            <img src="../docs/images/controls-custom.jpg" alt="The list of the seven actions of the ride with their buttons, and Default controls below them" loading="lazy" data-lightbox>
+            <figcaption>Reassigning the seven driving actions on the controls page.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter-block" id="settings" data-reveal>
+          <h2>Graphics &amp; settings</h2>
+          <ul>
+            <li><strong>Options &gt; Display &gt; Graphics:</strong> <code>Quality</code> (default: more grass, plants, mist and smoke, and objects from farther away) or <code>Performance</code> (less of these; sharper and a little smoother in busy places). Counts at once, in the pause of a race too.</li>
+            <li><strong>Options &gt; Language:</strong> the console&rsquo;s language, or English, French, Spanish, German or Italian.</li>
+            <li><strong>Options &gt; WEATHER:</strong> kind of weather and time of day in free ride.</li>
+            <li><strong>Options &gt; Audio:</strong> volumes.</li>
+          </ul>
+        </section>
+
+        <section class="chapter-block" id="music-films" data-reveal>
+          <h2>Music, My Music &amp; films</h2>
+          <p>By default you hear the original soundtrack from your PC copy. Change it under <strong>Options &gt; Audio &gt; MUSIC</strong>:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>MUSIC</th><th>What plays</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>ORIGINAL</strong> (default)</td><td>The music of your PC copy</td></tr>
+                <tr><td><strong>PROCEDURAL</strong></td><td><em>Tide</em> in free ride, and in races music (<em>Motor</em>, <em>Diesel</em>, <em>Long Road</em>) that follows what happens in the race; offered when installed</td></tr>
+                <tr><td><strong>MY MUSIC</strong></td><td>Your files from <code>ux0:data/fuel/mymusic/freeride</code> and <code>ux0:data/fuel/mymusic/race</code>, in random order</td></tr>
+                <tr><td><strong>ALL</strong></td><td>Everything installed, drawn by chance (~30 % original); adds <strong>MY MUSIC VOLUME</strong> to quiet loud files</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            To add the procedural music to the 10 MB VPK later, copy any of <code>freeride_proc.pack</code> (37 MB),
+            <code>race_motor.pack</code> (126 MB), <code>race_diesel.pack</code> (144 MB) or <code>race_longroad.pack</code>
+            (105 MB) from a release into <code>ux0:data/fuel/MUSIC/</code>. Each works on its own.
+          </p>
+          <p>
+            <strong>My Music formats:</strong> MP3, AAC, M4A (AAC and ALAC), OGG, OPUS, FLAC and WAV (up to 2,000 files;
+            one level of album subfolders is read). <strong>Films:</strong> read straight from <code>ux0:data/fuel/VIDEOS/720P/*.bik</code>
+            (0.8 GB); if you need the space you can leave <code>VIDEOS</code> out.
+          </p>
+          <figure class="prose-figure">
+            <img src="../docs/images/my-music.jpg" alt="The Audio page with MUSIC on ALL: below it MY MUSIC VOLUME, then the two folders, the formats and the number of files found in each" loading="lazy" data-lightbox>
+            <figcaption>The Audio page with MUSIC on ALL and MY MUSIC VOLUME shown below it.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter-block" id="build-yourself" data-reveal>
+          <h2>Building it yourself</h2>
+          <p>
+            You need your installed PC copy of <em>FUEL</em>, about 7 GB free on your computer, and these tools. The
+            build never installs anything system-wide and never runs <code>sudo</code>:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>System</th><th>Command</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>macOS</strong></td><td><code>xcode-select --install</code>, then <code>brew install cmake ninja</code></td></tr>
+                <tr><td><strong>Debian, Ubuntu</strong></td><td><code>sudo apt update &amp;&amp; sudo apt install python3 python3-venv build-essential cmake ninja-build curl bzip2 xz-utils git</code></td></tr>
+                <tr><td><strong>Windows</strong></td><td><code>wsl --install -d Ubuntu</code> in PowerShell, then the Ubuntu line above (<code>C:\Games\FUEL</code> is <code>/mnt/c/Games/FUEL</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre data-copy><code>git clone https://github.com/marcolaux/openfuel.git
+cd openfuel
+./build.sh "/path/to/FUEL"</code></pre>
+          <p>
+            It tells you what it will download (~110 MB), asks, and runs for 6 to 15 minutes; re-running continues where
+            it stopped. The output lands in <code>~/openfuel-setup</code>: install <code>openfuel-vita-1.0.vpk</code> and
+            copy the contents of <code>ux0/data/</code> into <code>ux0:data/</code> (~4.0 GB). Do not pass that folder on
+            &mdash; it holds the game&rsquo;s data.
+          </p>
+        </section>
+
+        <section class="chapter-block" id="shaders" data-reveal>
+          <h2>Shaders &amp; messages</h2>
+          <p>
+            Release VPKs already carry all compiled shader programs (27 MiB), so Sony&rsquo;s on-console compiler
+            (<code>ur0:data/libshacccg.suprx</code>) is not needed unless you have a different PC edition or built a VPK
+            yourself without <code>data/shaders/</code>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Message begins with</th><th>What to do</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>&ldquo;FUEL needs the files of the PC game.&rdquo;</td><td>Copy the full installed PC game folder into <code>ux0:data/fuel</code>.</td></tr>
+                <tr><td>&ldquo;The files of the game are one folder too deep.&rdquo;</td><td>Move the files up one folder so <code>WORLD/USA1.DPC</code> sits directly in <code>ux0:data/fuel</code>.</td></tr>
+                <tr><td>&ldquo;This VPK holds no shader programs.&rdquo;</td><td>Self-built VPK without <code>data/shaders/</code>. Use a release VPK or put <code>libshacccg.suprx</code> in <code>ur0:data/</code>.</td></tr>
+                <tr><td>&ldquo;This VPK lacks shader programs for your edition of FUEL.&rdquo;</td><td>Different PC edition and no compiler present. Put <code>libshacccg.suprx</code> in <code>ur0:data/</code>.</td></tr>
+                <tr><td>&ldquo;The console makes the shader programs...&rdquo;</td><td>One-time compile running on the Vita. Plug in power and wait; safe to continue next start if interrupted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter-block" id="troubleshooting" data-reveal>
+          <h2>When something goes wrong</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>What you see</th><th>Fix</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>... is not the game: there is no WORLD/USA1.DPC</code></td><td>Point <code>./build.sh</code> at the installed PC game folder holding <code>FUEL.exe</code>, not the installer.</td></tr>
+                <tr><td><code>MISSING</code> lines before step 1</td><td>Install the packages listed under <a class="text-link" href="#build-yourself">Building it yourself</a>.</td></tr>
+                <tr><td><code>PROCEDURAL</code> not offered in Audio</td><td>You installed the 10 MB VPK and have no <code>.pack</code> files in <code>ux0:data/fuel/MUSIC/</code>.</td></tr>
+                <tr><td>Original music plays instead of <em>Tide</em></td><td>A file in <code>ux0:data/fuel/MUSIC/freeride_proc.pack</code> overrides the VPK&rsquo;s pack; replace or delete that file.</td></tr>
+                <tr><td>No films, or films stutter</td><td><code>ux0:data/fuel/VIDEOS</code> was left out, or the memory card cannot keep up while reading.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-bottom foot-bottom-compact">
+        <span>OpenFUEL &mdash; open-source reimplementation of <em>FUEL</em> (2009). Contains no game data.</span>
+        <span><a class="text-link" href="index.html">Overview</a> &middot; <a class="text-link" href="history.html">Devlog</a> &middot; <a class="text-link" href="journey.html">How it was made</a> &middot; <a class="text-link" href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a> &middot; <a class="text-link" href="feed.xml">Atom</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="fuel-world.js"></script>
+</body>
+</html>

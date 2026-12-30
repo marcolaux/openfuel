@@ -1,0 +1,15 @@
+# What a release carries beside the source (tools/release_assets.py). sha256, path in the tree.
+# The music packs are files of their own in a release, not in its tree; copied to data/music/ they are built in.
+# The checksums are written anew after every delivery.
+f6ce38ee4362799215a63817a7bbe98ec3a17bffedb8c33726a800cb0c7255bb  data/livearea/icon0.png
+dda8d5ee1e0a73378741938267bd1c3f025764aa97fbad9c4f11846147f0a7c4  data/livearea/pic0.png
+2a88c45d07ba3f9a41db742197283589dd52654de835d1c95f54d9189691534c  data/livearea/bg.png
+6ff927a07acac797cc176841ec0d870f0d10464e70529f4a53f0a2b7ac20df7c  data/livearea/startup.png
+41d7582adb5b4debbcf2e95fa0333bdccbead7eb8b79a13c3d1f34348b4906f0  data/shaders/shadercache.pack
+ad7bcd3369c1556234ab3938157a2841a857d917e171ea05f8506acd18018407  data/shaders/shadervariants.pack
+01627ce41af569f9d841c3f1b86d8bbb041e2baa7e847d744efdec9eb10fc847  data/shaders/index.txt
+baf2ed8616944ff9a2da3022e72b3b7ba6785657c7095d77873f8412ce69d0f7  data/music/freeride_proc.pack
+aa6bc80d13d6a0a8b65ca054d29d0c0ca819b774cd742d7eb0064932dd5bd814  data/music/race_motor.pack
+a942c92c5e7a47750a0a8f1de49ff75c9a7985bddc4ed78f70525b1bb6719343  data/music/race_diesel.pack
+b300195bfdbc540ee9bb672f1ea8e80e2a64a5865459a9301f95910fcd410f6b  data/music/race_longroad.pack
+9e03a25f9dbf7829ff09b60af49e390ee620960827ea78bbb313f9ac43900d45  data/shaders/usedshaders.txt

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How FUEL got onto a PS Vita — OpenFUEL</title>
+  <meta name="description" content="How OpenFUEL rebuilt FUEL (2009) for the PlayStation Vita from 20 December 2026 onwards, wrong turns and screenshots included.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/atom+xml" title="OpenFUEL History" href="feed.xml">
+</head>
+<body class="has-sky" data-sky-range="sub">
+  <div class="sky-fallback" aria-hidden="true"></div>
+  <canvas id="fuel-world-canvas" class="sky-backdrop" aria-hidden="true"></canvas>
+  <div class="sky-veil" aria-hidden="true"></div>
+
+  <header class="site-nav-bar">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="19.5" cy="8.5" r="3.2"/>
+            <path d="M2.5 19.5L9.5 10.5L15 16.5L18.8 12.5L25.5 19.5H2.5Z"/>
+            <path d="M11.5 24.5L14 19.5L16.5 24.5" opacity="0.72"/>
+          </svg>
+        </span>
+        <span>OpenFUEL</span>
+      </a>
+      <nav class="nav-links" id="site-nav" data-site-nav aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="history.html">Devlog</a>
+        <a href="journey.html" aria-current="page">How it was made</a>
+        <a href="install.html">Installing</a>
+        <a href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="scheme-btn" data-scheme-toggle>Light</button>
+        <a class="btn btn-primary nav-cta" href="install.html">Installing</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-head">
+      <div class="wrap">
+        <h1 class="h-section">How FUEL got onto a PS Vita</h1>
+        <p class="lede">
+          The story of this port for readers who like to see how such a thing is made. No programming needed, wrong
+          turns included. All of it happened from 20 December 2026 on; newer changes continue in the
+          <a class="text-link" href="history.html">Devlog</a>.
+        </p>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <div class="wrap doc-layout">
+      <aside class="toc-sidebar" aria-label="Chapters">
+        <ul class="toc-nav">
+          <li><a href="#ch1">1. A renderer written down</a></li>
+          <li><a href="#ch2">2. The first triangle</a></li>
+          <li><a href="#ch3">3. Shaders</a></li>
+          <li><a href="#ch4">4. The world</a></li>
+          <li><a href="#ch5">5. Vehicles</a></li>
+          <li><a href="#ch6">6. Menus</a></li>
+          <li><a href="#ch7">7. Sound</a></li>
+          <li><a href="#ch8">8. Holding it against the PC</a></li>
+          <li><a href="#ch9">9. Speed on the console</a></li>
+          <li><a href="#ch10">10. Now</a></li>
+          <li><a href="#under-the-hood">Code &amp; technical notes</a></li>
+        </ul>
+      </aside>
+
+      <div class="prose prose-surface">
+        <section class="chapter-block" id="ch1" data-reveal>
+          <h2>1. A renderer written down again</h2>
+          <p>
+            <em>FUEL</em> came out for Windows, Xbox 360 and PlayStation 3, and its source code was never made public.
+            Because there was never a PlayStation Vita version, bringing it over meant writing a new program from scratch
+            that reads the PC game&rsquo;s files and behaves like the original.
+          </p>
+          <p>
+            The head start came from earlier work studying the PC version&rsquo;s Direct3D&nbsp;9 drawing layer,
+            reconstructed piece by piece until its behaviour was clear: 2,954 out of 33,259 functions across 4.5&nbsp;million
+            bytes in the PC program (4.7&nbsp;%).
+          </p>
+          <p>
+            On 20 December 2026, this project asked whether that drawing layer could run on the Vita&rsquo;s graphics chip
+            (GXM). The game asks its graphics layer for 86 operations; OpenFUEL implements the same list for the Vita,
+            then builds terrain, vehicle physics, menus and sound around it &mdash; guided by what the PC program and its
+            files show.
+          </p>
+        </section>
+
+        <section class="chapter-block" id="ch2" data-reveal>
+          <h2>2. The first triangle</h2>
+          <p>On 20 December, about half an hour after the first commit, Vita3K showed this:</p>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/first-triangle.jpg" alt="A coloured triangle and two checkerboard squares on a dark background" loading="lazy" data-lightbox>
+              <figcaption>Half an hour in: first GXM triangle, textures and render target.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/first-model.jpg" alt="A blue motorbike and a yellow question mark on a dark blue background" loading="lazy" data-lightbox>
+              <figcaption>Hours later on a real PS Vita: first 3D model read from the game&rsquo;s archives.</figcaption>
+            </figure>
+          </div>
+          <p>
+            It looks like nothing and proves a lot: the graphics chip is up, textures and render-to-texture work, and
+            Sony&rsquo;s shader compiler accepts our translated programs. The same binary ran on a real PS Vita the next
+            morning to the pixel.
+          </p>
+        </section>
+
+        <section class="chapter-block" id="ch3" data-reveal>
+          <h2>3. Shaders</h2>
+          <p>
+            <em>FUEL</em> keeps its shader programs as text inside the PC files and asks for 2,960 combinations, while the
+            PS Vita expects Cg. A translator was written in Python and again in C++ until both produced the exact same
+            output across all 1,603 distinct programs.
+          </p>
+          <ul>
+            <li>Sony&rsquo;s compiler tripped over a few PC patterns (such as scalar inputs in minimum checks and certain texture reads), so the translator rewrites them.</li>
+            <li>Loading 1,584 separate compiled shader files took <strong>168 seconds</strong> on the console; packing them into one archive cut that to <strong>half a second</strong>.</li>
+            <li>Solid surfaces without pixel-discard checks ran <strong>3&ndash;66&times; faster</strong> on the Vita&rsquo;s chip, and simplified fast shaders brought camp drawing from <strong>55 ms down to 29 ms</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="chapter-block" id="ch4" data-reveal>
+          <h2>4. The world</h2>
+          <p>
+            FUEL&rsquo;s world is not stored as one model: ground, roads and plants are built from maps and rules while
+            you drive, and only the surroundings stay in memory. The first drive on 21 December ran on white placeholder
+            ground and patchwork road strips.
+          </p>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/first-drive.jpg" alt="A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate" loading="lazy" data-lightbox>
+              <figcaption>21 December: white placeholder terrain and patchwork road.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/world-original.jpg" alt="A buggy at a camp with lorries, banners and hills, seen from behind" loading="lazy" data-lightbox>
+              <figcaption>23 December: terrain mesh, roads, materials and light built as the original builds them.</figcaption>
+            </figure>
+          </div>
+          <p>
+            Comparing fixed views with the PC game on 22 December exposed that the whole world was mirror-imaged. Cameras,
+            steering, wheel sides, shadows, HUD and maps all had to flip together, and over 22&ndash;23 December the
+            stand-ins gave way to the original&rsquo;s terrain triangulation, materials, rivers, lakes, puddles and
+            headlights.
+          </p>
+        </section>
+
+        <section class="chapter-block" id="ch5" data-reveal>
+          <h2>5. Vehicles</h2>
+          <p>
+            On 22 December the vehicle step of the PC game was ported: body, tyres, drive train, driving aids, hull
+            contacts and the special rules for the five six-wheeled vehicles, reading hundreds of tuning values per
+            vehicle from the game&rsquo;s files. On 27 December visible damage followed: sparks, white and black smoke,
+            sheet-metal dents already stored in the meshes, doors and bumpers on springs that rattle and fly off, water
+            buoyancy for the hovercraft, tumbling riders and the 15 Mavericks on free-ride roads.
+          </p>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/race.jpg" alt="A race: riders on motorbikes, a fence of tyres, floodlights and lorries" loading="lazy" data-lightbox>
+              <figcaption>Riders on motorbikes, tyre fences and floodlights.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/maverick.jpg" alt="A tall truck with olive and turquoise paint on huge tyres, on a dirt road in red hills" loading="lazy" data-lightbox>
+              <figcaption>One of the 15 free-ride Mavericks in its olive paint.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter-block" id="ch6" data-reveal>
+          <h2>6. Menus</h2>
+          <p>
+            Two early home-made menus were thrown away once the port learned to read the game&rsquo;s own 146-page menu
+            description file, drawing a PS Vita in place of the controller on the controls page.
+          </p>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/first-menu.jpg" alt="A white screen with a car, the game's logo and bars in yellow, blue, cyan and green" loading="lazy" data-lightbox>
+              <figcaption>First day&rsquo;s placeholder menu.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/early-menu.jpg" alt="A menu with tabs across the top, a list of four lines and a rider on a bike" loading="lazy" data-lightbox>
+              <figcaption>Second attempt, also thrown out.</figcaption>
+            </figure>
+          </div>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/camp-menu.jpg" alt="The camp menu: career, challenges, change camp and save, on an orange picture of the camp" loading="lazy" data-lightbox>
+              <figcaption>The original camp menu read straight from the game&rsquo;s files.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/race-editor.jpg" alt="The race editor: a map with the roads in white, the first race point and a summary" loading="lazy" data-lightbox>
+              <figcaption>The custom race editor over the road map.</figcaption>
+            </figure>
+          </div>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/livery-wreck.jpg" alt="The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it" loading="lazy" data-lightbox>
+              <figcaption>A livery wreck on a lake shore, dented and missing a door.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/vista-flag.jpg" alt="A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it" loading="lazy" data-lightbox>
+              <figcaption>A vista flag waving once found.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter-block" id="ch7" data-reveal>
+          <h2>7. Sound</h2>
+          <p>
+            Engines, rev limiters, gravel, skids, suspension hits and debris use the PC game&rsquo;s recordings and mixing
+            rules, and the original soundtrack plays by default. Alongside it sit two additions: procedural music made
+            from CC0 recordings &mdash; <em>Tide</em> in free ride, and three race riffs (<em>Motor</em>, <em>Diesel</em>,
+            <em>Long Road</em>) that listen to the countdown, nearby rivals, crashes and the last lap &mdash; and
+            <strong>My Music</strong>, a <code>1.2 MiB</code> module loaded only when needed to play your own MP3, AAC,
+            M4A, OGG, OPUS, FLAC and WAV files.
+          </p>
+        </section>
+
+        <section class="chapter-block" id="ch8" data-reveal>
+          <h2>8. Holding it against the PC</h2>
+          <p>
+            Comparing fixed places and hours side by side with the PC game caught faults in both the port and the
+            measuring scripts: macOS screen colour profiles skewing captures, HUD dials pulling exposure down, an
+            invented sun flare that did not belong, hill shadows at dusk, the 21:30 shadow cutoff, two missing bare-soil
+            ground layers, fourth-power fog math, and daytime road extinction above <code>1.0</code>.
+          </p>
+          <figure class="prose-figure">
+            <img src="../docs/images/drive.jpg" alt="A buggy on a sandy plain, camp buildings ahead, speed dial bottom right" loading="lazy" data-lightbox>
+            <figcaption>Fixed views against the PC game drove dozens of lighting, fog and ground fixes.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter-block" id="ch9" data-reveal>
+          <h2>9. Speed on the console</h2>
+          <p>
+            On 23 December one picture at a camp took 153&ndash;172&nbsp;ms in Original and 33&nbsp;ms in Performance.
+            Automatic world scaling (<code>960&times;544</code> down to <code>640&times;368</code> while menus and HUD
+            stay sharp), putting distant smoke emitters to sleep (taking race 58 from 78.5&nbsp;% to 99.0&ndash;99.7&nbsp;%
+            on time), toggling single switches mid-drive on the console to measure what actually helped, and loading blocks
+            across cores brought all 72 career races to <strong>99.1&nbsp;%</strong> on time on average in Quality (the first
+            90&nbsp;seconds of each, none below 95&nbsp;%) and cut
+            camp loading from 69&nbsp;s to <strong>41&nbsp;s</strong> (menu usable at <strong>10&nbsp;s</strong>).
+          </p>
+          <figure class="prose-figure">
+            <img src="../docs/images/race-start.jpg" alt="The start of a race: a rider on a motorbike before the starting gate, rivals ahead, checkpoints and ranking" loading="lazy" data-lightbox>
+            <figcaption>All 72 career races average 29.8 pictures a second in Quality on a PCH-2000.</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter-block" id="ch10" data-reveal>
+          <h2>10. Now</h2>
+          <p>
+            <strong>30 December 2026.</strong> Ten days after the first commit, version 1.0 is nearly there and has not
+            been published yet: one command builds everything from a PC copy, compiled shaders travel inside the VPK,
+            all 72 career races and 19 camps run twice in one sitting in Vita3K without running out of memory (and 40
+            places in one sitting on the console), weather, lightning, the tornado, breaking barns and fire towers,
+            custom button bindings, 45 trophies, five languages and three-core Bink film playback are in.
+          </p>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/fire-tower.jpg" alt="A fire tower breaks in two beside a dirt road in race 9" loading="lazy" data-lightbox>
+              <figcaption>A fire tower splitting beside the road in race 9.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/burnt-forest.jpg" alt="Columns of smoke behind a burnt forest, a dirt road leading towards them" loading="lazy" data-lightbox>
+              <figcaption>Smoke standing over burnt forest land.</figcaption>
+            </figure>
+          </div>
+          <div class="figure-pair">
+            <figure class="prose-figure">
+              <img src="../docs/images/put-back.jpg" alt="The letters of the logo cover the picture while the vehicle is put back onto the track" loading="lazy" data-lightbox>
+              <figcaption>The FUEL letters and dirt splash while a vehicle is put back on the track.</figcaption>
+            </figure>
+            <figure class="prose-figure">
+              <img src="../docs/images/trophies.jpg" alt="The trophy list: names with what each asks, one of them won and written in orange" loading="lazy" data-lightbox>
+              <figcaption>The 45 trophies listed under PROFILE.</figcaption>
+            </figure>
+          </div>
+          <p>Newer entries continue in the <a class="text-link" href="history.html">Devlog</a>.</p>
+        </section>
+
+        <section class="chapter-block" id="under-the-hood" data-reveal>
+          <h2>Code &amp; technical notes</h2>
+          <p>For people who want to read or change the code, the repository documents each part under <code>docs/</code>:</p>
+          <ul>
+            <li><strong>Renderer &amp; shaders:</strong> <code>docs/DESIGN.md</code>, <code>docs/BACKEND.md</code>, <code>docs/RENDER_GRAPH.md</code>, <code>docs/SHADERS.md</code>, <code>docs/TRANSLATOR.md</code>.</li>
+            <li><strong>World &amp; light:</strong> <code>docs/GROUND.md</code>, <code>docs/VEGETATION.md</code>, <code>docs/WORLD_OBJECTS.md</code>, <code>docs/PROPS.md</code>, <code>docs/LIGHTING.md</code>.</li>
+            <li><strong>Vehicles, menus &amp; audio:</strong> <code>docs/VEHICLE_DYNAMICS.md</code>, <code>docs/VEHICLE_EFFECTS.md</code>, <code>docs/RETAIL_CAMERA.md</code>, <code>docs/MENUS.md</code>, <code>docs/VEHICLE_AUDIO.md</code>, <code>docs/GAME_AUDIO.md</code>, <code>docs/PROCEDURAL_MUSIC.md</code>, <code>docs/RACE_MUSIC.md</code>, <code>docs/USER_MUSIC.md</code>.</li>
+            <li><strong>Build &amp; tests:</strong> <code>docs/BUILD.md</code>, <code>docs/CONSOLE_TESTING.md</code>, <code>docs/PROGRESS.md</code>, and <code>tools/run_host_tests.sh</code>.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-bottom foot-bottom-compact">
+        <span>OpenFUEL &mdash; open-source reimplementation of <em>FUEL</em> (2009). Contains no game data.</span>
+        <span><a class="text-link" href="index.html">Overview</a> &middot; <a class="text-link" href="history.html">Devlog</a> &middot; <a class="text-link" href="install.html">Installing</a> &middot; <a class="text-link" href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a> &middot; <a class="text-link" href="feed.xml">Atom</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script src="fuel-world.js"></script>
+</body>
+</html>
