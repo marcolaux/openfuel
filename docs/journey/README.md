@@ -2,7 +2,7 @@
 
 The story of this port for readers who like to see how such a thing is made. No programming needed. The wrong turns are in.
 
-All of it happened from 20 December 2026 on. Pictures are screenshots of the port itself.
+All of it happened from 20 December 2026 on, with a lot of help from AI coding tools. Pictures are screenshots of the port itself.
 
 1. [A renderer written down again](01-renderer.md)
 2. [The first triangle](02-first-triangle.md)

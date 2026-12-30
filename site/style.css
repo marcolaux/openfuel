@@ -2754,6 +2754,13 @@ td strong {
   to { transform: scaleX(1); }
 }
 
+/* Four cells stay two by two on wide screens as well */
+@media (min-width: 60rem) {
+  .hairline-grid.hairline-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* ── Release trailer ─────────────────────────────────────────────────────── */
 .trailer-stage {
   margin-top: clamp(2rem, 4vw, 3rem);

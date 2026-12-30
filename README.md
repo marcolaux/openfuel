@@ -11,6 +11,9 @@ Repository: [github.com/marcolaux/openfuel](https://github.com/marcolaux/openfue
 **This repository contains no game files. You need your own copy of the PC game**, and a PS Vita that can run homebrew.
 It is a fan project with no affiliation to Asobo Studio or Codemasters.
 
+OpenFUEL was built with a lot of help from AI coding tools and tested on a real PS Vita: all 72 career races were measured on the console
+([speed](#speed-on-a-ps-vita)).
+
 ![A race through the desert: a rider on a quad bike in dry grass, a dune on the left, the low sun over hills on the right](docs/images/race-desert.jpg)
 
 | | |
