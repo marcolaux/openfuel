@@ -167,8 +167,16 @@ remembered.
 
 ![The title picture: the FUEL logo between motorbikes and a buggy, LOADING at the bottom right](images/start-title.jpg)
 
-The buttons of the ride can be changed on Options, the controls page, Square; the table of defaults is in the
-[README](../README.md#controls).
+The table of the buttons is in the [README](../README.md#controls).
+
+### Changing the buttons
+
+Accelerate, brake, handbrake, back to the track, the GPS, the camera view and the map can be put on other buttons: Options, the
+controls page, Square. Choose an action, press Cross and then the button you want (a button another action uses is
+refused). "Default controls" at the end of the list puts everything back as in the table. The sticks, Start and the
+D-pad's left and right stay as they are; its up and down lean as long as nothing else is put on them, and the menus always use the buttons of the table.
+
+### Graphics, language and saves
 
 **Options > Display > Graphics** has two values for races and free ride together: Quality (default) shows more grass, plants, mist and smoke, Performance less of
 these for a picture that stays sharper and a little smoother in busy places. It counts at once.
