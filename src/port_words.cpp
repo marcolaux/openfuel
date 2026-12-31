@@ -33,6 +33,7 @@ constexpr const char* kWords[static_cast<size_t>(PortWord::Count)][5] = {
     {"Performance", "Performances", "Rendimiento", "Leistung", "Prestazioni"},
     {"Quality: more grass, plants, mist and smoke. Less sharp in busy places.", "Qualit\xC3\xA9 : plus d'herbe, de plantes, de brume et de fum\xC3\xA9" "e. Moins net si l'image est charg\xC3\xA9" "e.", "Calidad: m\xC3\xA1s hierba, plantas, niebla y humo. Menos n\xC3\xADtido en lugares cargados.", "Qualit\xC3\xA4t: mehr Gras, Pflanzen, Nebel und Rauch. In vollen Szenen weniger scharf.", "Qualit\xC3\xA0: pi\xC3\xB9 erba, piante, nebbia e fumo. Meno nitido nelle scene affollate."},
     {"Performance: less of all that. Stays sharper and a little smoother.", "Performances : moins de tout cela. L'image reste plus nette et un peu plus fluide.", "Rendimiento: menos de todo eso. Se ve m\xC3\xA1s n\xC3\xADtido y algo m\xC3\xA1s fluido.", "Leistung: weniger von alldem. Das Bild bleibt sch\xC3\xA4rfer und etwas fl\xC3\xBCssiger.", "Prestazioni: meno di tutto ci\xC3\xB2. L'immagine resta pi\xC3\xB9 nitida e un po' pi\xC3\xB9 fluida."},
+    {"Change camera", "Changer de cam\xC3\xA9" "ra", "Cambiar c\xC3\xA1mara", "Kamera wechseln", "Cambia telecamera"},
 };
 
 uint32_t g_column = 0u;

@@ -64,6 +64,7 @@ enum class PortWord : uint8_t
     GraphicsPerformance,
     GraphicsQualityNote,
     GraphicsPerformanceNote,
+    ChangeCamera,    // the action the original calls "Change view"
     Count,
 };
 

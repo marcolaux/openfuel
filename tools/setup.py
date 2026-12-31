@@ -13,8 +13,8 @@ What it downloads (it asks first, --yes answers): the VitaSDK, pinned below, and
 this clone. Nothing is installed system-wide, and it never uses sudo. Everything made from the game goes into --out
 (default ~/openfuel-setup), never into the repository, because it belongs to the game's owners:
 
-    OUT/openfuel-vita-1.0.vpk   the program with everything of ours but the procedural music: pictures, shader programs
-    OUT/openfuel-vita-1.0-with-music.vpk    the same and the procedural music, if you chose it
+    OUT/openfuel-vita-1.0.1.vpk   the program with everything of ours but the procedural music: pictures, shader programs
+    OUT/openfuel-vita-1.0.1-with-music.vpk    the same and the procedural music, if you chose it
     OUT/ux0/data/           goes to ux0:data on the PS Vita: what the port reads of the game (fuel/). A plain copy of the
                             whole game folder to ux0:data/fuel does as well; this one is smaller
     OUT/logs/<step>.log     what each step said

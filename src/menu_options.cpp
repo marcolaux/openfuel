@@ -520,23 +520,37 @@ void MenuScreens::UndoOptions(MenuEvent* ev) // 0x00492AE0, 0x00492EB0, 0x00492F
     screen_ = Parent();
 }
 
-// What the actions of "Custom Config" are called (the console pages of the original), in the order of ControlAction.
-constexpr int32_t kActionText[kControlActions] = {1243, 1244, 1245, 1247, 1246, 1257, 1249};
-constexpr const char* kActionFallback[kControlActions] = {"Accelerate", "Brake/Reverse", "Handbrake", "Respawn", "Hide/Show 3D GPS", "Change view", "Map"};
+// What the actions of "Custom Config" are called (the console pages of the original), in the order of ControlAction. The
+// view is the port's "Change camera" instead of the original's "Change view" (text 1257).
+constexpr int32_t kActionText[kControlActions] = {1243, 1244, 1245, 1247, 1246, -1, 1249};
+constexpr const char* kActionFallback[kControlActions] = {"Accelerate", "Brake/Reverse", "Handbrake", "Respawn", "Hide/Show 3D GPS", "", "Map"};
+
+const char* MenuScreens::ActionName(ControlAction a) const
+{
+    const size_t i = static_cast<size_t>(a);
+    return a == ControlAction::View ? PortText(PortWord::ChangeCamera) : Tt(kActionText[i], kActionFallback[i]);
+}
 
 // The page's picture and lines are a PlayStation pad's. The port hides them and draws a PS Vita with its own lines
 // (BuildPadFace); the labels, named with the original's texts, go to the ends of those. They show what the buttons do.
 void MenuScreens::RefreshPadLayout()
 {
     MenuPage* p = Page("PageOptionsControllerConfigS");
+    // The port's own line: the one thing done with two buttons, in the free place at the lower left
+    constexpr const char* kPair = "ITEM_ID_PORT_PAIR";
+    if (const MenuItem* label = p->Find("ITEM_ID_CROSS"); label && !p->Find(kPair))
+    {
+        MenuItem pair = *label;
+        pair.nameId = MenuNameId(kPair);
+        p->items.push_back(pair);
+    }
     const struct { const char* item; uint32_t button; } kButtons[] = {
         {"ITEM_ID_LEFT_FRONT", platform::kPadL1}, {"ITEM_ID_RIGHT_FRONT", platform::kPadR1}, {"ITEM_ID_CROSS", platform::kPadConfirm},
         {"ITEM_ID_SQUARE", platform::kPadSquare}, {"ITEM_ID_TRIANGLE", platform::kPadTriangle}, {"ITEM_ID_ROUND", platform::kPadBack},
         {"ITEM_ID_SELECT", platform::kPadSelect}};
     const auto action = [this](uint32_t button) {
         const ControlAction a = data_.controls.Holder(button);
-        const size_t i = static_cast<size_t>(a);
-        return a == ControlAction::Count ? std::string() : std::string(Tt(kActionText[i], kActionFallback[i]));
+        return a == ControlAction::Count ? std::string() : std::string(ActionName(a));
     };
     for (const auto& b : kButtons)
         if (MenuItem* it = p->Find(b.item))
@@ -574,6 +588,16 @@ void MenuScreens::RefreshPadLayout()
             it->x = l.left ? l.x[3] - 6.0f - it->w : l.x[3] + 6.0f;
             it->y = l.y[3] - 0.5f * it->h;
         }
+    if (MenuItem* it = p->Find(kPair)) // the camera view, until it has a button of its own and is named there
+    {
+        SetText(it, (std::string("STR_MENU_L1 + START: ") + ActionName(ControlAction::View)).c_str());
+        it->visible = data_.controls.Of(ControlAction::View) == 0u;
+        it->alignH = 2.0f;
+        it->w = 296.0f; // to the edge of the picture; the longer languages are pressed together a little
+        it->squeeze = true;
+        it->x = kMenuVitaPair[0] - 6.0f - it->w;
+        it->y = kMenuVitaPair[1] - 0.5f * it->h;
+    }
     UsePages({"PageOptionsControllerConfigS"});
 }
 
@@ -619,7 +643,7 @@ void MenuScreens::RefreshCustomConfig()
         const ControlAction a = static_cast<ControlAction>(i);
         if (MenuItem* command = row->Find("ITEM_ID_OPT_CTRL_CH_COMMAND"))
         {
-            SetText(command, reset ? Tt(1237, "Default controls") : Tt(kActionText[i], kActionFallback[i]));
+            SetText(command, reset ? Tt(1237, "Default controls") : ActionName(a));
             command->focused = sel;
         }
         if (MenuItem* value = row->Find("ITEM_ID_OPT_CTRL_CH_ACTION"))

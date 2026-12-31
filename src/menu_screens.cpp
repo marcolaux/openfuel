@@ -1614,6 +1614,8 @@ void MenuScreens::BuildPadFace(const MenuLayout& layout, const MenuPage& page, s
             if (it.nameId == id && !it.visible)
                 without |= 1u << i;
     }
+    if (data_.controls.Of(ControlAction::View) != 0u)
+        without |= 1u << kMenuVitaPairBit;
     quad(MenuQuadSource::Vita, without, kMenuVitaX, kMenuVitaY, kMenuVitaW, kMenuVitaH);
     constexpr MenuPadSymbol kFace[4] = {MenuPadSymbol::Triangle, MenuPadSymbol::Square, MenuPadSymbol::Circle,
                                         MenuPadSymbol::Cross};

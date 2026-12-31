@@ -273,6 +273,16 @@ void TestCollisionShapes()
     ws.nodes[1].shownInRace = 5;
     BuildPhysicWorldIndex(ws, geom, &index);
     CHECK(index.colliders.empty(), "objects of a career race stay away in the free ride");
+
+    // An archive of a race or camp has no World_Z: its top node hangs below nothing, and all below it is placed
+    WorldScene archive;
+    archive.nodes = {MakeNode(0x100u, 0u, 0u, {0.0f, 0.0f, 0.0f}, kCollides),
+                     MakeNode(0x101u, 0x100u, 0x301u, {100.0f, 0.0f, 50.0f}, kCollides)};
+    archive.nodes[1].parentIndex = 0;
+    BuildPhysicWorldIndex(archive, geom, &index);
+    CHECK(index.solidBoxCount == 2u && index.solidSphereCount == 1u && index.meshes.size() == 1u &&
+              FindSolidBelow(index, {101.0f, 50.0f, 72.0f}, 100.0f, &top),
+          "objects of an archive without a world are solid, got %u boxes", index.solidBoxCount);
 }
 
 // The deck of a bridge that is a Surface_Z (0x00811BC0): one patch, 10 m x 20 m, 5 m up, with a hump of 3 m in the middle
@@ -530,6 +540,29 @@ void TestRetailWorlds()
     for (uint32_t c = 0u; c < index.colliders.size(); ++c)
         bridgeTriangles += CollectWorldTriangles(index, c, {22830.0f, 1341.0f, 62485.0f}, 60.0f, found, 256u);
     CHECK(bridgeTriangles > 50u, "bridge without collision");
+
+    // The scenery of race 1 with its ramps, below a top node without a parent: in version 1.0 all of it was drawn and none solid
+    streamer.SetActiveCareerRaceNumber(1);
+    for (int i = 0; i < 4; ++i)
+        streamer.UpdateAtPosition(-52038.0f, -29715.0f);
+    CHECK(BuildPhysicWorldIndex(streamer, &index), "USA1.DPC index in race 1");
+    const StreamedSubArchive* scenery = nullptr;
+    for (const uint32_t at : streamer.activeWorldRefIndices())
+        if (streamer.worldRefs()[at].archiveBasename.rfind("USA1_REGION_HABILLAGE_CR1_", 0u) == 0u)
+            scenery = streamer.FindLoadedSubArchive(streamer.worldRefs()[at].linkId);
+    CHECK(scenery != nullptr, "the scenery of race 1 is loaded");
+    uint32_t solid = 0u, ramps = 0u;
+    for (size_t i = 0u; scenery && i < scenery->worldScene.nodes.size(); ++i)
+    {
+        const WorldNode& n = scenery->worldScene.nodes[i];
+        const auto ofNode = [&n](const OrientedBox3D& c) { return c.sourceNodeLinkId == n.linkId; };
+        solid += n.objectLinkId != 0u && std::any_of(index.colliders.begin(), index.colliders.end(), ofNode) ? 1u : 0u;
+        float top = 0.0f;
+        for (const uint32_t ramp : {0xA07A0127u, 0xB33B5153u, 0x5AAD6BA5u, 0x49EC3BD1u})
+            ramps += n.linkId == ramp && FindSolidBelow(index, {n.worldMatrix.m[12], n.worldMatrix.m[13] + 5.0f, n.worldMatrix.m[14]}, 6.0f, &top)
+                         ? 1u : 0u;
+    }
+    CHECK(solid > 200u && ramps == 4u, "race 1: %u solid objects of its scenery, %u of 4 ramps", solid, ramps);
     streamer.Close();
 }
 

@@ -2,7 +2,7 @@
 
 [Contents](README.md) · [Before](09-speed.md)
 
-**30 December 2026.** Ten days after the first commit, version 1.0 is nearly there; it has not been published yet. The game starts with its intro film, goes
+**30 December 2026.** Ten days after the first commit, version 1.0 is out. The day after came 1.0.1: a player had found that the car went through the ramps of the first race. The game starts with its intro film, goes
 straight into the menu, and drives free ride and races on a PS Vita.
 
 ![The map page: all zones with their camps, the first one outlined in red](../images/map.jpg)

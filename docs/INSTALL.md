@@ -13,8 +13,8 @@ the two VPKs from a [GitHub release](https://github.com/marcolaux/openfuel/relea
 
 | File | Holds | Size | Installed |
 |---|---|---|---|
-| `openfuel-vita-1.0.vpk` | everything but the procedural music | 10 MB | 33 MB |
-| `openfuel-vita-1.0-with-music.vpk` | the same program, and the [procedural music](#the-music) for free ride and races | 350 MB | 446 MB |
+| `openfuel-vita-1.0.1.vpk` | everything but the procedural music | 10 MB | 33 MB |
+| `openfuel-vita-1.0.1-with-music.vpk` | the same program, and the [procedural music](#the-music) for free ride and races | 350 MB | 446 MB |
 
 1. **Copy the whole game.** Connect the Vita over USB with VitaShell and copy everything in the folder of the installed game (the one with
    `FUEL.exe`) to `ux0:data/fuel` on the memory card, so that there is a file `ux0:data/fuel/WORLD/USA1.DPC`. That is 4.1 GB.
@@ -58,7 +58,7 @@ It first says what it will download, about 110 MB, and asks. Then it works for 6
 
 The result is in the folder `~/openfuel-setup` in your home folder:
 
-1. Copy `openfuel-vita-1.0.vpk` to the Vita and install it with VitaShell.
+1. Copy `openfuel-vita-1.0.1.vpk` to the Vita and install it with VitaShell.
 2. Copy the content of `ux0/data/` into `ux0:data/`. That makes `ux0:data/fuel/`, about 4.0 GB.
 3. Start FUEL.
 
@@ -78,7 +78,7 @@ MUSIC**.
 | MY MUSIC | files of yours ([below](#my-music)) |
 | ALL | everything there is, drawn by chance: about 30 % of the time the original, the rest procedural music and your files in equal parts, or the one of the two that is there |
 
-**Two versions of every release:** `openfuel-vita-1.0-with-music.vpk` with the procedural music (350 MB) and `openfuel-vita-1.0.vpk` without it (10 MB); the program is the same, and MY MUSIC is in both.
+**Two versions of every release:** `openfuel-vita-1.0.1-with-music.vpk` with the procedural music (350 MB) and `openfuel-vita-1.0.1.vpk` without it (10 MB); the program is the same, and MY MUSIC is in both.
 
 **To add the music to the small version later,** download the packs, which a release also offers as single files, and copy them to `ux0:data/fuel/MUSIC/` on the memory card. No new VPK is needed: the game looks
 for them at its start and whenever the options open. Each works without the others.
@@ -168,6 +168,10 @@ remembered.
 ![The title picture: the FUEL logo between motorbikes and a buggy, LOADING at the bottom right](images/start-title.jpg)
 
 The table of the buttons is in the [README](../README.md#controls).
+
+In the game, Options and then the controls page show a picture of the console with what every button does. Since 1.0.1 it also names L + START for the camera view.
+
+![The controls page: a PS Vita with a line from each button to what it does, and "L + START: Change camera" at the lower left with a line to both](images/controls-pad.jpg)
 
 ### Changing the buttons
 

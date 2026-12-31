@@ -1342,6 +1342,22 @@ void TestOptions()
     CHECK(press(kMenuAccept).kind == MenuEventKind::None);
     press(kMenuBack);
     CHECK(m.screen() == MenuView::PadLayout);
+    // "L + START: Change camera" is on the picture until the view has a button of its own
+    const size_t withPair = quads();
+    CHECK(withPair > 0u);
+    press(kMenuTarget);
+    while (m.selection() != static_cast<int32_t>(ControlAction::View)) // the list opens where it was left
+        press(kMenuDown);
+    press(kMenuAccept);
+    CHECK(take(platform::kPadUp, kMenuUp).kind == MenuEventKind::SetControls && m.data().controls.Of(ControlAction::View) == platform::kPadUp);
+    press(kMenuBack);
+    CHECK(m.screen() == MenuView::PadLayout && quads() < withPair);
+    press(kMenuTarget);
+    while (m.selection() != kControlActions)
+        press(kMenuDown);
+    press(kMenuAccept);
+    press(kMenuBack);
+    CHECK(m.screen() == MenuView::PadLayout && quads() == withPair);
     press(kMenuBack);
     press(kMenuDown);
     press(kMenuAccept);

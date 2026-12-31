@@ -248,7 +248,10 @@ struct MenuVitaLine
 constexpr float kMenuVitaFace[4][2] = {{859.0f, 321.0f}, {833.0f, 347.0f}, {885.0f, 347.0f}, {859.0f, 373.0f}};
 constexpr float kMenuVitaFaceSize = 28.0f;
 extern const MenuVitaLine kMenuVitaLines[11];
-// `without`: bit per line of kMenuVitaLines that is left out (its button does nothing)
+// L and START together: their two lines meet under the screen and end right of the label at this point.
+constexpr float kMenuVitaPair[2] = {330.0f, 533.0f};
+constexpr uint32_t kMenuVitaPairBit = 11u;
+// `without`: bit per line of kMenuVitaLines that is left out (its button does nothing), and kMenuVitaPairBit
 void DrawMenuVita(uint8_t* rgba, int32_t strideTexels, uint32_t without = 0u);
 
 // Width of one line in font units (multiply by height / capHeight).

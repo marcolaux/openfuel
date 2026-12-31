@@ -112,8 +112,9 @@ foreach(text newlib.txt VitaSDK.txt GCC-runtime.txt FFmpeg-other-notices.txt)
   fuel_bundle("${CMAKE_SOURCE_DIR}/licenses/${text}" "licenses/${text}")
 endforeach()
 
+# The console takes only NN.NN: 01.01 is version 1.0.1, 01.10 would be 1.1 (vpk_names() in tools/release_assets.py).
 vita_create_vpk(fuel_ingame.vpk FUELIG001 fuel_ingame.self
-  VERSION 01.00
+  VERSION 01.01
   NAME "FUEL"
 )
 if(vpk_extra_sources) # pack again when any bundled asset changes

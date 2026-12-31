@@ -1,6 +1,6 @@
 # What is missing or not right
 
-The full list for version 1.0. "The PC" is the original game.
+The full list for version 1.0.1. "The PC" is the original game.
 
 - **In Performance** half of the trees and bushes are left out (never one with a trunk close to the car), small things more than 300 metres
   away are missing, such as the flags of a camp, and grass grows only near the car. The faint sheets of mist in the heaviest rain are left
@@ -18,3 +18,6 @@ The full list for version 1.0. "The PC" is the original game.
 - Building it yourself has been tried on macOS and Ubuntu Linux, not on Windows.
 
 The list with its sources: [PROGRESS.md](PROGRESS.md).
+
+Repaired in 1.0.1: in version 1.0 the car drives through the ramps of the first career race and much of the scenery beside them, and through a few
+objects in most other races.

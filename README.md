@@ -49,8 +49,8 @@ The pictures are screenshots of this port running in the Vita3K emulator.
 
 1. Copy everything in the folder of the installed PC game to `ux0:data/fuel` on the Vita.
 2. Install one of the two VPKs from a [GitHub release](https://github.com/marcolaux/openfuel/releases) with VitaShell. The program is the same in both:
-   - `openfuel-vita-1.0.vpk` (10 MB), without the procedural music
-   - `openfuel-vita-1.0-with-music.vpk` (350 MB), with it
+   - `openfuel-vita-1.0.1.vpk` (10 MB), without the procedural music
+   - `openfuel-vita-1.0.1-with-music.vpk` (350 MB), with it
 3. Start FUEL. If something is missing, it says what and where it goes.
 
 The guide, with what you should see and what can go wrong: **[docs/INSTALL.md](docs/INSTALL.md)**.

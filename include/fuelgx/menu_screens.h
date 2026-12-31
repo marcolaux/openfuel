@@ -417,6 +417,7 @@ private:
     bool IsOptionRows() const;
     void RefreshOptionRows();
     void RefreshPadLayout();
+    const char* ActionName(ControlAction a) const;
     void RefreshCustomConfig();
     void StepCustomConfig(uint32_t keys, MenuEvent* ev);
     void RefreshBonusCodes();

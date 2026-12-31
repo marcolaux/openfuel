@@ -3,16 +3,27 @@
   <id>urn:openfuel:history</id>
   <title>OpenFUEL — History &amp; Devlog</title>
   <subtitle>Progress, hardware measurements and release notes for OpenFUEL, the open-source reimplementation of FUEL (2009).</subtitle>
-  <updated>2026-12-30T12:00:00Z</updated>
+  <updated>2026-12-31T12:00:00Z</updated>
   <link href="history.html" rel="alternate"/>
   <link href="feed.xml" rel="self"/>
   <author>
     <name>OpenFUEL contributors</name>
   </author>
   <entry>
+    <id>urn:openfuel:history:2026-12-31-first-race-ramps</id>
+    <title>Version 1.0.1: the ramps of the first race are solid</title>
+    <updated>2026-12-31T23:00:00Z</updated>
+    <category term="Memory &amp; Streaming"/>
+    <link href="history.html#2026-12-31-first-race-ramps" rel="alternate"/>
+    <summary>A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes. Cause: the ramps and much of...</summary>
+    <content type="html">&lt;p&gt;A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Cause:&lt;/strong&gt; the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Now&lt;/strong&gt; everything in these files that has a solid shape in the game&amp;#x27;s data is solid.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Also new:&lt;/strong&gt; the picture of the console in the options names L + START, which changes the camera view. It worked before, but the picture did not show it.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;Both are in &lt;a href=&quot;https://github.com/marcolaux/openfuel/releases/latest&quot;&gt;version 1.0.1&lt;/a&gt;. To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>urn:openfuel:history:2026-12-30-music-loudness</id>
     <title>The procedural music is as loud as the game&#x27;s own</title>
-    <updated>2026-12-30T23:00:00Z</updated>
+    <updated>2026-12-30T22:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-30-music-loudness" rel="alternate"/>
     <summary>Played on the console, the music written for this port was far too quiet beside the original. In a race it was about 10 decibels below the game&#x27;s own tracks, in free ride about 1.5 below. Races are now about 9 decibels...</summary>
@@ -23,7 +34,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-radio-voices-removed</id>
     <title>The option for radio voices is gone</title>
-    <updated>2026-12-30T22:00:00Z</updated>
+    <updated>2026-12-30T21:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-30-radio-voices-removed" rel="alternate"/>
     <summary>Playing the game on the console brought up Spanish voices that nobody could explain. They came from the port&#x27;s own option RADIO VOICES, off by default, which played recordings from the PC game&#x27;s MUSIC/DIALOG folder...</summary>
@@ -32,7 +43,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-final-build-hour</id>
     <title>An hour on the console without a restart</title>
-    <updated>2026-12-30T21:00:00Z</updated>
+    <updated>2026-12-30T20:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-30-final-build-hour" rel="alternate"/>
     <summary>The build before the two sound changes above ran on a PS Vita for 58 minutes without a new start: 16 career races, two of them in Performance, and time in the free ride at three camps. It did not crash or run out of...</summary>
@@ -42,7 +53,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-signs-and-rain</id>
     <title>One short stutter gone, another only partly</title>
-    <updated>2026-12-30T20:00:00Z</updated>
+    <updated>2026-12-30T19:00:00Z</updated>
     <category term="Performance"/>
     <link href="history.html#2026-12-30-signs-and-rain" rel="alternate"/>
     <summary>All 72 career races were measured on the console. In a few of them, single pictures took much longer than the rest. Two causes were found. Signs of far gates: once a second the game worked out the exact ground below...</summary>
@@ -53,7 +64,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-all-72-races</id>
     <title>All 72 career races driven on the console</title>
-    <updated>2026-12-30T19:00:00Z</updated>
+    <updated>2026-12-30T18:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-30-all-72-races" rel="alternate"/>
     <summary>Last night a PS Vita drove every career race by itself, the first 90 seconds of each, in Quality, the default. On average they ran at 29.8 pictures a second, and 99.1 % of the pictures came on time. No race crashed or...</summary>
@@ -64,7 +75,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-tidy-and-licences</id>
     <title>Tidied up for the release, with every licence in the package</title>
-    <updated>2026-12-30T18:00:00Z</updated>
+    <updated>2026-12-30T17:00:00Z</updated>
     <category term="Build &amp; Tools"/>
     <link href="history.html#2026-12-30-tidy-and-licences" rel="alternate"/>
     <summary>Before the first release the code was gone through once more, and the package now says what is in it. About 1,000 lines that nothing used any more are gone: functions, constants and four switches of dropped experiments...</summary>
@@ -74,7 +85,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-camp-slices</id>
     <title>No more stop when a camp comes near</title>
-    <updated>2026-12-30T17:00:00Z</updated>
+    <updated>2026-12-30T16:00:00Z</updated>
     <category term="Performance"/>
     <link href="history.html#2026-12-30-camp-slices" rel="alternate"/>
     <summary>When you drove towards a camp, the picture could stop for about 0.15 seconds while the camp was given to the graphics chip. On the console this was seen in Career Races 5 and 13. The work is now cut into small pieces...</summary>
@@ -85,7 +96,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-way-back-film</id>
     <title>Getting back on the track without a stutter</title>
-    <updated>2026-12-29T16:00:00Z</updated>
+    <updated>2026-12-29T15:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-way-back-film" rel="alternate"/>
     <summary>In race 36 the console once took 0.15 seconds for a single picture. The tornado passing by looked guilty, but it was the short film that covers the picture while the vehicle is put back on the track. The cause: the...</summary>
@@ -95,7 +106,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-openfuel-rename</id>
     <title>Renamed to OpenFUEL and linked the GitHub repository</title>
-    <updated>2026-12-29T15:00:00Z</updated>
+    <updated>2026-12-29T14:00:00Z</updated>
     <category term="Project"/>
     <link href="history.html#2026-12-29-openfuel-rename" rel="alternate"/>
     <summary>Adopted OpenFUEL (openfuel) as the project name to reflect the broader multi-platform plan beyond PlayStation Vita — targeting Windows, Linux, macOS and potentially Nintendo 3DS after the Vita 1.0 release. Public...</summary>
@@ -105,7 +116,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-foam-and-numbers</id>
     <title>Foam at the lakes, a calm sun, and new numbers from the console</title>
-    <updated>2026-12-29T14:00:00Z</updated>
+    <updated>2026-12-29T13:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-foam-and-numbers" rel="alternate"/>
     <summary>Measured on a PS Vita in Quality, with nothing late or missing: race 20 now averages 29.6 to 29.7 pictures a second, its slowest whole second 25.5 to 26.0; race 57 averages 29.9 with 28.5 in the slowest second, race 3...</summary>
@@ -115,7 +126,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-evening-build</id>
     <title>Measured on the console: what helped, what went back, and the ground under the lakes</title>
-    <updated>2026-12-29T13:00:00Z</updated>
+    <updated>2026-12-29T12:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-evening-build" rel="alternate"/>
     <summary>The last build drove 20 times through races 20, 57 and 3 on a PS Vita, with nothing late or missing. In Quality, race 57 averages 29.9 pictures a second, race 20 29.4 to 29.5 and race 3 29.5. The slowest whole second...</summary>
@@ -126,7 +137,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-ground-gaps-unseen-work</id>
     <title>Gaps in the ground closed, and less work for what nobody sees</title>
-    <updated>2026-12-29T12:00:00Z</updated>
+    <updated>2026-12-29T11:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-ground-gaps-unseen-work" rel="alternate"/>
     <summary>Where ground tiles of two sizes meet, a thin gap could let the sky or far ground show through, for example across a distant road. Tiles now hang a small wall from their edge, and a count from 124 cameras finds no gap...</summary>
@@ -138,7 +149,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-detail-follows-load</id>
     <title>Detail of far objects follows the load, and a lighter shadow for the player&#x27;s vehicle</title>
-    <updated>2026-12-29T11:00:00Z</updated>
+    <updated>2026-12-29T10:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-detail-follows-load" rel="alternate"/>
     <summary>Far objects carry up to several simpler versions of themselves in the game&#x27;s own data. When they are used now depends on how hard the graphics chip has to work: Detail by load (objauto): the simpler versions start at 50...</summary>
@@ -148,7 +159,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-great-objects-in-pieces</id>
     <title>Great objects are drawn in pieces</title>
-    <updated>2026-12-29T10:00:00Z</updated>
+    <updated>2026-12-29T09:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-great-objects-in-pieces" rel="alternate"/>
     <summary>Bridge decks, buildings and walls that surround the car used to be drawn whole, however little of them was in view. While a place loads, their triangles are now sorted into pieces that lie together, and the picture and...</summary>
@@ -158,7 +169,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-sky-sectors-and-bridge</id>
     <title>Sky dome trimmed to the view, bridge occlusion by need, and tiles ahead of submit</title>
-    <updated>2026-12-29T09:00:00Z</updated>
+    <updated>2026-12-29T08:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-sky-sectors-and-bridge" rel="alternate"/>
     <summary>Three speed changes landed on the main line as the heaviest career races (races 3, 20 and 57) close in on the 98 % on-time goal on hardware: Sky dome by view (skysectors): Performance mode now draws only the patches of...</summary>
@@ -168,7 +179,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-gxptool-and-mac-tar</id>
     <title>Inspecting compiled GXM shaders on a computer, and macOS builds without xz</title>
-    <updated>2026-12-29T08:00:00Z</updated>
+    <updated>2026-12-29T07:00:00Z</updated>
     <category term="Build &amp; Tools"/>
     <link href="history.html#2026-12-29-gxptool-and-mac-tar" rel="alternate"/>
     <summary>Added tools/gxptool.py, which fetches VitaGX&#x27;s gxptool at a pinned commit into .deps/ and builds it on the computer so compiled .gxp shader binaries from the cache or release packs can be disassembled and inspected...</summary>
@@ -178,7 +189,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-races-in-a-row-memory</id>
     <title>Driving 72 races in a row without running out of memory</title>
-    <updated>2026-12-29T07:00:00Z</updated>
+    <updated>2026-12-29T06:00:00Z</updated>
     <category term="Memory &amp; Streaming"/>
     <link href="history.html#2026-12-29-races-in-a-row-memory" rel="alternate"/>
     <summary>Driving race after race in one session exposed a memory cliff around the sixth career race: the archive of the camp you came from stayed in RAM regardless of how far away the race took place, and freed graphics blocks...</summary>
@@ -188,7 +199,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-wave-e12-console-speed</id>
     <title>Whole-race PCH-2000 benchmarks, single-drive flip testing, and steady sun glow</title>
-    <updated>2026-12-29T06:00:00Z</updated>
+    <updated>2026-12-29T05:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-wave-e12-console-speed" rel="alternate"/>
     <summary>Measured full career races from start to finish on a PCH-2000 console with player settings. &quot;On time&quot; counts pictures delivered within 33.3 ms (30 pictures a second): Performance (default in races): race 9 at 99.6 %...</summary>
@@ -199,7 +210,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-menu-boot-films-and-vpks</id>
     <title>Straight into the menu, reliable zone-film audio, MY MUSIC VOLUME, and dual VPKs</title>
-    <updated>2026-12-29T05:00:00Z</updated>
+    <updated>2026-12-29T04:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-29-menu-boot-films-and-vpks" rel="alternate"/>
     <summary>Polished the player flow from launch to race results and finalized the two-package release layout: Straight into the camp menu: after the intro film (skippable with any button) and the LOADING title picture, the menu of...</summary>

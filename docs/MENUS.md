@@ -320,7 +320,9 @@ picture on top; no new shader and nothing to prepare for each frame.
 The words the port added ("Trophies", "Trophy won", "Auto", "Save Race", the finds of the ride, the d-pad on the
 controls page) are in English, French, Spanish, German and Italian (`src/port_words.cpp`), after the file that is read.
 
-A button that has no action loses its line on the picture of the console.
+A button that has no action loses its line on the picture of the console. At the lower left of the picture stands the one thing done with two buttons, "L + START: Change camera"
+(1.0.1, `ITEM_ID_PORT_PAIR`), with a line from each that meet under the screen (`kMenuVitaPairBit`). "Change camera" is the port's own word, here and in the list of the
+buttons; the original says "Change view" (text 1257). Label and lines go when the camera view has a button of its own, which is then named at that button.
 
 ## The port's own entries
 

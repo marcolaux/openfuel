@@ -560,6 +560,8 @@ Known faults and gaps:
   black ([VEHICLE_DYNAMICS.md](VEHICLE_DYNAMICS.md), "The film over the way back"). It costs 1.46 s of a race as in the original, before 2 s. Not seen on
   the console yet.
 - Films: played since 2026-12-27 as in the original ([MENUS.md](MENUS.md), "Films"), straight from the game's own files; measured on the console, three of them.
+- The ramps and the scenery of Career Race 1 are solid since 2026-12-31, and a few objects of most other races
+  ([VEHICLE_DYNAMICS.md](VEHICLE_DYNAMICS.md)). Version 1.0 lets the car through, 1.0.1 has the repair. Checked on the host and in Vita3K, not on the console yet.
 - Objects of the kind `Surface_Z` are solid since 2026-12-27, as in the original ([VEHICLE_DYNAMICS.md](VEHICLE_DYNAMICS.md)): the deck of the
   bridge at the tanker (Career Race 8, everybody fell through it into the lake) and the plates over the joints of some bridges (Career Race
   20). They are also drawn between their right corners now.

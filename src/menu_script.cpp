@@ -1048,6 +1048,19 @@ void DrawMenuVita(uint8_t* rgba, int32_t strideTexels, uint32_t without)
                 stroke(l.x[i], l.y[i], l.x[i + 1], l.y[i + 1], kLine);
         stroke(l.x[0], l.y[0], l.x[0], l.y[0], kDot);
     }
+    if (!((without >> kMenuVitaPairBit) & 1u))
+    {
+        // From START between the right stick and SELECT, round SELECT and under the screen to the label; from L down between
+        // the d-pad and the screen. So neither crosses another line.
+        constexpr float kStart[7][2] = {{861.0f, 482.0f}, {861.0f, 464.0f}, {814.0f, 464.0f}, {814.0f, 505.0f},
+                                        {432.0f, 505.0f}, {404.0f, kMenuVitaPair[1]}, {kMenuVitaPair[0], kMenuVitaPair[1]}};
+        constexpr float kL[2][2] = {{462.0f, 263.0f}, {462.0f, 505.0f}};
+        for (int i = 0; i < 6; ++i)
+            stroke(kStart[i][0], kStart[i][1], kStart[i + 1][0], kStart[i + 1][1], kLine);
+        stroke(kL[0][0], kL[0][1], kL[1][0], kL[1][1], kLine);
+        stroke(kStart[0][0], kStart[0][1], kStart[0][0], kStart[0][1], kDot);
+        stroke(kL[0][0], kL[0][1], kL[0][0], kL[0][1], kDot);
+    }
 
     for (int32_t ty = 0; ty < kMenuVitaTexelsH; ++ty)
         for (int32_t tx = 0; tx < kMenuVitaTexelsW; ++tx)

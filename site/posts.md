@@ -16,6 +16,17 @@ Then run:
     python3 tools/build_site.py
 -->
 
+## 2026-12-31 | Memory & Streaming | Version 1.0.1: the ramps of the first race are solid
+<!-- id: 2026-12-31-first-race-ramps -->
+
+A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes.
+
+- **Cause:** the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.
+- **Now** everything in these files that has a solid shape in the game's data is solid.
+- **Also new:** the picture of the console in the options names L + START, which changes the camera view. It worked before, but the picture did not show it.
+
+Both are in [version 1.0.1](https://github.com/marcolaux/openfuel/releases/latest). To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.
+
 ## 2026-12-30 | Audio & Films | The procedural music is as loud as the game's own
 <!-- id: 2026-12-30-music-loudness -->
 

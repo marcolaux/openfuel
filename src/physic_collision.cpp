@@ -486,7 +486,8 @@ void AddNodeShapes(const WorldNode& node, FindLod findLod, FindMesh findMesh, Fi
 
 void AddSceneShapes(const WorldScene& ws, const DpcScene& geom, int32_t activeCareerRace, PhysicWorldIndex* out)
 {
-    // Objects that wait to be placed hang below no world
+    // Objects that wait to be placed hang below no world. The archives of camps and races have no World_Z: all of theirs is placed,
+    // also what hangs below a top node without a parent (the ramps of race 1).
     std::unordered_set<uint32_t> roots;
     for (const WorldRecord& world : ws.worlds)
         roots.insert(world.rootNodeLinkId);
@@ -495,7 +496,7 @@ void AddSceneShapes(const WorldScene& ws, const DpcScene& geom, int32_t activeCa
         const WorldNode* top = &node;
         while (top->parentIndex >= 0)
             top = &ws.nodes[static_cast<size_t>(top->parentIndex)];
-        return top->parentLinkId != 0u || roots.count(top->linkId) != 0u;
+        return roots.empty() || top->parentLinkId != 0u || roots.count(top->linkId) != 0u;
     };
     std::unordered_map<uint32_t, const DpcLod*> lods;
     for (const DpcLod& lod : geom.lods)

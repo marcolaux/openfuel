@@ -350,7 +350,7 @@ You should see nine numbered steps and at the end a table with `done` (or `skipp
 | `livearea` | the four pictures for the Vita's home screen | - | 5 s | small |
 | `bink` | a small FFmpeg that decodes the game's own films; left out if it does not build | about 11 MB | 1.5 min | 0.2 GB |
 | `mymusic` | the same FFmpeg once more, with the decoders for MY MUSIC; left out if it does not build | - | 2 min | 0.2 GB |
-| `vpk` | compiles the program and packs `openfuel-vita-1.0.vpk` with the shader programs a release brings; with the music packs also `openfuel-vita-1.0-with-music.vpk` ([how](#the-version-with-music)) | - | 2.5 min | 0.6 GB, 1 GB with music |
+| `vpk` | compiles the program and packs `openfuel-vita-1.0.1.vpk` with the shader programs a release brings; with the music packs also `openfuel-vita-1.0.1-with-music.vpk` ([how](#the-version-with-music)) | - | 2.5 min | 0.6 GB, 1 GB with music |
 | `data` | copies what the port reads from your game, the films too | - | 1 s to minutes | 4.0 GB |
 | `shaders` | copies the game's shader files | - | seconds | small |
 | `music` | nothing to do | - | - | - |

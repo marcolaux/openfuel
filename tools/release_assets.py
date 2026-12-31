@@ -39,9 +39,9 @@ MUSIC = music_packs()
 
 
 def vpk_names():
-    """The two versions of a release: without the procedural music and with it."""
-    found = re.search(r'FUELIG001 fuel_ingame\.self\s+VERSION (\d+)\.(\d+)', source_text('samples/fuel_ingame/CMakeLists.txt'))
-    name = 'openfuel-vita-%d.%d' % (int(found[1]), int(found[2]))
+    """The two versions of a release: without the procedural music and with it. 01.00 is 1.0, 01.01 is 1.0.1, 01.10 is 1.1."""
+    found = re.search(r'FUELIG001 fuel_ingame\.self\s+VERSION (\d+)\.(\d)(\d)\s', source_text('samples/fuel_ingame/CMakeLists.txt'))
+    name = 'openfuel-vita-%d.%s' % (int(found[1]), found[2] + ('.' + found[3] if found[3] != '0' else ''))
     return name + '.vpk', name + '-with-music.vpk'
 
 

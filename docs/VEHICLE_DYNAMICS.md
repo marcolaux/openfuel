@@ -337,6 +337,10 @@ treat them like ground triangles: a wheel climbs a kerb-like box, the hull bounc
   vertices that are drawn. A box or sphere is solid with flag 2, a face with flag 2 and without the flags `0x808` of its material.
   Only nodes with flag `0x08000000` take part, which are the ones in `CollideSEAD`. `CollisionVol_Z`, `RotShape_Z`
   and `Particles_Z` have no shapes: their methods for it return nothing (`0x004DFCA0`, `0x004DFCB0`, `0x004DFCC0`).
+  In a file with a `World_Z` what hangs below no world waits to be placed and is not solid. The archives of camps and races have no
+  `World_Z`, and all of theirs is placed, whether its top node names a parent or not. Up to version 1.0 the port left out what hangs below a
+  top node without one: all 240 objects with the flag in `USA1_REGION_HABILLAGE_CR1`, the ramps of Career Race 1 among them, and 1 to 11
+  objects in most other race archives.
 - A `Surface_Z` is a set of curved patches (`0x00812120`). Each becomes a grid of 1 to 4 by 1 to 4 cells of two faces
   (`0x00811BC0`, control points `0x0080CE20`; bits 1 to 4 of a patch say which of its edges run backwards). Its material is named through
   a `MaterialAnim_Z`. There are only ten different ones besides the menu's, all in the archives of camps and races: the deck of a bridge over deep water at the tanker (CR8), and
