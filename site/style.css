@@ -13,6 +13,8 @@
   --paragraph: #c7cad1;
   --heading: #f1f2f5;
   --muted: #8b8f9b;
+  --hero-subnote: #f6f7f9; /* sits on the bright part of the sky */
+  --hero-subnote-shadow: 0 0 2px rgba(0, 0, 0, 0.45), 0 1px 10px rgba(0, 0, 0, 0.6);
   --accent: #e06a2b;
   --accent-secondary: #d99b43;
   --accent-cool: #4f8ca8;
@@ -107,6 +109,8 @@
     --paragraph: #3a3d46;
     --heading: #14161b;
     --muted: #6b6f7b;
+    --hero-subnote: #6b6f7b;
+    --hero-subnote-shadow: none;
     --accent: #c8561a;
     --accent-secondary: #b57722;
     --accent-cool: #2c6d8a;
@@ -178,6 +182,8 @@
   --paragraph: #3a3d46;
   --heading: #14161b;
   --muted: #6b6f7b;
+  --hero-subnote: #6b6f7b;
+  --hero-subnote-shadow: none;
   --accent: #c8561a;
   --accent-secondary: #b57722;
   --accent-cool: #2c6d8a;
@@ -2454,7 +2460,8 @@ td strong {
 .hero-subnote {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--muted);
+  color: var(--hero-subnote);
+  text-shadow: var(--hero-subnote-shadow);
   line-height: 1.5;
   max-width: 44rem;
 }
