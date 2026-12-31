@@ -5,430 +5,146 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenFUEL</title>
   <meta name="description" content="OpenFUEL is an open-source reimplementation of Asobo Studio's FUEL (2009) that reads the files of your own PC copy — built for PlayStation Vita first, with Windows, Linux, macOS and perhaps Nintendo 3DS planned next.">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#120b07">
+  <link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="drive.css">
   <link rel="alternate" type="application/atom+xml" title="OpenFUEL Devlog" href="feed.xml">
 </head>
-<body class="has-sky">
-  <div class="sky-fallback" aria-hidden="true"></div>
-  <canvas id="fuel-world-canvas" class="sky-backdrop" aria-hidden="true"></canvas>
-  <div class="sky-veil" aria-hidden="true"></div>
+<body>
+  <div class="stage" aria-hidden="true">
+    <div class="scene" data-name="desert"><video muted loop playsinline preload="none" poster="scenes/desert.jpg" tabindex="-1"><source src="scenes/desert.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-name="bike"><video muted loop playsinline preload="none" poster="scenes/bike.jpg" tabindex="-1"><source src="scenes/bike.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-name="tornado"><video muted loop playsinline preload="none" poster="scenes/tornado.jpg" tabindex="-1"><source src="scenes/tornado.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-name="dusk"><video muted loop playsinline preload="none" poster="scenes/dusk.jpg" tabindex="-1"><source src="scenes/dusk.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-name="storm"><video muted loop playsinline preload="none" poster="scenes/storm.jpg" tabindex="-1"><source src="scenes/storm.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-name="snow"><video muted loop playsinline preload="none" poster="scenes/snow.jpg" tabindex="-1"><source src="scenes/snow.mp4" type="video/mp4"></video></div>
+    <div class="shade"></div>
+  </div>
 
-  <header class="site-nav-bar">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">OpenFUEL</a>
-
-      <nav class="nav-links" id="site-nav" data-site-nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Overview</a>
-        <a href="history.html">Devlog</a>
-        <a href="journey.html">How it was made</a>
-        <a href="install.html">Installing</a>
-        <a href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
-      </nav>
-
-      <div class="nav-right">
-        <button type="button" class="scheme-btn" data-scheme-toggle>Light</button>
-        <a class="btn btn-primary nav-cta" href="install.html">Installing</a>
-        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
-      </div>
-    </div>
+  <header class="bar">
+    <a class="bar-name" href="index.html">OpenFUEL</a>
+    <button type="button" class="bar-toggle" aria-expanded="false" aria-controls="pages">Menu</button>
+    <nav id="pages" class="bar-pages" aria-label="Main navigation">
+      <a href="install.html">Installing</a>
+      <a href="history.html">Devlog</a>
+      <a href="journey.html">How it was made</a>
+      <a href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
+    </nav>
+    <nav class="tape" aria-label="On this page"><div class="tape-strip"></div></nav>
   </header>
 
+  <div class="hud" aria-hidden="true">
+    <svg class="hud-map" viewBox="0 0 160 160">
+      <path class="r-side" d="M58 150C40 128 22 126 8 112M66 96C46 92 26 84 6 88M92 60C116 58 130 70 154 62M84 28C64 22 44 28 24 14M100 122C122 118 132 132 152 128"/>
+      <path class="r-main" d="M74 156C70 142 56 140 58 124C60 108 94 118 98 100C102 82 62 88 66 70C70 54 104 66 102 46C100 30 78 36 84 6"/>
+      <g class="r-me"><path d="M0-9L6 7L0 3L-6 7Z"/></g>
+    </svg>
+    <div class="hud-dial">
+      <svg viewBox="0 0 200 170"><g class="d-ticks"></g><path class="d-needle" d="M-3 0L-1-74L1-74L3 0Z"/></svg>
+      <p class="d-speed"><b>0</b><i>km/h</i></p>
+      <p class="d-odo"></p>
+    </div>
+  </div>
+
   <main>
-    <section class="sky-hero" id="top">
-      <div class="wrap hero-top">
-        <h1 class="hero-logo"><img src="../docs/images/logo.png" width="1280" height="242" alt="OpenFUEL"></h1>
-        <p class="hero-lede">
-          <em>FUEL</em>, the 2009 open-world off-road racing game by Asobo Studio and Codemasters, never came to
-          handhelds or modern computers. OpenFUEL is a new open-source engine that reads the files of the PC copy you
-          own and runs the game natively &mdash; on the <strong>PlayStation Vita</strong> first, with
-          <strong>Windows, Linux, macOS</strong> and perhaps <strong>Nintendo 3DS</strong> to follow, and keeping the
-          game playable in the long run as one of its goals.
+    <section class="hero" id="top" data-scene="desert" data-mark="Start">
+      <div class="hero-in">
+        <h1><img src="../docs/images/logo.png" width="1280" height="242" alt="OpenFUEL"></h1>
+        <p>
+          <em>FUEL</em> is the 2009 off-road racing game by Asobo Studio and Codemasters. OpenFUEL is a new open-source
+          engine that runs it on the PS Vita, with the files of your own PC copy.
         </p>
-        <p class="hero-subnote">
-          <a class="text-link" href="https://github.com/marcolaux/openfuel/releases" rel="noopener">Version 1.0.1 for PS Vita</a>
-          is out. It contains no game files; you bring your own installed PC copy.
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="install.html">Installing on a Vita</a>
-          <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
-          <a class="btn btn-ghost" href="history.html">Read the Devlog</a>
-          <a class="btn btn-ghost" href="journey.html">How it was made</a>
-          <a class="btn btn-ghost" href="https://github.com/marcolaux/openfuel" rel="noopener">GitHub</a>
-        </div>
-      </div>
-
-      <!-- Hero Shot Slider (swipe, arrows, auto-advance; zero daytime chooser tabs/strip) -->
-      <div class="stage">
-        <div class="wrap-wide">
-          <div class="stage-well hero-slider" data-hero-slider aria-roledescription="carousel" aria-label="OpenFUEL in-game screenshots">
-            <div class="grain-wash" aria-hidden="true"></div>
-
-            <div class="hero-slider-viewport">
-              <div class="hero-slider-track" data-slider-track>
-                <figure class="hero-slide is-active" data-slide data-caption="Cross-country quad race through the desert under a low sun.">
-                  <img src="../docs/images/race-desert.jpg" alt="A race through the desert: a rider on a quad bike in dry grass, a dune on the left, the low sun over hills on the right" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="The tornado of Drownington Cove travelling beside the race and throwing fences and cars.">
-                  <img src="../docs/images/tornado.jpg" alt="The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="Motorbikes racing along the edge of a forest.">
-                  <img src="../docs/images/race-forest.jpg" alt="A race on a motorbike at the edge of a forest, the low sun behind the trees" loading="lazy" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="Heavy trucks and cars on red gravel between burnt trees at dusk.">
-                  <img src="../docs/images/race-dusk.jpg" alt="A race at dusk: heavy cars on red gravel between burnt trees, the sky yellow and orange" loading="lazy" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="Lightning striking across the lake camp in heavy rain, up to four kilometres out.">
-                  <img src="../docs/images/lightning.jpg" alt="A bolt of lightning over the lake camp in the rain, seen from behind the starter buggy" loading="lazy" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="One of the 15 free-ride Mavericks on red hills.">
-                  <img src="../docs/images/maverick.jpg" alt="A tall truck with olive and turquoise paint on huge tyres, on a dirt road in red hills" loading="lazy" data-lightbox>
-                </figure>
-                <figure class="hero-slide" data-slide data-caption="All 19 zones and their camps on the world map.">
-                  <img src="../docs/images/map.jpg" alt="The map page: all zones with their camps, the first one outlined in red" loading="lazy" data-lightbox>
-                </figure>
-              </div>
-
-              <button type="button" class="slider-arrow is-prev" data-slider-prev aria-label="Previous screenshot">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
-              </button>
-              <button type="button" class="slider-arrow is-next" data-slider-next aria-label="Next screenshot">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
-              </button>
-            </div>
-
-            <div class="hero-slider-bar">
-              <p class="hero-slider-caption" data-slider-caption>Cross-country quad race through the desert under a low sun.</p>
-              <div class="hero-slider-dots" data-slider-dots role="tablist" aria-label="Choose slide"></div>
-            </div>
-          </div>
-        </div>
+        <ul class="menu">
+          <li><a href="install.html">Install on a Vita</a></li>
+          <li><a href="#trailer">Watch the trailer</a></li>
+          <li><a href="journey.html">How it was made</a></li>
+          <li><a href="history.html">Devlog</a></li>
+        </ul>
+        <p class="small"><a href="https://github.com/marcolaux/openfuel/releases" rel="noopener">Version 1.0.1</a> is out. No game files are included.</p>
       </div>
     </section>
 
-    <!-- Release trailer: site/trailer.mp4, loaded only when somebody plays it -->
-    <section class="chapter" id="trailer">
-      <hr class="rule">
-      <div class="chapter-body">
-        <div class="wrap chapter-head" data-reveal>
-          <div class="chapter-left">
-            <h2 class="chapter-title">Trailer</h2>
-          </div>
-          <div class="chapter-right">
-            <p class="chapter-lede">
-              Races, weather and menus of version 1.0 in one minute, recorded in the Vita3K emulator. The music is
-              <em>Motor</em>, one of the race tracks written for OpenFUEL.
-            </p>
-          </div>
-        </div>
+    <section class="leg left" id="world" data-scene="bike" data-mark="World">
+      <div class="leg-copy">
+        <h2>14,400&nbsp;km&sup2; of&nbsp;open&nbsp;world</h2>
+        <p>
+          Ground, roads, water, trees and grass are built around you while you drive, from the coast up to the snow
+          line. In free ride a full day passes every 15 minutes.
+        </p>
+        <p><a href="journey.html#ch4">How the world is built on the fly</a></p>
+      </div>
+    </section>
 
-        <div class="wrap-wide trailer-stage" data-reveal>
-          <div class="stage-well">
-            <div class="grain-wash" aria-hidden="true"></div>
-            <div class="trailer-frame" data-trailer>
-              <video controls playsinline preload="none" width="1920" height="1080" poster="../docs/images/trailer.jpg" aria-label="OpenFUEL 1.0 release trailer, 58 seconds, music without speech">
+    <section class="leg right" id="weather" data-scene="tornado" data-mark="Weather">
+      <div class="leg-copy">
+        <h2>The tornado lifts cars off&nbsp;the&nbsp;road</h2>
+        <p>
+          The weather follows the game&rsquo;s own maps: rain, snow in the heights, lightning up to four kilometres
+          away, and gusts that bend the smoke of burning forests. Barns, pylons and a fire tower break beside the track.
+        </p>
+      </div>
+    </section>
+
+    <section class="leg left" id="vehicles" data-scene="dusk" data-mark="Vehicles">
+      <div class="leg-copy">
+        <h2>Bikes, quads, trucks and a&nbsp;hovercraft</h2>
+        <p>
+          Every machine drives with the PC game&rsquo;s own values. They spark, smoke, dent and lose doors, and riders fall
+          off. In free ride you can find the 15 Mavericks, the special trucks.
+        </p>
+      </div>
+    </section>
+
+    <section class="leg right" id="career" data-scene="storm" data-mark="Career">
+      <div class="leg-copy">
+        <h2>72 career races, 19&nbsp;camps</h2>
+        <p>
+          Challenges, the race editor, 45 trophies and the films are in as well. The music is the original from your copy.
+          If you like, you can switch to pieces written for OpenFUEL or play your own files.
+        </p>
+        <p>There is no online play.</p>
+      </div>
+    </section>
+
+    <section class="film" id="trailer" data-scene="storm" data-mark="Trailer">
+      <div class="film-frame" data-trailer>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="../docs/images/trailer.jpg" aria-label="OpenFUEL 1.0 release trailer, 58 seconds, music without speech">
                 <source src="trailer.mp4" type="video/mp4">
                 <a href="trailer.mp4">Download the trailer (MP4, 20 MB)</a>
               </video>
-              <button type="button" class="trailer-play" data-trailer-play hidden>
-                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 3.8v12.4a.8.8 0 0 0 1.22.68l9.9-6.2a.8.8 0 0 0 0-1.36l-9.9-6.2A.8.8 0 0 0 6 3.8Z"/></svg>
-                Play trailer
-              </button>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="film-play" data-trailer-play hidden>Play the trailer</button>
+      </div>
+      <p class="small">One minute of version 1.0, recorded in the Vita3K emulator. The music is <em>Motor</em>, one of the race tracks written for OpenFUEL.</p>
+    </section>
+
+    <section class="leg left" id="speed" data-scene="snow" data-mark="Speed">
+      <div class="leg-copy">
+        <h2>30&nbsp;fps on a&nbsp;real&nbsp;Vita</h2>
+        <p>
+          All 72 career races were measured on the console. They run at close to 30 fps, with short dips in the heaviest
+          ones. If you want it smoother, switch the graphics from Quality to Performance.
+        </p>
+        <p><a href="https://github.com/marcolaux/openfuel/blob/main/docs/SPEED.md" rel="noopener">All measurements</a></p>
       </div>
     </section>
 
-    <!-- Game & World Showcase -->
-    <section class="chapter" id="world">
-      <hr class="rule">
-      <div class="chapter-body">
-        <div class="wrap chapter-head" data-reveal>
-          <div class="chapter-left">
-            <h2 class="chapter-title">Nineteen zones, from coast to snowline</h2>
-          </div>
-          <div class="chapter-right">
-            <p class="chapter-lede">
-              The full single-player game streams directly from your PC copy&rsquo;s archives &mdash; career camps,
-              challenges, open free ride, weather, vehicle damage, films and music.
-            </p>
-            <a class="more" href="journey.html#ch4">How the world is built on the fly</a>
-          </div>
-        </div>
-
-        <div class="wrap-wide world-feature-lead card" data-reveal>
-          <figure class="world-feature-media">
-            <img src="../docs/images/fire-tower.jpg" alt="A fire tower breaks in two beside a dirt road in race 9" loading="lazy" data-lightbox>
-          </figure>
-          <div class="world-feature-copy">
-            <h3>A living open world</h3>
-            <p>
-              FUEL stores no giant static level: ground, roads, water, trees and grass are generated around you while
-              you drive. In free ride a full day passes every 15 minutes, while the game&rsquo;s weather maps bring rain,
-              high-ground snow, shifting gusts that bend wildfire smoke, lightning bolts up to four kilometres away, a
-              travelling tornado that lifts cars off the road, and barns, pylons and a fire tower breaking beside the track.
-            </p>
-          </div>
-        </div>
-
-        <div class="wrap-wide feature-trio">
-          <article class="card bento-card" data-reveal>
-            <figure class="bento-media">
-              <img src="../docs/images/maverick.jpg" alt="A tall truck with olive and turquoise paint on huge tyres, on a dirt road in red hills" loading="lazy" data-lightbox>
-            </figure>
-            <div class="bento-copy">
-              <h3>Vehicles &amp; crash physics</h3>
-              <p>Runs the PC game&rsquo;s vehicle step and hundreds of tuning values per machine &mdash; bikes, quads, buggies, trucks, six-wheelers, the hovercraft and the 15 free-ride Mavericks &mdash; with sparks, smoke, body dents, swinging doors and riders that tumble off.</p>
-            </div>
-          </article>
-
-          <article class="card bento-card" data-reveal>
-            <figure class="bento-media">
-              <img src="../docs/images/camp-menu.jpg" alt="The camp menu: career, challenges, change camp and save, on an orange picture of the camp" loading="lazy" data-lightbox>
-            </figure>
-            <div class="bento-copy">
-              <h3>Camps, career &amp; race editor</h3>
-              <p>Boots straight into the menu and opens any of the 19 camps when you drive in. Includes all 72 career races, free-ride challenges, compass finds, the 10-slot custom race editor, 45 in-game trophies, five languages and custom button bindings.</p>
-            </div>
-          </article>
-
-          <article class="card bento-card" data-reveal>
-            <figure class="bento-media">
-              <img src="../docs/images/my-music.jpg" alt="The Audio page with MUSIC on ALL: below it MY MUSIC VOLUME, then the two folders, the formats and the number of files found in each" loading="lazy" data-lightbox>
-            </figure>
-            <div class="bento-copy">
-              <h3>Films, race music &amp; your tracks</h3>
-              <p>Plays the original soundtrack and zone intro films from your copy, optional procedural music written for OpenFUEL &mdash; <em>Tide</em> in free ride, and <em>Motor</em>, <em>Diesel</em> and <em>Long Road</em> reacting to the race &mdash; or your own audio files.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section class="voices" id="voices" data-scene="dusk" data-mark="Voices">
+      <h2>What people say</h2>
+      <ul>
+          <li><blockquote>&ldquo;Really impressive given the size of the map.&rdquo;</blockquote><p><a href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19ux7nw07fqas/" rel="noopener">WoodAndPetrol</a>, Reddit</p></li>
+          <li><blockquote>&ldquo;Man, what an incredible port. Thank you, really.&rdquo;</blockquote><p><a href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgyQJQSrAwil8fruOHR4AaABAg.Af4VDqAHvxwAf4p2ZbKMo3" rel="noopener">VSM GAMMER</a>, YouTube, translated from Portuguese</p></li>
+          <li><blockquote>&ldquo;Oh I&rsquo;m definitely going to be playing this for a while. One of my favorite games.&rdquo;</blockquote><p><a href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxgl9hneaxw/" rel="noopener">blue77dragon77</a>, Reddit</p></li>
+          <li><blockquote>&ldquo;I&rsquo;m going to cry from nostalgia. I&rsquo;ve wanted this game ever since I tried its demo. At last.&rdquo;</blockquote><p><a href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=Ugywd00_gnE3uAAjQPZ4AaABAg" rel="noopener">VendettaSfco</a>, YouTube, translated from Spanish</p></li>
+          <li><blockquote>&ldquo;Probably the last game I expected to come to Vita but a very pleasant surprise, will try this out tomorrow&rdquo;</blockquote><p><a href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxdt4w3ahgk/" rel="noopener">TeamThunderHawk5201</a>, Reddit</p></li>
+          <li><blockquote>&ldquo;This game looks incredible. I&rsquo;m surprised by the size of the map and the amount of vegetation and detail.&rdquo;</blockquote><p><a href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgzXy76ne07Rh-gEdxl4AaABAg" rel="noopener">edgardosanabria2486</a>, YouTube, translated from Spanish</p></li>
+      </ul>
+      <p class="small">From the <a href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/release_openfuel_10_fuel_2009_openworld_racer/" rel="noopener">release thread on r/vitahacks</a> and the comments on <a href="https://www.youtube.com/watch?v=BA3T5PFOPkY" rel="noopener">VSM GAMMER&rsquo;s gameplay video</a>.</p>
     </section>
 
-    <!-- Graphics Presets & Console Speed -->
-    <section class="chapter" id="speed">
-      <hr class="rule">
-      <div class="chapter-body">
-        <div class="wrap chapter-head" data-reveal>
-          <div class="chapter-left">
-            <h2 class="chapter-title">Graphics presets &amp; console speed</h2>
-          </div>
-          <div class="chapter-right">
-            <p class="chapter-lede">
-              On PlayStation Vita the goal is 30 pictures a second. You can switch presets under
-              <strong>Options &gt; Display &gt; Graphics</strong> at any time &mdash; including in the pause menu of a
-              race &mdash; while menus and HUD dials always stay sharp at native <code>960&times;544</code>.
-            </p>
-            <a class="more" href="journey.html#ch9">How speed on the console was won</a>
-          </div>
-        </div>
-
-        <div class="wrap-wide preset-grid" data-reveal>
-          <article class="card preset-card">
-            <div class="preset-head">
-              <h3>Quality</h3>
-              <span class="preset-tag is-default">PS Vita default</span>
-            </div>
-            <p>
-              Draws fuller grass, trees and bushes, distant camp flags and small props, tall wildfire smoke plumes and
-              faint mist sheets in the heaviest rain. In demanding moments the 3D world scales down to
-              <code>640&times;368</code> to hold ~30&nbsp;fps.
-            </p>
-          </article>
-
-          <article class="card preset-card">
-            <div class="preset-head">
-              <h3>Performance</h3>
-              <span class="preset-tag">PS Vita option</span>
-            </div>
-            <p>
-              Trims distant bushes, far grass, small objects beyond 300&nbsp;metres and heavy-rain mist sheets (while
-              keeping tree trunks near the road) so the 3D view stays sharper and holds extra headroom in crowded races.
-            </p>
-          </article>
-
-          <article class="card preset-card">
-            <div class="preset-head">
-              <h3>Desktop</h3>
-              <span class="preset-tag is-planned">Planned next</span>
-            </div>
-            <p>
-              Upcoming native builds for Windows, Linux and macOS aim for full visual parity with the PC release at
-              modern resolutions and frame rates, without handheld memory or draw-distance cutbacks.
-            </p>
-          </article>
-        </div>
-
-        <div class="wrap-wide pair-stage" data-reveal>
-          <div class="stage-well">
-            <div class="grain-wash" aria-hidden="true"></div>
-            <figure class="stage-shot">
-              <img src="../docs/images/race-forest.jpg" alt="A race on a motorbike at the edge of a forest, the low sun behind the trees" loading="lazy" data-lightbox>
-            </figure>
-            <p class="shot-line">Starting to the camp menu takes 10 seconds, loading a race 13 to 19, restarting one about 3.</p>
-          </div>
-
-          <div class="stage-well">
-            <div class="grain-wash" aria-hidden="true"></div>
-            <figure class="stage-shot">
-              <img src="../docs/images/controls-custom.jpg" alt="The list of the seven actions of the ride with their buttons, and Default controls below them" loading="lazy" data-lightbox>
-            </figure>
-            <p class="shot-line">Remap accelerate, brake, handbrake, track reset, GPS, camera and map under Options &gt; Controls.</p>
-          </div>
-        </div>
-
-        <div class="wrap">
-          <details class="tech-details">
-            <summary>Measurements on a PCH-2000 (29 and 30 December 2026)</summary>
-            <div class="tech-details-body">
-              <p>
-                &ldquo;On time&rdquo; means a picture arrived within 33&nbsp;ms of the one before. The first row
-                covers the first 90 seconds of all 72 career races, the others are the heaviest races found, driven in
-                full; two numbers are two runs. Evening free ride in Quality ran 99.4&nbsp;% on time over
-                five minutes.
-              </p>
-
-              <div class="speed-split">
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Graphics &amp; race</th>
-                        <th>Average</th>
-                        <th>Slowest second</th>
-                        <th>On time</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td><strong>Quality</strong> &middot; All 72 races</td>
-                        <td>29.8</td>
-                        <td>28.7 (middle race)</td>
-                        <td><strong>99.1 %</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Quality</strong> &middot; Race 20</td>
-                        <td>29.5 / 29.6</td>
-                        <td>25.0 / 25.1</td>
-                        <td><strong>96.8 / 97.2 %</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Quality</strong> &middot; Race 3</td>
-                        <td>29.5</td>
-                        <td>24.0</td>
-                        <td><strong>97.2 %</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Quality</strong> &middot; Race 57</td>
-                        <td>29.9</td>
-                        <td>28.5</td>
-                        <td><strong>99.4 %</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Performance</strong> &middot; Race 20</td>
-                        <td>29.8</td>
-                        <td>26.5</td>
-                        <td><strong>98.9 %</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>Performance</strong> &middot; Race 57</td>
-                        <td>29.9</td>
-                        <td>28.8</td>
-                        <td><strong>99.6 %</strong></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Waiting on the same console</th>
-                        <th>Seconds</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>Start to title picture</td><td><strong>4</strong> (27 with intro film)</td></tr>
-                      <tr><td>Start to camp menu</td><td><strong>10</strong> (33 with film)</td></tr>
-                      <tr><td>First-camp world behind menu</td><td><strong>41</strong> (64 with film)</td></tr>
-                      <tr><td>Into a race</td><td><strong>13</strong> to <strong>19</strong></td></tr>
-                      <tr><td>Restart of a race</td><td>about <strong>3</strong></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="voices">
-      <hr class="rule">
-      <div class="wrap section">
-        <div data-reveal>
-          <h2 class="h-section">What people say</h2>
-          <p class="lede">
-            From the <a class="text-link" href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/release_openfuel_10_fuel_2009_openworld_racer/" rel="noopener">release thread on r/vitahacks</a> and the comments on
-            <a class="text-link" href="https://www.youtube.com/watch?v=BA3T5PFOPkY" rel="noopener">VSM GAMMER&rsquo;s gameplay video</a> (10 minutes, in Portuguese).
-          </p>
-        </div>
-
-        <ul class="hairline-grid hairline-grid-3" data-reveal>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19ux7nw07fqas/"><p>&ldquo;Really impressive given the size of the map.&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19ux7nw07fqas/" rel="noopener">WoodAndPetrol</a>, Reddit</p>
-          </li>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgyQJQSrAwil8fruOHR4AaABAg.Af4VDqAHvxwAf4p2ZbKMo3"><p>&ldquo;Man, what an incredible port. Thank you, really.&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgyQJQSrAwil8fruOHR4AaABAg.Af4VDqAHvxwAf4p2ZbKMo3" rel="noopener">VSM GAMMER</a>, YouTube, translated from Portuguese</p>
-          </li>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxgl9hneaxw/"><p>&ldquo;Oh I&rsquo;m definitely going to be playing this for a while. One of my favorite games.&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxgl9hneaxw/" rel="noopener">blue77dragon77</a>, Reddit</p>
-          </li>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=Ugywd00_gnE3uAAjQPZ4AaABAg"><p>&ldquo;I&rsquo;m going to cry from nostalgia. I&rsquo;ve wanted this game ever since I tried its demo. At last.&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=Ugywd00_gnE3uAAjQPZ4AaABAg" rel="noopener">VendettaSfco</a>, YouTube, translated from Spanish</p>
-          </li>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxdt4w3ahgk/"><p>&ldquo;Probably the last game I expected to come to Vita but a very pleasant surprise, will try this out tomorrow&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.reddit.com/r/vitahacks/comments/1yxl81u/comment/19uxdt4w3ahgk/" rel="noopener">TeamThunderHawk5201</a>, Reddit</p>
-          </li>
-          <li class="hairline-cell voice">
-            <blockquote cite="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgzXy76ne07Rh-gEdxl4AaABAg"><p>&ldquo;This game looks incredible. I&rsquo;m surprised by the size of the map and the amount of vegetation and detail.&rdquo;</p></blockquote>
-            <p class="voice-by"><a class="text-link" href="https://www.youtube.com/watch?v=BA3T5PFOPkY&amp;lc=UgzXy76ne07Rh-gEdxl4AaABAg" rel="noopener">edgardosanabria2486</a>, YouTube, translated from Spanish</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Big Devlog Teaser Showcase -->
-    <section class="chapter" id="latest">
-      <hr class="rule">
-      <div class="chapter-body">
-        <div class="wrap-wide">
-          <div class="stage-well devlog-teaser" data-reveal>
-            <div class="grain-wash" aria-hidden="true"></div>
-
-            <div class="devlog-teaser-top">
-              <div class="devlog-teaser-intro">
-                <h2 class="devlog-teaser-title">OpenFUEL Devlog</h2>
-                <p>
-                  Engine progress, PlayStation Vita hardware passes, memory and streaming fixes, and multi-platform
-                  work as they happen &mdash; plus the <a class="text-link" href="journey.html">making-of story</a> of
-                  how the port went from its first triangle on 20 December to the full open world.
-                </p>
-              </div>
-              <div class="devlog-teaser-actions">
-                <a class="btn btn-primary" href="history.html">Open the Devlog &rarr;</a>
-                <a class="btn btn-ghost" href="journey.html">Origin story</a>
-                <a class="btn btn-ghost" href="feed.xml">Atom feed</a>
-              </div>
-            </div>
-
-            <div class="devlog-teaser-grid">
+    <div class="ground">
+      <section class="log" id="latest" data-scene="desert" data-mark="Devlog">
+        <div class="ground-head"><h2>Devlog</h2><a class="plate" href="history.html">All entries</a></div>
+        <div class="log-grid">
           <!-- BEGIN LATEST_POSTS -->
           <article class="card devlog-lead-card">
             <div class="devlog-card-meta">
@@ -467,93 +183,41 @@
             </a>
           </div>
           <!-- END LATEST_POSTS -->
-            </div>
-
-            <div class="devlog-teaser-foot">
-              <p class="meta-line">
+        </div>
+        <p class="small">
             <!-- BEGIN POST_META -->
             Updated <time datetime="2026-12-31">31 December 2026</time> &middot; 45 logged entries
             <!-- END POST_META -->
-              </p>
-              <a class="more" href="history.html">Browse all Devlog dispatches</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Vita-Specific Notes & Scope -->
-    <section id="limits">
-      <hr class="rule">
-      <div class="wrap section">
-        <div data-reveal>
-          <h2 class="h-section">Good to know</h2>
-          <p class="lede">Current scope and handheld-specific differences.</p>
-        </div>
-
-        <ul class="hairline-grid hairline-grid-2" data-reveal>
-          <li class="hairline-cell">
-            <h3>Single-player &amp; separate saves</h3>
-            <p>Online multiplayer and its three trophies are not included, and the Vita&rsquo;s system trophy app is separate from the 45 in-game trophies under Profile. PC save files cannot be imported.</p>
-          </li>
-          <li class="hairline-cell">
-            <h3>Handheld visual shortcuts (Vita only)</h3>
-            <p>On PS Vita, steep slopes 40 to 140&nbsp;m out look slightly darker than on PC, lake shore foam has a firmer edge, far tree shade is a soft patch, and body dents appear on your own vehicle only. We hope to reach full visual parity in the desktop version.</p>
-          </li>
-          <li class="hairline-cell">
-            <h3>Vita first, desktop &amp; 3DS next</h3>
-            <p>PlayStation Vita is the first release. Native Windows, Linux and macOS builds come next &mdash; helping keep your copy of <em>FUEL</em> playable on modern systems &mdash; with Nintendo 3DS as an exploratory target.</p>
-          </li>
-          <li class="hairline-cell">
-            <h3>Built with AI help</h3>
-            <p>OpenFUEL was built with a lot of help from AI coding tools and tested on a real PS Vita. All 72 career races were measured on the console.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Install / Build Close -->
-    <hr class="rule">
-    <section class="wrap dl-sec" id="install">
-      <div data-reveal>
-        <h2 class="dl-title">Getting it onto your Vita</h2>
-        <p class="lede">
-          You need your own installed copy of <strong>FUEL for PC</strong> and a homebrew PlayStation Vita
-          (HENkaku / Ens&#333;) with VitaShell and about 4.5&nbsp;GB free (5.3&nbsp;GB with the procedural music).
         </p>
-      </div>
+      </section>
 
-      <div class="dl-grid" data-reveal>
-        <a class="card dl-card" href="install.html#short-way">
-          <span class="dl-k">Without procedural music</span>
-          <span class="dl-v">openfuel-vita-1.0.1.vpk &middot; 10 MB</span>
-          <span class="dl-v2">Copy your PC game folder to <code>ux0:data/fuel</code>, install the VPK, start FUEL. Plays the original soundtrack and My Music.</span>
-        </a>
-        <a class="card dl-card" href="install.html#short-way">
-          <span class="dl-k">With procedural music</span>
-          <span class="dl-v">openfuel-vita-1.0.1-with-music.vpk &middot; 350 MB</span>
-          <span class="dl-v2">The same program, with <em>Tide</em> for free ride and <em>Motor</em>, <em>Diesel</em> and <em>Long Road</em> for races packed inside.</span>
-        </a>
-        <a class="card dl-card" href="install.html#build-yourself">
-          <span class="dl-k">Build it yourself</span>
-          <span class="dl-v">./build.sh &quot;/path/to/FUEL&quot;</span>
-          <span class="dl-v2">One command on macOS, Linux or Windows WSL builds the VPK and prepares the game folder in <code>~/openfuel-setup</code>.</span>
-        </a>
-      </div>
+      <section id="limits" data-scene="desert" data-mark="Good to know">
+        <h2>Good to know</h2>
+        <ul class="notes">
+          <li><h3>You play alone</h3><p>There is no online play. You start a new game, because saves from the PC version can&rsquo;t be used.</p></li>
+          <li><h3>It looks a little simpler than on PC</h3><p>Some things in the distance are drawn more simply, and only your own car shows dents.</p></li>
+          <li><h3>Windows, Linux and macOS come next</h3><p>The Vita is first. A Nintendo 3DS version is an idea for later.</p></li>
+          <li><h3>Built with AI help</h3><p>OpenFUEL was written with a lot of help from AI coding tools and tested on a real PS Vita.</p></li>
+        </ul>
+      </section>
+    </div>
 
-      <pre data-copy class="dl-cmd"><code>git clone https://github.com/marcolaux/openfuel.git &amp;&amp; cd openfuel &amp;&amp; ./build.sh "/path/to/FUEL"</code></pre>
-
-      <p class="dl-meta">
-        <a class="text-link" href="install.html">Installing, controls &amp; settings</a> &middot;
-        <a class="text-link" href="https://github.com/marcolaux/openfuel/releases" rel="noopener">GitHub Releases</a> &middot;
-        <a class="text-link" href="https://github.com/marcolaux/openfuel" rel="noopener">Source on GitHub</a> &middot;
-        <a class="text-link" href="history.html">Devlog</a>
+    <section class="get" id="install" data-scene="desert" data-mark="Install">
+      <h2>Put it on your Vita</h2>
+      <p>
+        You need your own installed copy of <strong>FUEL for PC</strong> and a PS Vita with homebrew (HENkaku / Ens&#333;)
+        and VitaShell, with about 4.5&nbsp;GB free, or 5.3&nbsp;GB with the extra music.
       </p>
+      <ul class="menu wide">
+        <li><a href="install.html#short-way">Without extra music<small>openfuel-vita-1.0.1.vpk, 10 MB</small></a></li>
+        <li><a href="install.html#short-way">With extra music<small>openfuel-vita-1.0.1-with-music.vpk, 350 MB</small></a></li>
+        <li><a href="install.html#build-yourself">Build it yourself<small>one command on macOS, Linux or Windows WSL</small></a></li>
+      </ul>
+      <pre data-copy><code>git clone https://github.com/marcolaux/openfuel.git &amp;&amp; cd openfuel &amp;&amp; ./build.sh "/path/to/FUEL"</code></pre>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
+  <footer class="foot">
       <div class="foot-cols">
         <div class="foot-col">
           <h3>OpenFUEL</h3>
@@ -594,10 +258,9 @@
         <span>MIT code &amp; prose &middot; LGPL 2.1+ FFmpeg &middot; CC0 procedural music</span>
         <span>Measured on a PS Vita (PCH-2000) &middot; Screenshots and trailer from Vita3K</span>
       </div>
-    </div>
   </footer>
 
   <script src="site.js"></script>
-  <script src="fuel-world.js"></script>
+  <script src="drive.js"></script>
 </body>
 </html>

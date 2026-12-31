@@ -504,10 +504,12 @@ def export_dist(root, out_dir):
         if name == 'posts.md' or name.startswith('.'):
             continue
         src = os.path.join(site_dir, name)
+        if os.path.isdir(src) and name in ('fonts', 'scenes'):
+            shutil.copytree(src, os.path.join(out_real, name))
         if not os.path.isfile(src):
             continue
         dst = os.path.join(out_real, name)
-        if name.endswith(('.html', '.xml')):
+        if name.endswith(('.html', '.xml', '.css')):
             with open(src, encoding='utf-8') as f:
                 text = f.read()
             for img_match in re.finditer(r'\.\./docs/images/([A-Za-z0-9._-]+\.(?:jpg|jpeg|png))', text):

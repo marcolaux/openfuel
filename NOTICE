@@ -2,8 +2,12 @@ The MIT licence in LICENSE covers this project's own code and texts, and nothing
 
 A release also contains compiled shader programs (data/shaders/), most of them compiled from the shader source of the
 PC game FUEL, and the game's artwork on the PS Vita home screen (data/livearea/). Both belong to the rights holders of
-FUEL and are not under the project's licence. Screenshots under docs/images/ and the trailer
-(site/trailer.mp4) show the game's content, the trailer its logo and menu artwork as well.
+FUEL and are not under the project's licence. Screenshots under docs/images/, the trailer
+(site/trailer.mp4) and the scenes behind the website (site/scenes/) show the game's content, the trailer its logo and menu
+artwork as well.
+
+The website is set in Archivo (site/fonts/), by the Archivo Project Authors, under the SIL Open Font License 1.1:
+licenses/Archivo-OFL.txt.
 
 FUEL was made by Asobo Studio and published by Codemasters. This project is not affiliated with, endorsed by or
 supported by either of them or their successors. It contains no game data: you need your own copy of the game.

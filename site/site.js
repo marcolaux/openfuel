@@ -1,39 +1,8 @@
-/* OpenFUEL website progressive enhancements: scheme toggle, scene switcher, history filter, copy buttons, lightbox, TOC spy, scroll-reveal */
+/* OpenFUEL website progressive enhancements: menu on phones, scene switcher, history filter, copy buttons, lightbox, TOC spy, scroll-reveal */
 (function () {
   'use strict';
 
-  // 1. Light / dark scheme toggle (respects system default until clicked)
-  var schemeBtn = document.querySelector('[data-scheme-toggle]');
   var root = document.documentElement;
-  try {
-    var saved = localStorage.getItem('openfuel-scheme');
-    if (saved === 'dark' || saved === 'light') {
-      root.setAttribute('data-scheme', saved);
-    }
-  } catch (e) {}
-
-  function currentScheme() {
-    var explicit = root.getAttribute('data-scheme');
-    if (explicit === 'dark' || explicit === 'light') return explicit;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-
-  function syncSchemeLabel() {
-    if (!schemeBtn) return;
-    var mode = currentScheme();
-    schemeBtn.textContent = mode === 'dark' ? 'Light' : 'Dark';
-    schemeBtn.setAttribute('aria-label', 'Switch to ' + (mode === 'dark' ? 'light' : 'dark') + ' theme');
-  }
-
-  if (schemeBtn) {
-    syncSchemeLabel();
-    schemeBtn.addEventListener('click', function () {
-      var next = currentScheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-scheme', next);
-      try { localStorage.setItem('openfuel-scheme', next); } catch (e) {}
-      syncSchemeLabel();
-    });
-  }
 
   // 2. Mobile nav toggle (closes on link click, outside click, Escape, or desktop resize)
   var navBtn = document.querySelector('[data-nav-toggle]');

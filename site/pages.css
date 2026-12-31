@@ -1,0 +1,52 @@
+/* The reading pages (Devlog, how it was made, installing) in the look of the front page. Loaded after style.css. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Archivo; src: url(fonts/archivo-italic.woff2) format("woff2"); font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --background: #17110d; --ground: #120b07; --paragraph: #dccfbc; --heading: #f3e9da; --muted: #ab9b86;
+  --accent: #ff5a1a; --accent-secondary: #ffb547; --accent-cool: #c98a4a;
+  --font-sans: Archivo, system-ui, sans-serif; --radius-card: 0; --radius-overlay: 0;
+  --plate: linear-gradient(180deg, #2e2925, #0f0d0c); --hot: linear-gradient(90deg, #d23c0c, #f0641c 70%, #d23c0c); --lean: -14deg;
+}
+body.page { background: var(--ground); font-size: 1.03rem; }
+.page main { background: none; }
+
+/* Header */
+.page .site-nav-bar { background: #120b07; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.page .site-nav-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .5rem; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(243, 233, 218, .75) 0 1.5px, transparent 1.5px 24px); -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.page .brand { font: italic 900 1.35rem/1 Archivo; font-stretch: 80%; letter-spacing: 0; }
+.page .nav-links a { font: italic 700 1rem/1 Archivo; font-stretch: 85%; }
+.page .nav-links a[aria-current] { color: var(--accent-secondary); }
+.page .nav-links a[aria-current]::after { background: var(--accent); }
+
+/* Leaning plates */
+.page .btn, .page .nav-toggle, .page .filter-chip, .page .copy-btn { position: relative; z-index: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--heading); font: italic 800 1rem/1.1 Archivo; font-stretch: 84%; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.page .btn { padding: .75rem 1.4rem; }
+.page .btn::before, .page .nav-toggle::before, .page .filter-chip::before, .page .copy-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--lean)); background: var(--plate); border-left: 4px solid #6b625a; }
+.page .btn-primary::before, .page .btn:hover::before, .page .filter-chip.is-active::before, .page .filter-chip:hover::before, .page .copy-btn:hover::before { background: var(--hot); border-color: var(--accent-secondary); }
+.page .filter-chip { padding: .5rem .95rem; font-size: .92rem; } .page .filter-chip.is-active, .page .btn:hover { color: #fff; }
+.page .filter-chip * { color: inherit; font: inherit; opacity: .8; }
+
+/* Top of the page: a scene of the port */
+.page .subpage-head, .page .devlog-masthead { position: relative; isolation: isolate; border: 0; padding-block: clamp(6rem, 17vw, 13rem) 3.5rem; background: none; overflow: clip; }
+.page .subpage-head::before, .page .devlog-masthead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #120b07 2%, rgba(18, 11, 7, .5) 45%, rgba(18, 11, 7, .2)), linear-gradient(90deg, rgba(18, 11, 7, .72), transparent 70%), var(--scene) 50% 42% / cover; }
+.page .subpage-head::after, .page .devlog-masthead::after { content: none; }
+.page-history { --scene: url(scenes/storm.jpg); } .page-journey { --scene: url(scenes/bike.jpg); } .page-install { --scene: url(scenes/desert.jpg); }
+.page h1 { font: italic 900 clamp(3rem, 8vw, 7rem)/.88 Archivo; font-stretch: 72%; letter-spacing: -.02em; max-width: 13ch; color: var(--heading); text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+.page .lede { margin-top: 1.2rem; max-width: 36rem; color: var(--heading); font-size: 1.12rem; text-shadow: 0 1px 8px rgba(0, 0, 0, .85); }
+.page .devlog-masthead .meta-line { color: var(--paragraph); font-family: Archivo; text-shadow: 0 1px 6px #000; }
+
+/* Text */
+.page h2, .page h2 a { font: italic 900 clamp(1.75rem, 3.2vw, 2.7rem)/1 Archivo; font-stretch: 80%; letter-spacing: -.01em; }
+.page .log-content h2, .page .log-content h2 a { font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.05; text-decoration: none; }
+.page h3 { font: italic 800 1.25rem/1.15 Archivo; font-stretch: 85%; }
+.page .card, .page .prose, .page .toc-sidebar, .page .toc-nav { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.page .prose { padding-inline: 0; } .page .devlog-card { padding-inline: clamp(0rem, 2vw, 1.5rem); }
+.page .devlog-rail::before, .page .devlog-rail::after { background: #3a2c22; } .page .devlog-card-head { border: 0; }
+.page .devlog-topic, .page .devlog-latest-pill { background: none; border: 0; box-shadow: none; padding: 0; font: 500 .92rem/1.3 Archivo; color: var(--muted); } .page .devlog-latest-pill { color: var(--accent-secondary); }
+.page .toc-nav a { font: italic 700 .98rem/1.25 Archivo; font-stretch: 88%; } .page .toc-nav a.is-active { color: var(--accent-secondary); }
+.page th { font: italic 700 .92rem/1.3 Archivo; letter-spacing: 0; text-transform: none; }
+.page .prose-figure, .page figure { border-radius: 0; background: none; border: 0; box-shadow: none; } .page figure img { border-radius: 0; }
+.page .site-footer { background: #0d0805; }
+@media (max-width: 45.99rem) { .page .nav-links { background: #120b07; border-radius: 0; } .page .nav-links a { font-size: 1.4rem; padding-block: .8rem; } .page .nav-toggle { width: auto; padding: .6rem 1rem; } .page .nav-cta { display: none; } }
