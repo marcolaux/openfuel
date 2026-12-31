@@ -109,6 +109,10 @@ The port stands on the homebrew tools of the PS Vita community, above all [VitaS
 and FreePats ([credits](data/music/README.md)). If you choose to cut the music from your own game instead, your songs are separated
 with [Demucs](https://github.com/facebookresearch/demucs).
 
+## Support
+
+OpenFUEL is free. If you like it, you can support my work [on Ko-fi](https://ko-fi.com/marcolaux).
+
 ## Licence
 
 The code and texts written for this project are under the [MIT licence](LICENSE). It covers nothing else: compiled shader
