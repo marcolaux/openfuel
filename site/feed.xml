@@ -17,13 +17,34 @@
     <link href="history.html#2026-12-31-first-race-ramps" rel="alternate"/>
     <summary>A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes. Cause: the ramps and much of...</summary>
     <content type="html">&lt;p&gt;A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes.&lt;/p&gt;
-            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Cause:&lt;/strong&gt; the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Now&lt;/strong&gt; everything in these files that has a solid shape in the game&amp;#x27;s data is solid.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Also new:&lt;/strong&gt; the picture of the console in the options names L + START, which changes the camera view. It worked before, but the picture did not show it.&lt;/li&gt;&lt;/ul&gt;
-            &lt;p&gt;Both are in &lt;a href=&quot;https://github.com/marcolaux/openfuel/releases/latest&quot;&gt;version 1.0.1&lt;/a&gt;. To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.&lt;/p&gt;</content>
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Cause:&lt;/strong&gt; the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Now&lt;/strong&gt; everything in these files that has a solid shape in the game&amp;#x27;s data is solid.&lt;/li&gt;&lt;/ul&gt;
+            &lt;p&gt;The repair is in &lt;a href=&quot;https://github.com/marcolaux/openfuel/releases/latest&quot;&gt;version 1.0.1&lt;/a&gt;. To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-31-change-camera-label</id>
+    <title>The controls page shows how to change the camera</title>
+    <updated>2026-12-31T22:00:00Z</updated>
+    <category term="Menus &amp; Controls"/>
+    <link href="history.html#2026-12-31-change-camera-label" rel="alternate"/>
+    <summary>L + START has always switched between the three camera views, near, hood and far, but the picture of the console in the options did not say so. In version 1.0.1 it does. On the picture: &quot;L + START: Change camera&quot;, with...</summary>
+    <content type="html">&lt;p&gt;L + START has always switched between the three camera views, near, hood and far, but the picture of the console in the options did not say so. In &lt;a href=&quot;https://github.com/marcolaux/openfuel/releases/latest&quot;&gt;version 1.0.1&lt;/a&gt; it does.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;On the picture:&lt;/strong&gt; &amp;quot;L + START: Change camera&amp;quot;, with a line from each of the two buttons. It is the only thing in the game done with two buttons at once.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;In the list of the buttons&lt;/strong&gt; the action is called &amp;quot;Change camera&amp;quot; as well, in all five languages. There it can still be put on a single button; label and lines then go, and that button is named instead.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/controls-pad.jpg&quot; alt=&quot;The controls page: a line from L and one from START meet at &amp;quot;Change camera&amp;quot;&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The controls page: a line from L and one from START meet at &amp;quot;Change camera&amp;quot;&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-30-version-1-0</id>
+    <title>Version 1.0 is out</title>
+    <updated>2026-12-30T21:00:00Z</updated>
+    <category term="Project"/>
+    <link href="history.html#2026-12-30-version-1-0" rel="alternate"/>
+    <summary>Ten days after the first commit, the first release for the PS Vita is public, together with its source code: career races, challenges and free ride in the whole world of FUEL, with its menus, films and trophies. Two...</summary>
+    <content type="html">&lt;p&gt;Ten days after the first commit, &lt;a href=&quot;https://github.com/marcolaux/openfuel/releases/tag/1.0&quot;&gt;the first release&lt;/a&gt; for the PS Vita is public, together with its source code: career races, challenges and free ride in the whole world of FUEL, with its menus, films and trophies.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Two versions of the same program:&lt;/strong&gt; a small one of 10 MB, and one of 350 MB with the music written for this port.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;No game files are in it.&lt;/strong&gt; It reads the files of your own copy of the PC game: &lt;a href=&quot;install.html&quot;&gt;installing&lt;/a&gt;.&lt;/li&gt;&lt;li&gt;The final build was played on a PS Vita the same day, before it was published.&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
   <entry>
     <id>urn:openfuel:history:2026-12-30-music-loudness</id>
     <title>The procedural music is as loud as the game&#x27;s own</title>
-    <updated>2026-12-30T22:00:00Z</updated>
+    <updated>2026-12-30T20:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-30-music-loudness" rel="alternate"/>
     <summary>Played on the console, the music written for this port was far too quiet beside the original. In a race it was about 10 decibels below the game&#x27;s own tracks, in free ride about 1.5 below. Races are now about 9 decibels...</summary>
@@ -34,7 +55,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-radio-voices-removed</id>
     <title>The option for radio voices is gone</title>
-    <updated>2026-12-30T21:00:00Z</updated>
+    <updated>2026-12-30T19:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-30-radio-voices-removed" rel="alternate"/>
     <summary>Playing the game on the console brought up Spanish voices that nobody could explain. They came from the port&#x27;s own option RADIO VOICES, off by default, which played recordings from the PC game&#x27;s MUSIC/DIALOG folder...</summary>
@@ -43,7 +64,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-final-build-hour</id>
     <title>An hour on the console without a restart</title>
-    <updated>2026-12-30T20:00:00Z</updated>
+    <updated>2026-12-30T18:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-30-final-build-hour" rel="alternate"/>
     <summary>The build before the two sound changes above ran on a PS Vita for 58 minutes without a new start: 16 career races, two of them in Performance, and time in the free ride at three camps. It did not crash or run out of...</summary>
@@ -53,7 +74,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-signs-and-rain</id>
     <title>One short stutter gone, another only partly</title>
-    <updated>2026-12-30T19:00:00Z</updated>
+    <updated>2026-12-30T17:00:00Z</updated>
     <category term="Performance"/>
     <link href="history.html#2026-12-30-signs-and-rain" rel="alternate"/>
     <summary>All 72 career races were measured on the console. In a few of them, single pictures took much longer than the rest. Two causes were found. Signs of far gates: once a second the game worked out the exact ground below...</summary>
@@ -64,7 +85,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-all-72-races</id>
     <title>All 72 career races driven on the console</title>
-    <updated>2026-12-30T18:00:00Z</updated>
+    <updated>2026-12-30T16:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-30-all-72-races" rel="alternate"/>
     <summary>Last night a PS Vita drove every career race by itself, the first 90 seconds of each, in Quality, the default. On average they ran at 29.8 pictures a second, and 99.1 % of the pictures came on time. No race crashed or...</summary>
@@ -75,7 +96,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-tidy-and-licences</id>
     <title>Tidied up for the release, with every licence in the package</title>
-    <updated>2026-12-30T17:00:00Z</updated>
+    <updated>2026-12-30T15:00:00Z</updated>
     <category term="Build &amp; Tools"/>
     <link href="history.html#2026-12-30-tidy-and-licences" rel="alternate"/>
     <summary>Before the first release the code was gone through once more, and the package now says what is in it. About 1,000 lines that nothing used any more are gone: functions, constants and four switches of dropped experiments...</summary>
@@ -85,7 +106,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-30-camp-slices</id>
     <title>No more stop when a camp comes near</title>
-    <updated>2026-12-30T16:00:00Z</updated>
+    <updated>2026-12-30T14:00:00Z</updated>
     <category term="Performance"/>
     <link href="history.html#2026-12-30-camp-slices" rel="alternate"/>
     <summary>When you drove towards a camp, the picture could stop for about 0.15 seconds while the camp was given to the graphics chip. On the console this was seen in Career Races 5 and 13. The work is now cut into small pieces...</summary>
@@ -96,7 +117,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-way-back-film</id>
     <title>Getting back on the track without a stutter</title>
-    <updated>2026-12-29T15:00:00Z</updated>
+    <updated>2026-12-29T13:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-way-back-film" rel="alternate"/>
     <summary>In race 36 the console once took 0.15 seconds for a single picture. The tornado passing by looked guilty, but it was the short film that covers the picture while the vehicle is put back on the track. The cause: the...</summary>
@@ -106,7 +127,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-openfuel-rename</id>
     <title>Renamed to OpenFUEL and linked the GitHub repository</title>
-    <updated>2026-12-29T14:00:00Z</updated>
+    <updated>2026-12-29T12:00:00Z</updated>
     <category term="Project"/>
     <link href="history.html#2026-12-29-openfuel-rename" rel="alternate"/>
     <summary>Adopted OpenFUEL (openfuel) as the project name to reflect the broader multi-platform plan beyond PlayStation Vita — targeting Windows, Linux, macOS and potentially Nintendo 3DS after the Vita 1.0 release. Public...</summary>
@@ -116,7 +137,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-foam-and-numbers</id>
     <title>Foam at the lakes, a calm sun, and new numbers from the console</title>
-    <updated>2026-12-29T13:00:00Z</updated>
+    <updated>2026-12-29T11:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-foam-and-numbers" rel="alternate"/>
     <summary>Measured on a PS Vita in Quality, with nothing late or missing: race 20 now averages 29.6 to 29.7 pictures a second, its slowest whole second 25.5 to 26.0; race 57 averages 29.9 with 28.5 in the slowest second, race 3...</summary>
@@ -126,7 +147,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-evening-build</id>
     <title>Measured on the console: what helped, what went back, and the ground under the lakes</title>
-    <updated>2026-12-29T12:00:00Z</updated>
+    <updated>2026-12-29T10:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-evening-build" rel="alternate"/>
     <summary>The last build drove 20 times through races 20, 57 and 3 on a PS Vita, with nothing late or missing. In Quality, race 57 averages 29.9 pictures a second, race 20 29.4 to 29.5 and race 3 29.5. The slowest whole second...</summary>
@@ -137,7 +158,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-ground-gaps-unseen-work</id>
     <title>Gaps in the ground closed, and less work for what nobody sees</title>
-    <updated>2026-12-29T11:00:00Z</updated>
+    <updated>2026-12-29T09:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-ground-gaps-unseen-work" rel="alternate"/>
     <summary>Where ground tiles of two sizes meet, a thin gap could let the sky or far ground show through, for example across a distant road. Tiles now hang a small wall from their edge, and a count from 124 cameras finds no gap...</summary>
@@ -149,7 +170,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-detail-follows-load</id>
     <title>Detail of far objects follows the load, and a lighter shadow for the player&#x27;s vehicle</title>
-    <updated>2026-12-29T10:00:00Z</updated>
+    <updated>2026-12-29T08:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-detail-follows-load" rel="alternate"/>
     <summary>Far objects carry up to several simpler versions of themselves in the game&#x27;s own data. When they are used now depends on how hard the graphics chip has to work: Detail by load (objauto): the simpler versions start at 50...</summary>
@@ -159,7 +180,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-great-objects-in-pieces</id>
     <title>Great objects are drawn in pieces</title>
-    <updated>2026-12-29T09:00:00Z</updated>
+    <updated>2026-12-29T07:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-great-objects-in-pieces" rel="alternate"/>
     <summary>Bridge decks, buildings and walls that surround the car used to be drawn whole, however little of them was in view. While a place loads, their triangles are now sorted into pieces that lie together, and the picture and...</summary>
@@ -169,7 +190,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-sky-sectors-and-bridge</id>
     <title>Sky dome trimmed to the view, bridge occlusion by need, and tiles ahead of submit</title>
-    <updated>2026-12-29T08:00:00Z</updated>
+    <updated>2026-12-29T06:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-sky-sectors-and-bridge" rel="alternate"/>
     <summary>Three speed changes landed on the main line as the heaviest career races (races 3, 20 and 57) close in on the 98 % on-time goal on hardware: Sky dome by view (skysectors): Performance mode now draws only the patches of...</summary>
@@ -179,7 +200,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-gxptool-and-mac-tar</id>
     <title>Inspecting compiled GXM shaders on a computer, and macOS builds without xz</title>
-    <updated>2026-12-29T07:00:00Z</updated>
+    <updated>2026-12-29T05:00:00Z</updated>
     <category term="Build &amp; Tools"/>
     <link href="history.html#2026-12-29-gxptool-and-mac-tar" rel="alternate"/>
     <summary>Added tools/gxptool.py, which fetches VitaGX&#x27;s gxptool at a pinned commit into .deps/ and builds it on the computer so compiled .gxp shader binaries from the cache or release packs can be disassembled and inspected...</summary>
@@ -189,7 +210,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-races-in-a-row-memory</id>
     <title>Driving 72 races in a row without running out of memory</title>
-    <updated>2026-12-29T06:00:00Z</updated>
+    <updated>2026-12-29T04:00:00Z</updated>
     <category term="Memory &amp; Streaming"/>
     <link href="history.html#2026-12-29-races-in-a-row-memory" rel="alternate"/>
     <summary>Driving race after race in one session exposed a memory cliff around the sixth career race: the archive of the camp you came from stayed in RAM regardless of how far away the race took place, and freed graphics blocks...</summary>
@@ -199,7 +220,7 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-wave-e12-console-speed</id>
     <title>Whole-race PCH-2000 benchmarks, single-drive flip testing, and steady sun glow</title>
-    <updated>2026-12-29T05:00:00Z</updated>
+    <updated>2026-12-29T03:00:00Z</updated>
     <category term="Console &amp; Speed"/>
     <link href="history.html#2026-12-29-wave-e12-console-speed" rel="alternate"/>
     <summary>Measured full career races from start to finish on a PCH-2000 console with player settings. &quot;On time&quot; counts pictures delivered within 33.3 ms (30 pictures a second): Performance (default in races): race 9 at 99.6 %...</summary>
@@ -210,12 +231,245 @@
   <entry>
     <id>urn:openfuel:history:2026-12-29-menu-boot-films-and-vpks</id>
     <title>Straight into the menu, reliable zone-film audio, MY MUSIC VOLUME, and dual VPKs</title>
-    <updated>2026-12-29T04:00:00Z</updated>
+    <updated>2026-12-29T02:00:00Z</updated>
     <category term="Audio &amp; Films"/>
     <link href="history.html#2026-12-29-menu-boot-films-and-vpks" rel="alternate"/>
     <summary>Polished the player flow from launch to race results and finalized the two-package release layout: Straight into the camp menu: after the intro film (skippable with any button) and the LOADING title picture, the menu of...</summary>
     <content type="html">&lt;p&gt;Polished the player flow from launch to race results and finalized the two-package release layout:&lt;/p&gt;
             &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Straight into the camp menu:&lt;/strong&gt; after the intro film (skippable with any button) and the &lt;code&gt;LOADING&lt;/code&gt; title picture, the menu of the first camp now opens by itself — &lt;strong&gt;10 seconds&lt;/strong&gt; from launch without the film (&lt;strong&gt;33 seconds&lt;/strong&gt; with it), while the 3D camp world finishes streaming behind the menu (&lt;strong&gt;41 seconds&lt;/strong&gt; total without the film). In a brand-new game, the first zone&amp;#x27;s briefing film now waits until you first drive out of camp so the menu opens just as quickly as on an existing save.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Zone films keep their sound after heavy races:&lt;/strong&gt; Bink film playback now claims its audio output port and worker threads &lt;em&gt;before&lt;/em&gt; allocating video frame buffers, preventing silent zone cutscenes when heap space is tight after a race. Confirmed on the PS Vita across four post-race transitions (&lt;code&gt;2,190&lt;/code&gt; audio blocks, &lt;code&gt;0&lt;/code&gt; late, &lt;code&gt;0&lt;/code&gt; errors).&lt;/li&gt;&lt;li&gt;&lt;strong&gt;MY MUSIC VOLUME and NEON resampling:&lt;/strong&gt; when &lt;code&gt;Options &amp;gt; Audio &amp;gt; MUSIC&lt;/code&gt; is set to &lt;code&gt;ALL&lt;/code&gt;, a new &lt;strong&gt;MY MUSIC VOLUME&lt;/strong&gt; row lets you step louder personal tracks down from &lt;code&gt;100 %&lt;/code&gt; to &lt;code&gt;10 %&lt;/code&gt; in &lt;code&gt;10 %&lt;/code&gt; increments without quieting the game&amp;#x27;s original or procedural music. The 48 kHz resampler now processes eight filter taps at once in ARM NEON without divisions.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Two VPKs from one build:&lt;/strong&gt; &lt;code&gt;./build.sh&lt;/code&gt; produces &lt;code&gt;openfuel-vita-1.0.vpk&lt;/code&gt; (&lt;code&gt;10 MB&lt;/code&gt;, without procedural packs) and &lt;code&gt;openfuel-vita-1.0-with-music.vpk&lt;/code&gt; (&lt;code&gt;350 MB&lt;/code&gt;, bundling CC0 procedural packs &lt;em&gt;Tide&lt;/em&gt;, &lt;em&gt;Motor&lt;/em&gt;, &lt;em&gt;Diesel&lt;/em&gt; and &lt;em&gt;Long Road&lt;/em&gt;), sharing the exact same &lt;code&gt;eboot.bin&lt;/code&gt; and offering FFmpeg&amp;#x27;s source archive alongside as required by the LGPL.&lt;/li&gt;&lt;/ul&gt;
             &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/my-music.jpg&quot; alt=&quot;The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-28-my-music</id>
+    <title>Drive to your own records</title>
+    <updated>2026-12-28T01:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-28-my-music" rel="alternate"/>
+    <summary>The option MUSIC became a choice of four: the original songs, the procedural music, the player&#x27;s own files, or all of them in one draw. My Music plays files from two folders on the memory card, one for free ride and one...</summary>
+    <content type="html">&lt;p&gt;The option MUSIC became a choice of four: the original songs, the procedural music, the player&amp;#x27;s own files, or all of them in one draw.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;My Music&lt;/strong&gt; plays files from two folders on the memory card, one for free ride and one for races.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Little room:&lt;/strong&gt; a race leaves only 4 to 14 MiB of memory free. The decoders for MP3, AAC and the others are a module of their own, loaded only while such music plays. All of it together takes 1.2 MiB.&lt;/li&gt;&lt;li&gt;Files from anywhere cannot be trusted, so thousands of tones were damaged on purpose until none of them could stop the player.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-28-fog</id>
+    <title>A hundred times too much fog</title>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-28-fog" rel="alternate"/>
+    <summary>Beside the PC game a burnt forest lay under thick blue fog here, while the original was dry, brown and clear. The original raises the fog of its map to the fourth power before it reaches the air, so a little fog is as...</summary>
+    <content type="html">&lt;p&gt;Beside the PC game a burnt forest lay under thick blue fog here, while the original was dry, brown and clear. The original raises the fog of its map to the fourth power before it reaches the air, so a little fog is as good as none. The port had taken the square root, which makes a lot out of a little. With the fog went a green tint on the trees and a yellow sky, and some races got their golden light back.&lt;/p&gt;
+            &lt;p&gt;The same day the bare soil between the grass appeared, all over the map. Two layers of the ground had been missing, because the tool that turns the old program back into readable code had silently dropped the two lines that make them.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-28-flip-measuring</id>
+    <title>A drive that compares with itself</title>
+    <updated>2026-12-28T23:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-28-flip-measuring" rel="alternate"/>
+    <summary>What was left to save came in pieces of half a millisecond, and two drives of the same race differ by more than that. So the game now turns one switch after the other on and off every few moments during a single drive...</summary>
+    <content type="html">&lt;p&gt;What was left to save came in pieces of half a millisecond, and two drives of the same race differ by more than that. So the game now turns one switch after the other on and off every few moments during a single drive, and a program on the computer sorts the pictures afterwards. One of the switches does nothing at all. If it seems to make a difference, the drive is not to be believed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-27-damage</id>
+    <title>Dents, sparks and lost doors</title>
+    <updated>2026-12-27T22:00:00Z</updated>
+    <category term="Vehicles"/>
+    <link href="history.html#2026-12-27-damage" rel="alternate"/>
+    <summary>Damage became visible, by the original&#x27;s rules. Scraping at speed throws sparks, a battered engine smokes white and then black, and the body bends where it was hit. The game&#x27;s vehicles carry the dents already; the port...</summary>
+    <content type="html">&lt;p&gt;Damage became visible, by the original&amp;#x27;s rules. Scraping at speed throws sparks, a battered engine smokes white and then black, and the body bends where it was hit. The game&amp;#x27;s vehicles carry the dents already; the port only had to find and use them.&lt;/p&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Loose parts:&lt;/strong&gt; doors, bumpers and mud flaps hang on springs, rattle after hits and fly off in the end.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Riders&lt;/strong&gt; let go of a wrecked bike and tumble until it is put back on the road.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The hovercraft&lt;/strong&gt; drives on water. It had sunk in the first lake, and with it the only challenge that is driven with it.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-27-storms</id>
+    <title>Lightning, a tornado and falling towers</title>
+    <updated>2026-12-27T21:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-27-storms" rel="alternate"/>
+    <summary>Races start and end with the weather and hour the original gives them. Rain, clouds and fog in free ride come from the maps in the game&#x27;s own files, and on high ground snow falls. Lightning strikes where the clouds are...</summary>
+    <content type="html">&lt;p&gt;Races start and end with the weather and hour the original gives them. Rain, clouds and fog in free ride come from the maps in the game&amp;#x27;s own files, and on high ground snow falls.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/tornado.jpg&quot; alt=&quot;The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;ul&gt;&lt;li&gt;&lt;strong&gt;Lightning&lt;/strong&gt; strikes where the clouds are full, up to four kilometres away.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The tornado&lt;/strong&gt; travels along the race beside the drivers, carries off whoever stays in it for more than a second, and throws trees, boards and even a car.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Things fall down beside the road:&lt;/strong&gt; lightning splits dead trees and a fire tower, and the storm tears barns and pylons apart.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/fire-tower.jpg&quot; alt=&quot;A fire tower breaks in two beside a dirt road in race 9&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A fire tower breaks in two beside a dirt road in race 9&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-27-finds</id>
+    <title>Something to find</title>
+    <updated>2026-12-27T20:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-27-finds" rel="alternate"/>
+    <summary>The finds of the free ride look like the original&#x27;s. A vista point is a post with a FUEL flag that hangs rolled up until somebody comes by. The wrecks that carry a new livery had been drawn one part at a time, so in two...</summary>
+    <content type="html">&lt;p&gt;The finds of the free ride look like the original&amp;#x27;s. A vista point is a post with a FUEL flag that hangs rolled up until somebody comes by. The wrecks that carry a new livery had been drawn one part at a time, so in two places out of three there stood only a door. Now it is the whole car, dented.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/vista-flag.jpg&quot; alt=&quot;A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/livery-wreck.jpg&quot; alt=&quot;The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-27-trophies-languages-buttons</id>
+    <title>Trophies, five languages and buttons to choose</title>
+    <updated>2026-12-27T19:00:00Z</updated>
+    <category term="Menus &amp; Controls"/>
+    <link href="history.html#2026-12-27-trophies-languages-buttons" rel="alternate"/>
+    <summary>The game&#x27;s own 45 trophies are announced when won and listed under PROFILE. Languages: the texts follow the language of the console, or the one chosen in the options. The buttons of the ride can be changed, on a page...</summary>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;The game&amp;#x27;s own 45 trophies&lt;/strong&gt; are announced when won and listed under PROFILE.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Languages:&lt;/strong&gt; the texts follow the language of the console, or the one chosen in the options.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The buttons of the ride can be changed,&lt;/strong&gt; on a page like the PC game&amp;#x27;s &amp;quot;Custom Config&amp;quot;.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/trophies.jpg&quot; alt=&quot;The trophy list: names with what each asks, one of them won and written in orange&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The trophy list: names with what each asks, one of them won and written in orange&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-27-films-and-package</id>
+    <title>The films play, and one file is enough</title>
+    <updated>2026-12-27T18:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-27-films-and-package" rel="alternate"/>
+    <summary>The intro plays at the start, and a film for every zone when you first reach its camp, straight from the files of your own copy. The shader programs now travel inside the VPK. So a console no longer spends hours...</summary>
+    <content type="html">&lt;p&gt;The intro plays at the start, and a film for every zone when you first reach its camp, straight from the files of your own copy. The shader programs now travel inside the VPK. So a console no longer spends hours compiling, and nothing of ours has to be copied by hand.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-26-unseen-work</id>
+    <title>Work for things nobody sees</title>
+    <updated>2026-12-26T17:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-26-unseen-work" rel="alternate"/>
+    <summary>A look at more of the 72 races in the night showed that the two measured so far were not the heaviest. In race 58 only 78.5% of the pictures came on time, and drawing smaller did not help: the processor was late, not...</summary>
+    <content type="html">&lt;p&gt;A look at more of the 72 races in the night showed that the two measured so far were not the heaviest. In race 58 only 78.5% of the pictures came on time, and drawing smaller did not help: the processor was late, not the graphics chip. Of the race&amp;#x27;s 243 places with smoke or fire, 190 were moved in every picture, most of them too far away to be drawn. Now smoke stands still until one comes near. In the first 20 seconds of the race, 99% of the pictures were then on time.&lt;/p&gt;
+            &lt;p&gt;The time saved went back into the picture: races had no grass at all until then.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/race-forest.jpg&quot; alt=&quot;A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-26-camps-against-pc</id>
+    <title>Three more camps held against the PC</title>
+    <updated>2026-12-26T16:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-26-camps-against-pc" rel="alternate"/>
+    <summary>Dunes, snow under a dam and a pine forest, by day and at dusk. Light and colours were close, but the smoke over the camps was thin and the red glow of the fires nearly gone. The fast way of drawing cuts everything...</summary>
+    <content type="html">&lt;p&gt;Dunes, snow under a dam and a pine forest, by day and at dusk. Light and colours were close, but the smoke over the camps was thin and the red glow of the fires nearly gone. The fast way of drawing cuts everything brighter than white, and smoke in the sun is several times brighter. Its colour and density are now worked out so that the result comes near the original&amp;#x27;s, and the low sun shines through the smoke again.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-25-procedural-music</id>
+    <title>Music written for this port</title>
+    <updated>2026-12-25T15:00:00Z</updated>
+    <category term="Audio &amp; Films"/>
+    <link href="history.html#2026-12-25-procedural-music" rel="alternate"/>
+    <summary>In free ride the same songs tend to come round again. So the port got music of its own: written as text and played by a model of a player&#x27;s hands from free recordings of real guitars, basses and drums. In &quot;Tide&quot;, slow...</summary>
+    <content type="html">&lt;p&gt;In free ride the same songs tend to come round again. So the port got music of its own: written as text and played by a model of a player&amp;#x27;s hands from free recordings of real guitars, basses and drums. In &amp;quot;Tide&amp;quot;, slow, dark riffs come in and go out like waves and leave quiet, lonely guitars behind. The game&amp;#x27;s original music stays the default.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-25-automatic-resolution</id>
+    <title>Drawing a little smaller when it gets heavy</title>
+    <updated>2026-12-25T14:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-25-automatic-resolution" rel="alternate"/>
+    <summary>When a moment is heavy, the world is drawn in fewer pixels and stretched, while menus and the race display stay sharp. That got the heavier of the two measured races over the line in Performance: 29.9 pictures a second...</summary>
+    <content type="html">&lt;p&gt;When a moment is heavy, the world is drawn in fewer pixels and stretched, while menus and the race display stay sharp. That got the heavier of the two measured races over the line in Performance: 29.9 pictures a second on average, 99.5% of them on time.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-25-one-command</id>
+    <title>One command from a clone to the console</title>
+    <updated>2026-12-25T13:00:00Z</updated>
+    <category term="Build &amp; Tools"/>
+    <link href="history.html#2026-12-25-one-command" rel="alternate"/>
+    <summary>./build.sh builds everything from your own copy of the game: it fetches what it needs, compiles the program and prepares the files for the memory card. A run that was stopped goes on where it was.</summary>
+    <content type="html">&lt;p&gt;&lt;code&gt;./build.sh&lt;/code&gt; builds everything from your own copy of the game: it fetches what it needs, compiles the program and prepares the files for the memory card. A run that was stopped goes on where it was.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-24-map-editor-race-start</id>
+    <title>The map, the race editor and the way into a race</title>
+    <updated>2026-12-24T12:00:00Z</updated>
+    <category term="Menus &amp; Controls"/>
+    <link href="history.html#2026-12-24-map-editor-race-start" rel="alternate"/>
+    <summary>The map shows the zones with their camps; closed ones lie under fog. The race editor sets the points of a race on the map, checks it, saves it and lets you try it. A race begins as in the original: a flight over the...</summary>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;The map&lt;/strong&gt; shows the zones with their camps; closed ones lie under fog.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;The race editor&lt;/strong&gt; sets the points of a race on the map, checks it, saves it and lets you try it.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;A race begins as in the original:&lt;/strong&gt; a flight over the grid with the helicopter, then 3, 2, 1.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Profile, result and unlock pages&lt;/strong&gt; followed the same day.&lt;/li&gt;&lt;/ul&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/race-editor.jpg&quot; alt=&quot;The race editor: a map with the roads in white, the first race point and a summary&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The race editor: a map with the roads in white, the first race point and a summary&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-24-first-whole-races</id>
+    <title>Whole races measured for the first time</title>
+    <updated>2026-12-24T11:00:00Z</updated>
+    <category term="Console &amp; Speed"/>
+    <link href="history.html#2026-12-24-first-whole-races" rel="alternate"/>
+    <summary>In the night whole races were measured on a PS Vita. The first held 30 pictures a second on 99.2% of its pictures, the second, heavier one on 93.6%. There were wrong guesses along the way: cheaper dust halved the number...</summary>
+    <content type="html">&lt;p&gt;In the night whole races were measured on a PS Vita. The first held 30 pictures a second on 99.2% of its pictures, the second, heavier one on 93.6%. There were wrong guesses along the way: cheaper dust halved the number of dust pieces and gained almost nothing in the slow moments, and the system&amp;#x27;s fourth processor core gave the game no time at all.&lt;/p&gt;
+            &lt;p&gt;At night the headlights came on.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/night.jpg&quot; alt=&quot;The buggy&amp;#x27;s headlights on the ground at night, lamps of a camp ahead&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The buggy&amp;#x27;s headlights on the ground at night, lamps of a camp ahead&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-23-world-like-original</id>
+    <title>Ground, roads and rivers the original&#x27;s way</title>
+    <updated>2026-12-23T10:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-23-world-like-original" rel="alternate"/>
+    <summary>FUEL&#x27;s world is not stored as one model: ground, roads and plants are built from maps and rules while one drives. The port&#x27;s stand-ins were thrown out, and the terrain, its materials, the roads, rivers and puddles are...</summary>
+    <content type="html">&lt;p&gt;FUEL&amp;#x27;s world is not stored as one model: ground, roads and plants are built from maps and rules while one drives. The port&amp;#x27;s stand-ins were thrown out, and the terrain, its materials, the roads, rivers and puddles are now built as the original builds them.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/world-original.jpg&quot; alt=&quot;A buggy at a camp with lorries, banners and hills, seen from behind&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A buggy at a camp with lorries, banners and hills, seen from behind&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;p&gt;At the first camp one picture took 33 milliseconds in Performance, 63 to 76 in the middle setting and 153 to 172 in Original. For 30 pictures a second, 33 are allowed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-22-vehicle-physics</id>
+    <title>The PC game&#x27;s own driving</title>
+    <updated>2026-12-22T09:00:00Z</updated>
+    <category term="Vehicles"/>
+    <link href="history.html#2026-12-22-vehicle-physics" rel="alternate"/>
+    <summary>The first versions drove with simple physics of the port&#x27;s own. Now the vehicle step of the PC game is ported: the body, the tyres, the drive train, the driving aids and the contacts of the hull, with the hundreds of...</summary>
+    <content type="html">&lt;p&gt;The first versions drove with simple physics of the port&amp;#x27;s own. Now the vehicle step of the PC game is ported: the body, the tyres, the drive train, the driving aids and the contacts of the hull, with the hundreds of tuning numbers every vehicle has in the game&amp;#x27;s files. Computer drivers and traffic got the same step the same day.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/race.jpg&quot; alt=&quot;A race: riders on motorbikes, a fence of tyres, floodlights and lorries&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A race: riders on motorbikes, a fence of tyres, floodlights and lorries&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-22-mirrored-world</id>
+    <title>A world in a mirror</title>
+    <updated>2026-12-22T08:00:00Z</updated>
+    <category term="World &amp; Look"/>
+    <link href="history.html#2026-12-22-mirrored-world" rel="alternate"/>
+    <summary>On the morning when fixed views of the port were first compared with the PC version, a fix went in with the line &quot;Fix the mirrored world&quot;: the port had been drawing the whole world mirror-imaged. Cameras, steering...</summary>
+    <content type="html">&lt;p&gt;On the morning when fixed views of the port were first compared with the PC version, a fix went in with the line &amp;quot;Fix the mirrored world&amp;quot;: the port had been drawing the whole world mirror-imaged. Cameras, steering, wheel sides, shadows, the display on screen and the maps all had to follow. Since that day &amp;quot;it looks about right&amp;quot; no longer counts; every look is held against the PC.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-22-original-menus</id>
+    <title>The original&#x27;s menus</title>
+    <updated>2026-12-22T07:00:00Z</updated>
+    <category term="Menus &amp; Controls"/>
+    <link href="history.html#2026-12-22-original-menus" rel="alternate"/>
+    <summary>The first menu had coloured bars for buttons: A tidier one of the port&#x27;s own followed, and it was thrown away too. FUEL describes its menu pages in one of its own files, where every picture and line of text stands, on...</summary>
+    <content type="html">&lt;p&gt;The first menu had coloured bars for buttons:&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/first-menu.jpg&quot; alt=&quot;A white screen with a car, the game&amp;#x27;s logo and bars in yellow, blue, cyan and green&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A white screen with a car, the game&amp;#x27;s logo and bars in yellow, blue, cyan and green&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;p&gt;A tidier one of the port&amp;#x27;s own followed, and it was thrown away too. FUEL describes its menu pages in one of its own files, where every picture and line of text stands, on 146 pages. The port now reads that description and draws the original&amp;#x27;s menus.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/camp-menu.jpg&quot; alt=&quot;The camp menu: career, challenges, change camp and save, on an orange picture of the camp&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;The camp menu: career, challenges, change camp and save, on an orange picture of the camp&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-21-first-drive</id>
+    <title>The first drive</title>
+    <updated>2026-12-21T06:00:00Z</updated>
+    <category term="Project"/>
+    <link href="history.html#2026-12-21-first-drive" rel="alternate"/>
+    <summary>In the night a vehicle drove through the world in the emulator for the first time, and in the afternoon on a real PS Vita. White ground, a patchwork road and a flat green frame as a checkpoint: placeholders everywhere...</summary>
+    <content type="html">&lt;p&gt;In the night a vehicle drove through the world in the emulator for the first time, and in the afternoon on a real PS Vita. White ground, a patchwork road and a flat green frame as a checkpoint: placeholders everywhere, and the game&amp;#x27;s files only half understood.&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/first-drive.jpg&quot; alt=&quot;A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;p&gt;That morning the first test programs had run on the console, with the same colours to the pixel as in the emulator.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-21-shader-pack</id>
+    <title>Half a second instead of 168</title>
+    <updated>2026-12-21T05:00:00Z</updated>
+    <category term="Performance"/>
+    <link href="history.html#2026-12-21-shader-pack" rel="alternate"/>
+    <summary>The Vita compiles a shader program in about a second, so the compiled ones are kept. Loading 1,584 of them as single files from the memory card took 168 seconds; packed into one file it takes half a second. Programs...</summary>
+    <content type="html">&lt;p&gt;The Vita compiles a shader program in about a second, so the compiled ones are kept. Loading 1,584 of them as single files from the memory card took 168 seconds; packed into one file it takes half a second. Programs that can throw away single pixels, for leaves and fences, turned out to be slow even where they throw away nothing: variants without that were 3 to 66 times faster in a test.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-20-shader-translator</id>
+    <title>The game&#x27;s own shaders, translated</title>
+    <updated>2026-12-20T04:00:00Z</updated>
+    <category term="Build &amp; Tools"/>
+    <link href="history.html#2026-12-20-shader-translator" rel="alternate"/>
+    <summary>FUEL brings its shaders as source text for Windows, Xbox 360 and PlayStation 3. The Vita speaks a different dialect. A translator was written first in Python and then again in C++, so that the Vita can run it itself...</summary>
+    <content type="html">&lt;p&gt;FUEL brings its shaders as source text for Windows, Xbox 360 and PlayStation 3. The Vita speaks a different dialect. A translator was written first in Python and then again in C++, so that the Vita can run it itself, and the two were compared until they gave the same text for all 1,603 different programs. In the evening the first picture was drawn with the game&amp;#x27;s own shaders, and in the night the first 3D models came from its files. Here they are on the console the next day:&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/first-model.jpg&quot; alt=&quot;A blue motorbike and a yellow question mark on a dark blue background&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A blue motorbike and a yellow question mark on a dark blue background&lt;/figcaption&gt;&lt;/figure&gt;</content>
+  </entry>
+  <entry>
+    <id>urn:openfuel:history:2026-12-20-first-triangle</id>
+    <title>The first commit and the first triangle</title>
+    <updated>2026-12-20T03:00:00Z</updated>
+    <category term="Project"/>
+    <link href="history.html#2026-12-20-first-triangle" rel="alternate"/>
+    <summary>FUEL exists for Windows, the Xbox 360 and the PlayStation 3. Its source code was never released, and there is no version for the PS Vita. So a port means writing a new program that understands the game&#x27;s files and...</summary>
+    <content type="html">&lt;p&gt;FUEL exists for Windows, the Xbox 360 and the PlayStation 3. Its source code was never released, and there is no version for the PS Vita. So a port means writing a new program that understands the game&amp;#x27;s files and behaves like the original. It began with the question how the game&amp;#x27;s drawing part would look on the Vita&amp;#x27;s graphics interface.&lt;/p&gt;
+            &lt;p&gt;About half an hour after the first commit the emulator showed this:&lt;/p&gt;
+            &lt;figure class=&quot;entry-figure&quot;&gt;&lt;img src=&quot;../docs/images/first-triangle.jpg&quot; alt=&quot;A coloured triangle and two checkerboard squares on a dark background&quot; loading=&quot;lazy&quot; data-lightbox&gt;&lt;figcaption&gt;A coloured triangle and two checkerboard squares on a dark background&lt;/figcaption&gt;&lt;/figure&gt;
+            &lt;p&gt;It looks like nothing, and it proves a lot: the graphics chip is set up, textures work, one picture can be drawn into another, and the Vita&amp;#x27;s shader compiler accepts programs written for this project. The whole story, with more of the wrong turns, is told in &lt;a href=&quot;journey.html&quot;&gt;the journey&lt;/a&gt;.&lt;/p&gt;</content>
   </entry>
 </feed>

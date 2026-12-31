@@ -23,9 +23,27 @@ A player reported that in the first career race the car goes straight through th
 
 - **Cause:** the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.
 - **Now** everything in these files that has a solid shape in the game's data is solid.
-- **Also new:** the picture of the console in the options names L + START, which changes the camera view. It worked before, but the picture did not show it.
 
-Both are in [version 1.0.1](https://github.com/marcolaux/openfuel/releases/latest). To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.
+The repair is in [version 1.0.1](https://github.com/marcolaux/openfuel/releases/latest). To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.
+
+## 2026-12-31 | Menus & Controls | The controls page shows how to change the camera
+<!-- id: 2026-12-31-change-camera-label -->
+
+L + START has always switched between the three camera views, near, hood and far, but the picture of the console in the options did not say so. In [version 1.0.1](https://github.com/marcolaux/openfuel/releases/latest) it does.
+
+- **On the picture:** "L + START: Change camera", with a line from each of the two buttons. It is the only thing in the game done with two buttons at once.
+- **In the list of the buttons** the action is called "Change camera" as well, in all five languages. There it can still be put on a single button; label and lines then go, and that button is named instead.
+
+![The controls page: a line from L and one from START meet at "Change camera"](../docs/images/controls-pad.jpg)
+
+## 2026-12-30 | Project | Version 1.0 is out
+<!-- id: 2026-12-30-version-1-0 -->
+
+Ten days after the first commit, [the first release](https://github.com/marcolaux/openfuel/releases/tag/1.0) for the PS Vita is public, together with its source code: career races, challenges and free ride in the whole world of FUEL, with its menus, films and trophies.
+
+- **Two versions of the same program:** a small one of 10 MB, and one of 350 MB with the music written for this port.
+- **No game files are in it.** It reads the files of your own copy of the PC game: [installing](install.html).
+- The final build was played on a PS Vita the same day, before it was published.
 
 ## 2026-12-30 | Audio & Films | The procedural music is as loud as the game's own
 <!-- id: 2026-12-30-music-loudness -->
@@ -218,3 +236,181 @@ Polished the player flow from launch to race results and finalized the two-packa
 - **Two VPKs from one build:** `./build.sh` produces `openfuel-vita-1.0.vpk` (`10 MB`, without procedural packs) and `openfuel-vita-1.0-with-music.vpk` (`350 MB`, bundling CC0 procedural packs *Tide*, *Motor*, *Diesel* and *Long Road*), sharing the exact same `eboot.bin` and offering FFmpeg's source archive alongside as required by the LGPL.
 
 ![The Audio page with MUSIC on ALL: MY MUSIC VOLUME below it, the two memory-card folders, supported formats and file counts](../docs/images/my-music.jpg)
+
+## 2026-12-28 | Audio & Films | Drive to your own records
+<!-- id: 2026-12-28-my-music -->
+
+The option MUSIC became a choice of four: the original songs, the procedural music, the player's own files, or all of them in one draw.
+
+- **My Music** plays files from two folders on the memory card, one for free ride and one for races.
+- **Little room:** a race leaves only 4 to 14 MiB of memory free. The decoders for MP3, AAC and the others are a module of their own, loaded only while such music plays. All of it together takes 1.2 MiB.
+- Files from anywhere cannot be trusted, so thousands of tones were damaged on purpose until none of them could stop the player.
+
+## 2026-12-28 | World & Look | A hundred times too much fog
+<!-- id: 2026-12-28-fog -->
+
+Beside the PC game a burnt forest lay under thick blue fog here, while the original was dry, brown and clear. The original raises the fog of its map to the fourth power before it reaches the air, so a little fog is as good as none. The port had taken the square root, which makes a lot out of a little. With the fog went a green tint on the trees and a yellow sky, and some races got their golden light back.
+
+The same day the bare soil between the grass appeared, all over the map. Two layers of the ground had been missing, because the tool that turns the old program back into readable code had silently dropped the two lines that make them.
+
+## 2026-12-28 | Console & Speed | A drive that compares with itself
+<!-- id: 2026-12-28-flip-measuring -->
+
+What was left to save came in pieces of half a millisecond, and two drives of the same race differ by more than that. So the game now turns one switch after the other on and off every few moments during a single drive, and a program on the computer sorts the pictures afterwards. One of the switches does nothing at all. If it seems to make a difference, the drive is not to be believed.
+
+## 2026-12-27 | Vehicles | Dents, sparks and lost doors
+<!-- id: 2026-12-27-damage -->
+
+Damage became visible, by the original's rules. Scraping at speed throws sparks, a battered engine smokes white and then black, and the body bends where it was hit. The game's vehicles carry the dents already; the port only had to find and use them.
+
+- **Loose parts:** doors, bumpers and mud flaps hang on springs, rattle after hits and fly off in the end.
+- **Riders** let go of a wrecked bike and tumble until it is put back on the road.
+- **The hovercraft** drives on water. It had sunk in the first lake, and with it the only challenge that is driven with it.
+
+## 2026-12-27 | World & Look | Lightning, a tornado and falling towers
+<!-- id: 2026-12-27-storms -->
+
+Races start and end with the weather and hour the original gives them. Rain, clouds and fog in free ride come from the maps in the game's own files, and on high ground snow falls.
+
+![The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds](../docs/images/tornado.jpg)
+
+- **Lightning** strikes where the clouds are full, up to four kilometres away.
+- **The tornado** travels along the race beside the drivers, carries off whoever stays in it for more than a second, and throws trees, boards and even a car.
+- **Things fall down beside the road:** lightning splits dead trees and a fire tower, and the storm tears barns and pylons apart.
+
+![A fire tower breaks in two beside a dirt road in race 9](../docs/images/fire-tower.jpg)
+
+## 2026-12-27 | World & Look | Something to find
+<!-- id: 2026-12-27-finds -->
+
+The finds of the free ride look like the original's. A vista point is a post with a FUEL flag that hangs rolled up until somebody comes by. The wrecks that carry a new livery had been drawn one part at a time, so in two places out of three there stood only a door. Now it is the whole car, dented.
+
+![A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it](../docs/images/vista-flag.jpg)
+
+![The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it](../docs/images/livery-wreck.jpg)
+
+## 2026-12-27 | Menus & Controls | Trophies, five languages and buttons to choose
+<!-- id: 2026-12-27-trophies-languages-buttons -->
+
+- **The game's own 45 trophies** are announced when won and listed under PROFILE.
+- **Languages:** the texts follow the language of the console, or the one chosen in the options.
+- **The buttons of the ride can be changed,** on a page like the PC game's "Custom Config".
+
+![The trophy list: names with what each asks, one of them won and written in orange](../docs/images/trophies.jpg)
+
+## 2026-12-27 | Audio & Films | The films play, and one file is enough
+<!-- id: 2026-12-27-films-and-package -->
+
+The intro plays at the start, and a film for every zone when you first reach its camp, straight from the files of your own copy. The shader programs now travel inside the VPK. So a console no longer spends hours compiling, and nothing of ours has to be copied by hand.
+
+## 2026-12-26 | Console & Speed | Work for things nobody sees
+<!-- id: 2026-12-26-unseen-work -->
+
+A look at more of the 72 races in the night showed that the two measured so far were not the heaviest. In race 58 only 78.5% of the pictures came on time, and drawing smaller did not help: the processor was late, not the graphics chip. Of the race's 243 places with smoke or fire, 190 were moved in every picture, most of them too far away to be drawn. Now smoke stands still until one comes near. In the first 20 seconds of the race, 99% of the pictures were then on time.
+
+The time saved went back into the picture: races had no grass at all until then.
+
+![A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees](../docs/images/race-forest.jpg)
+
+## 2026-12-26 | World & Look | Three more camps held against the PC
+<!-- id: 2026-12-26-camps-against-pc -->
+
+Dunes, snow under a dam and a pine forest, by day and at dusk. Light and colours were close, but the smoke over the camps was thin and the red glow of the fires nearly gone. The fast way of drawing cuts everything brighter than white, and smoke in the sun is several times brighter. Its colour and density are now worked out so that the result comes near the original's, and the low sun shines through the smoke again.
+
+## 2026-12-25 | Audio & Films | Music written for this port
+<!-- id: 2026-12-25-procedural-music -->
+
+In free ride the same songs tend to come round again. So the port got music of its own: written as text and played by a model of a player's hands from free recordings of real guitars, basses and drums. In "Tide", slow, dark riffs come in and go out like waves and leave quiet, lonely guitars behind. The game's original music stays the default.
+
+## 2026-12-25 | Console & Speed | Drawing a little smaller when it gets heavy
+<!-- id: 2026-12-25-automatic-resolution -->
+
+When a moment is heavy, the world is drawn in fewer pixels and stretched, while menus and the race display stay sharp. That got the heavier of the two measured races over the line in Performance: 29.9 pictures a second on average, 99.5% of them on time.
+
+## 2026-12-25 | Build & Tools | One command from a clone to the console
+<!-- id: 2026-12-25-one-command -->
+
+`./build.sh` builds everything from your own copy of the game: it fetches what it needs, compiles the program and prepares the files for the memory card. A run that was stopped goes on where it was.
+
+## 2026-12-24 | Menus & Controls | The map, the race editor and the way into a race
+<!-- id: 2026-12-24-map-editor-race-start -->
+
+- **The map** shows the zones with their camps; closed ones lie under fog.
+- **The race editor** sets the points of a race on the map, checks it, saves it and lets you try it.
+- **A race begins as in the original:** a flight over the grid with the helicopter, then 3, 2, 1.
+- **Profile, result and unlock pages** followed the same day.
+
+![The race editor: a map with the roads in white, the first race point and a summary](../docs/images/race-editor.jpg)
+
+## 2026-12-24 | Console & Speed | Whole races measured for the first time
+<!-- id: 2026-12-24-first-whole-races -->
+
+In the night whole races were measured on a PS Vita. The first held 30 pictures a second on 99.2% of its pictures, the second, heavier one on 93.6%. There were wrong guesses along the way: cheaper dust halved the number of dust pieces and gained almost nothing in the slow moments, and the system's fourth processor core gave the game no time at all.
+
+At night the headlights came on.
+
+![The buggy's headlights on the ground at night, lamps of a camp ahead](../docs/images/night.jpg)
+
+## 2026-12-23 | World & Look | Ground, roads and rivers the original's way
+<!-- id: 2026-12-23-world-like-original -->
+
+FUEL's world is not stored as one model: ground, roads and plants are built from maps and rules while one drives. The port's stand-ins were thrown out, and the terrain, its materials, the roads, rivers and puddles are now built as the original builds them.
+
+![A buggy at a camp with lorries, banners and hills, seen from behind](../docs/images/world-original.jpg)
+
+At the first camp one picture took 33 milliseconds in Performance, 63 to 76 in the middle setting and 153 to 172 in Original. For 30 pictures a second, 33 are allowed.
+
+## 2026-12-22 | Vehicles | The PC game's own driving
+<!-- id: 2026-12-22-vehicle-physics -->
+
+The first versions drove with simple physics of the port's own. Now the vehicle step of the PC game is ported: the body, the tyres, the drive train, the driving aids and the contacts of the hull, with the hundreds of tuning numbers every vehicle has in the game's files. Computer drivers and traffic got the same step the same day.
+
+![A race: riders on motorbikes, a fence of tyres, floodlights and lorries](../docs/images/race.jpg)
+
+## 2026-12-22 | World & Look | A world in a mirror
+<!-- id: 2026-12-22-mirrored-world -->
+
+On the morning when fixed views of the port were first compared with the PC version, a fix went in with the line "Fix the mirrored world": the port had been drawing the whole world mirror-imaged. Cameras, steering, wheel sides, shadows, the display on screen and the maps all had to follow. Since that day "it looks about right" no longer counts; every look is held against the PC.
+
+## 2026-12-22 | Menus & Controls | The original's menus
+<!-- id: 2026-12-22-original-menus -->
+
+The first menu had coloured bars for buttons:
+
+![A white screen with a car, the game's logo and bars in yellow, blue, cyan and green](../docs/images/first-menu.jpg)
+
+A tidier one of the port's own followed, and it was thrown away too. FUEL describes its menu pages in one of its own files, where every picture and line of text stands, on 146 pages. The port now reads that description and draws the original's menus.
+
+![The camp menu: career, challenges, change camp and save, on an orange picture of the camp](../docs/images/camp-menu.jpg)
+
+## 2026-12-21 | Project | The first drive
+<!-- id: 2026-12-21-first-drive -->
+
+In the night a vehicle drove through the world in the emulator for the first time, and in the afternoon on a real PS Vita. White ground, a patchwork road and a flat green frame as a checkpoint: placeholders everywhere, and the game's files only half understood.
+
+![A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate](../docs/images/first-drive.jpg)
+
+That morning the first test programs had run on the console, with the same colours to the pixel as in the emulator.
+
+## 2026-12-21 | Performance | Half a second instead of 168
+<!-- id: 2026-12-21-shader-pack -->
+
+The Vita compiles a shader program in about a second, so the compiled ones are kept. Loading 1,584 of them as single files from the memory card took 168 seconds; packed into one file it takes half a second. Programs that can throw away single pixels, for leaves and fences, turned out to be slow even where they throw away nothing: variants without that were 3 to 66 times faster in a test.
+
+## 2026-12-20 | Build & Tools | The game's own shaders, translated
+<!-- id: 2026-12-20-shader-translator -->
+
+FUEL brings its shaders as source text for Windows, Xbox 360 and PlayStation 3. The Vita speaks a different dialect. A translator was written first in Python and then again in C++, so that the Vita can run it itself, and the two were compared until they gave the same text for all 1,603 different programs. In the evening the first picture was drawn with the game's own shaders, and in the night the first 3D models came from its files. Here they are on the console the next day:
+
+![A blue motorbike and a yellow question mark on a dark blue background](../docs/images/first-model.jpg)
+
+## 2026-12-20 | Project | The first commit and the first triangle
+<!-- id: 2026-12-20-first-triangle -->
+
+FUEL exists for Windows, the Xbox 360 and the PlayStation 3. Its source code was never released, and there is no version for the PS Vita. So a port means writing a new program that understands the game's files and behaves like the original. It began with the question how the game's drawing part would look on the Vita's graphics interface.
+
+About half an hour after the first commit the emulator showed this:
+
+![A coloured triangle and two checkerboard squares on a dark background](../docs/images/first-triangle.jpg)
+
+It looks like nothing, and it proves a lot: the graphics chip is set up, textures work, one picture can be drawn into another, and the Vita's shader compiler accepts programs written for this project. The whole story, with more of the wrong turns, is told in [the journey](journey.html).

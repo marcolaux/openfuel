@@ -50,7 +50,7 @@
           </p>
           <p class="meta-line">
           <!-- BEGIN HISTORY_SUMMARY -->
-          Latest entry: <time datetime="2026-12-31">31 December 2026</time> &middot; 20 entries recorded
+          Latest entry: <time datetime="2026-12-31">31 December 2026</time> &middot; 45 entries recorded
           <!-- END HISTORY_SUMMARY -->
           </p>
         </div>
@@ -61,7 +61,7 @@
             </svg>
             <span>Subscribe via Atom</span>
           </a>
-          <a class="btn btn-ghost" href="journey.html">Origin story (20&ndash;28 Dec)</a>
+          <a class="btn btn-ghost" href="journey.html">How it was made</a>
         </div>
       </div>
     </section>
@@ -70,13 +70,16 @@
     <section class="wrap devlog-body">
       <div class="filter-bar devlog-filters" role="toolbar" aria-label="Filter devlog entries by topic">
           <!-- BEGIN HISTORY_FILTERS -->
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All entries <span class="chip-count">20</span></button>
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All entries <span class="chip-count">45</span></button>
           <button type="button" class="filter-chip" data-filter="memory-streaming" aria-pressed="false">Memory &amp; Streaming <span class="chip-count">2</span></button>
-          <button type="button" class="filter-chip" data-filter="audio-films" aria-pressed="false">Audio &amp; Films <span class="chip-count">3</span></button>
-          <button type="button" class="filter-chip" data-filter="console-speed" aria-pressed="false">Console &amp; Speed <span class="chip-count">10</span></button>
-          <button type="button" class="filter-chip" data-filter="performance" aria-pressed="false">Performance <span class="chip-count">2</span></button>
-          <button type="button" class="filter-chip" data-filter="build-tools" aria-pressed="false">Build &amp; Tools <span class="chip-count">2</span></button>
-          <button type="button" class="filter-chip" data-filter="project" aria-pressed="false">Project <span class="chip-count">1</span></button>
+          <button type="button" class="filter-chip" data-filter="menus-controls" aria-pressed="false">Menus &amp; Controls <span class="chip-count">4</span></button>
+          <button type="button" class="filter-chip" data-filter="project" aria-pressed="false">Project <span class="chip-count">4</span></button>
+          <button type="button" class="filter-chip" data-filter="audio-films" aria-pressed="false">Audio &amp; Films <span class="chip-count">6</span></button>
+          <button type="button" class="filter-chip" data-filter="console-speed" aria-pressed="false">Console &amp; Speed <span class="chip-count">14</span></button>
+          <button type="button" class="filter-chip" data-filter="performance" aria-pressed="false">Performance <span class="chip-count">3</span></button>
+          <button type="button" class="filter-chip" data-filter="build-tools" aria-pressed="false">Build &amp; Tools <span class="chip-count">4</span></button>
+          <button type="button" class="filter-chip" data-filter="world-look" aria-pressed="false">World &amp; Look <span class="chip-count">6</span></button>
+          <button type="button" class="filter-chip" data-filter="vehicles" aria-pressed="false">Vehicles <span class="chip-count">2</span></button>
           <!-- END HISTORY_FILTERS -->
       </div>
 
@@ -98,8 +101,51 @@
             <div class="log-content">
               <h2><a href="#2026-12-31-first-race-ramps">Version 1.0.1: the ramps of the first race are solid</a></h2>
               <p>A player reported that in the first career race the car goes straight through the ramps instead of jumping off them. It is a fault of version 1.0, for everybody and in both graphics modes.</p>
-            <ul><li><strong>Cause:</strong> the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.</li><li><strong>Now</strong> everything in these files that has a solid shape in the game&#x27;s data is solid.</li><li><strong>Also new:</strong> the picture of the console in the options names L + START, which changes the camera view. It worked before, but the picture did not show it.</li></ul>
-            <p>Both are in <a href="https://github.com/marcolaux/openfuel/releases/latest">version 1.0.1</a>. To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.</p>
+            <ul><li><strong>Cause:</strong> the ramps and much of the scenery of that race come in a file of their own, which the port drew but took for objects still waiting to be placed. None of them was solid. Most of the other race files lost one to eleven objects in the same way.</li><li><strong>Now</strong> everything in these files that has a solid shape in the game&#x27;s data is solid.</li></ul>
+            <p>The repair is in <a href="https://github.com/marcolaux/openfuel/releases/latest">version 1.0.1</a>. To update, install the new VPK over the old one; the game files and the saved game stay as they are. In the Vita3K emulator a motorbike now jumps off the ramps it went through before; the new version has not been driven on a PS Vita yet.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-31-change-camera-label" data-category="menus-controls">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-31">31 December 2026</time>
+                <span class="devlog-topic">Menus &amp; Controls</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-31-change-camera-label" aria-label="Permalink to The controls page shows how to change the camera">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-31-change-camera-label">The controls page shows how to change the camera</a></h2>
+              <p>L + START has always switched between the three camera views, near, hood and far, but the picture of the console in the options did not say so. In <a href="https://github.com/marcolaux/openfuel/releases/latest">version 1.0.1</a> it does.</p>
+            <ul><li><strong>On the picture:</strong> &quot;L + START: Change camera&quot;, with a line from each of the two buttons. It is the only thing in the game done with two buttons at once.</li><li><strong>In the list of the buttons</strong> the action is called &quot;Change camera&quot; as well, in all five languages. There it can still be put on a single button; label and lines then go, and that button is named instead.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/controls-pad.jpg" alt="The controls page: a line from L and one from START meet at &quot;Change camera&quot;" loading="lazy" data-lightbox><figcaption>The controls page: a line from L and one from START meet at &quot;Change camera&quot;</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-30-version-1-0" data-category="project">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span class="devlog-topic">Project</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-30-version-1-0" aria-label="Permalink to Version 1.0 is out">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-30-version-1-0">Version 1.0 is out</a></h2>
+              <p>Ten days after the first commit, <a href="https://github.com/marcolaux/openfuel/releases/tag/1.0">the first release</a> for the PS Vita is public, together with its source code: career races, challenges and free ride in the whole world of FUEL, with its menus, films and trophies.</p>
+            <ul><li><strong>Two versions of the same program:</strong> a small one of 10 MB, and one of 350 MB with the music written for this port.</li><li><strong>No game files are in it.</strong> It reads the files of your own copy of the PC game: <a href="install.html">installing</a>.</li><li>The final build was played on a PS Vita the same day, before it was published.</li></ul>
             </div>
           </div>
         </article>
@@ -510,6 +556,492 @@
             </div>
           </div>
         </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-28-my-music" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-28">28 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-28-my-music" aria-label="Permalink to Drive to your own records">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-28-my-music">Drive to your own records</a></h2>
+              <p>The option MUSIC became a choice of four: the original songs, the procedural music, the player&#x27;s own files, or all of them in one draw.</p>
+            <ul><li><strong>My Music</strong> plays files from two folders on the memory card, one for free ride and one for races.</li><li><strong>Little room:</strong> a race leaves only 4 to 14 MiB of memory free. The decoders for MP3, AAC and the others are a module of their own, loaded only while such music plays. All of it together takes 1.2 MiB.</li><li>Files from anywhere cannot be trusted, so thousands of tones were damaged on purpose until none of them could stop the player.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-28-fog" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-28">28 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-28-fog" aria-label="Permalink to A hundred times too much fog">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-28-fog">A hundred times too much fog</a></h2>
+              <p>Beside the PC game a burnt forest lay under thick blue fog here, while the original was dry, brown and clear. The original raises the fog of its map to the fourth power before it reaches the air, so a little fog is as good as none. The port had taken the square root, which makes a lot out of a little. With the fog went a green tint on the trees and a yellow sky, and some races got their golden light back.</p>
+            <p>The same day the bare soil between the grass appeared, all over the map. Two layers of the ground had been missing, because the tool that turns the old program back into readable code had silently dropped the two lines that make them.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-28-flip-measuring" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-28">28 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-28-flip-measuring" aria-label="Permalink to A drive that compares with itself">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-28-flip-measuring">A drive that compares with itself</a></h2>
+              <p>What was left to save came in pieces of half a millisecond, and two drives of the same race differ by more than that. So the game now turns one switch after the other on and off every few moments during a single drive, and a program on the computer sorts the pictures afterwards. One of the switches does nothing at all. If it seems to make a difference, the drive is not to be believed.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-27-damage" data-category="vehicles">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span class="devlog-topic">Vehicles</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-27-damage" aria-label="Permalink to Dents, sparks and lost doors">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-27-damage">Dents, sparks and lost doors</a></h2>
+              <p>Damage became visible, by the original&#x27;s rules. Scraping at speed throws sparks, a battered engine smokes white and then black, and the body bends where it was hit. The game&#x27;s vehicles carry the dents already; the port only had to find and use them.</p>
+            <ul><li><strong>Loose parts:</strong> doors, bumpers and mud flaps hang on springs, rattle after hits and fly off in the end.</li><li><strong>Riders</strong> let go of a wrecked bike and tumble until it is put back on the road.</li><li><strong>The hovercraft</strong> drives on water. It had sunk in the first lake, and with it the only challenge that is driven with it.</li></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-27-storms" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-27-storms" aria-label="Permalink to Lightning, a tornado and falling towers">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-27-storms">Lightning, a tornado and falling towers</a></h2>
+              <p>Races start and end with the weather and hour the original gives them. Rain, clouds and fog in free ride come from the maps in the game&#x27;s own files, and on high ground snow falls.</p>
+            <figure class="entry-figure"><img src="../docs/images/tornado.jpg" alt="The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds" loading="lazy" data-lightbox><figcaption>The tornado of Drownington Cove at sunset, its funnel reaching up into dark clouds</figcaption></figure>
+            <ul><li><strong>Lightning</strong> strikes where the clouds are full, up to four kilometres away.</li><li><strong>The tornado</strong> travels along the race beside the drivers, carries off whoever stays in it for more than a second, and throws trees, boards and even a car.</li><li><strong>Things fall down beside the road:</strong> lightning splits dead trees and a fire tower, and the storm tears barns and pylons apart.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/fire-tower.jpg" alt="A fire tower breaks in two beside a dirt road in race 9" loading="lazy" data-lightbox><figcaption>A fire tower breaks in two beside a dirt road in race 9</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-27-finds" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-27-finds" aria-label="Permalink to Something to find">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-27-finds">Something to find</a></h2>
+              <p>The finds of the free ride look like the original&#x27;s. A vista point is a post with a FUEL flag that hangs rolled up until somebody comes by. The wrecks that carry a new livery had been drawn one part at a time, so in two places out of three there stood only a door. Now it is the whole car, dented.</p>
+            <figure class="entry-figure"><img src="../docs/images/vista-flag.jpg" alt="A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it" loading="lazy" data-lightbox><figcaption>A tall post with a waving red FUEL flag among ferns and yellow flowers, evening sky behind it</figcaption></figure>
+            <figure class="entry-figure"><img src="../docs/images/livery-wreck.jpg" alt="The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it" loading="lazy" data-lightbox><figcaption>The wreck of a livery: a dented grey car with a green front on a shore, a door on the ground beside it</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-27-trophies-languages-buttons" data-category="menus-controls">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span class="devlog-topic">Menus &amp; Controls</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-27-trophies-languages-buttons" aria-label="Permalink to Trophies, five languages and buttons to choose">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-27-trophies-languages-buttons">Trophies, five languages and buttons to choose</a></h2>
+              <ul><li><strong>The game&#x27;s own 45 trophies</strong> are announced when won and listed under PROFILE.</li><li><strong>Languages:</strong> the texts follow the language of the console, or the one chosen in the options.</li><li><strong>The buttons of the ride can be changed,</strong> on a page like the PC game&#x27;s &quot;Custom Config&quot;.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/trophies.jpg" alt="The trophy list: names with what each asks, one of them won and written in orange" loading="lazy" data-lightbox><figcaption>The trophy list: names with what each asks, one of them won and written in orange</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-27-films-and-package" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-27">27 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-27-films-and-package" aria-label="Permalink to The films play, and one file is enough">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-27-films-and-package">The films play, and one file is enough</a></h2>
+              <p>The intro plays at the start, and a film for every zone when you first reach its camp, straight from the files of your own copy. The shader programs now travel inside the VPK. So a console no longer spends hours compiling, and nothing of ours has to be copied by hand.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-26-unseen-work" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-26">26 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-26-unseen-work" aria-label="Permalink to Work for things nobody sees">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-26-unseen-work">Work for things nobody sees</a></h2>
+              <p>A look at more of the 72 races in the night showed that the two measured so far were not the heaviest. In race 58 only 78.5% of the pictures came on time, and drawing smaller did not help: the processor was late, not the graphics chip. Of the race&#x27;s 243 places with smoke or fire, 190 were moved in every picture, most of them too far away to be drawn. Now smoke stands still until one comes near. In the first 20 seconds of the race, 99% of the pictures were then on time.</p>
+            <p>The time saved went back into the picture: races had no grass at all until then.</p>
+            <figure class="entry-figure"><img src="../docs/images/race-forest.jpg" alt="A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees" loading="lazy" data-lightbox><figcaption>A race on a motorbike at the edge of a forest: grass around the rider, the low sun behind the trees</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-26-camps-against-pc" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-26">26 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-26-camps-against-pc" aria-label="Permalink to Three more camps held against the PC">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-26-camps-against-pc">Three more camps held against the PC</a></h2>
+              <p>Dunes, snow under a dam and a pine forest, by day and at dusk. Light and colours were close, but the smoke over the camps was thin and the red glow of the fires nearly gone. The fast way of drawing cuts everything brighter than white, and smoke in the sun is several times brighter. Its colour and density are now worked out so that the result comes near the original&#x27;s, and the low sun shines through the smoke again.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-25-procedural-music" data-category="audio-films">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-25">25 December 2026</time>
+                <span class="devlog-topic">Audio &amp; Films</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-25-procedural-music" aria-label="Permalink to Music written for this port">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-25-procedural-music">Music written for this port</a></h2>
+              <p>In free ride the same songs tend to come round again. So the port got music of its own: written as text and played by a model of a player&#x27;s hands from free recordings of real guitars, basses and drums. In &quot;Tide&quot;, slow, dark riffs come in and go out like waves and leave quiet, lonely guitars behind. The game&#x27;s original music stays the default.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-25-automatic-resolution" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-25">25 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-25-automatic-resolution" aria-label="Permalink to Drawing a little smaller when it gets heavy">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-25-automatic-resolution">Drawing a little smaller when it gets heavy</a></h2>
+              <p>When a moment is heavy, the world is drawn in fewer pixels and stretched, while menus and the race display stay sharp. That got the heavier of the two measured races over the line in Performance: 29.9 pictures a second on average, 99.5% of them on time.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-25-one-command" data-category="build-tools">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-25">25 December 2026</time>
+                <span class="devlog-topic">Build &amp; Tools</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-25-one-command" aria-label="Permalink to One command from a clone to the console">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-25-one-command">One command from a clone to the console</a></h2>
+              <p><code>./build.sh</code> builds everything from your own copy of the game: it fetches what it needs, compiles the program and prepares the files for the memory card. A run that was stopped goes on where it was.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-24-map-editor-race-start" data-category="menus-controls">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-24">24 December 2026</time>
+                <span class="devlog-topic">Menus &amp; Controls</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-24-map-editor-race-start" aria-label="Permalink to The map, the race editor and the way into a race">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-24-map-editor-race-start">The map, the race editor and the way into a race</a></h2>
+              <ul><li><strong>The map</strong> shows the zones with their camps; closed ones lie under fog.</li><li><strong>The race editor</strong> sets the points of a race on the map, checks it, saves it and lets you try it.</li><li><strong>A race begins as in the original:</strong> a flight over the grid with the helicopter, then 3, 2, 1.</li><li><strong>Profile, result and unlock pages</strong> followed the same day.</li></ul>
+            <figure class="entry-figure"><img src="../docs/images/race-editor.jpg" alt="The race editor: a map with the roads in white, the first race point and a summary" loading="lazy" data-lightbox><figcaption>The race editor: a map with the roads in white, the first race point and a summary</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-24-first-whole-races" data-category="console-speed">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-24">24 December 2026</time>
+                <span class="devlog-topic">Console &amp; Speed</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-24-first-whole-races" aria-label="Permalink to Whole races measured for the first time">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-24-first-whole-races">Whole races measured for the first time</a></h2>
+              <p>In the night whole races were measured on a PS Vita. The first held 30 pictures a second on 99.2% of its pictures, the second, heavier one on 93.6%. There were wrong guesses along the way: cheaper dust halved the number of dust pieces and gained almost nothing in the slow moments, and the system&#x27;s fourth processor core gave the game no time at all.</p>
+            <p>At night the headlights came on.</p>
+            <figure class="entry-figure"><img src="../docs/images/night.jpg" alt="The buggy&#x27;s headlights on the ground at night, lamps of a camp ahead" loading="lazy" data-lightbox><figcaption>The buggy&#x27;s headlights on the ground at night, lamps of a camp ahead</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-23-world-like-original" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-23">23 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-23-world-like-original" aria-label="Permalink to Ground, roads and rivers the original&#x27;s way">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-23-world-like-original">Ground, roads and rivers the original&#x27;s way</a></h2>
+              <p>FUEL&#x27;s world is not stored as one model: ground, roads and plants are built from maps and rules while one drives. The port&#x27;s stand-ins were thrown out, and the terrain, its materials, the roads, rivers and puddles are now built as the original builds them.</p>
+            <figure class="entry-figure"><img src="../docs/images/world-original.jpg" alt="A buggy at a camp with lorries, banners and hills, seen from behind" loading="lazy" data-lightbox><figcaption>A buggy at a camp with lorries, banners and hills, seen from behind</figcaption></figure>
+            <p>At the first camp one picture took 33 milliseconds in Performance, 63 to 76 in the middle setting and 153 to 172 in Original. For 30 pictures a second, 33 are allowed.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-22-vehicle-physics" data-category="vehicles">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-22">22 December 2026</time>
+                <span class="devlog-topic">Vehicles</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-22-vehicle-physics" aria-label="Permalink to The PC game&#x27;s own driving">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-22-vehicle-physics">The PC game&#x27;s own driving</a></h2>
+              <p>The first versions drove with simple physics of the port&#x27;s own. Now the vehicle step of the PC game is ported: the body, the tyres, the drive train, the driving aids and the contacts of the hull, with the hundreds of tuning numbers every vehicle has in the game&#x27;s files. Computer drivers and traffic got the same step the same day.</p>
+            <figure class="entry-figure"><img src="../docs/images/race.jpg" alt="A race: riders on motorbikes, a fence of tyres, floodlights and lorries" loading="lazy" data-lightbox><figcaption>A race: riders on motorbikes, a fence of tyres, floodlights and lorries</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-22-mirrored-world" data-category="world-look">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-22">22 December 2026</time>
+                <span class="devlog-topic">World &amp; Look</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-22-mirrored-world" aria-label="Permalink to A world in a mirror">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-22-mirrored-world">A world in a mirror</a></h2>
+              <p>On the morning when fixed views of the port were first compared with the PC version, a fix went in with the line &quot;Fix the mirrored world&quot;: the port had been drawing the whole world mirror-imaged. Cameras, steering, wheel sides, shadows, the display on screen and the maps all had to follow. Since that day &quot;it looks about right&quot; no longer counts; every look is held against the PC.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-22-original-menus" data-category="menus-controls">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-22">22 December 2026</time>
+                <span class="devlog-topic">Menus &amp; Controls</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-22-original-menus" aria-label="Permalink to The original&#x27;s menus">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-22-original-menus">The original&#x27;s menus</a></h2>
+              <p>The first menu had coloured bars for buttons:</p>
+            <figure class="entry-figure"><img src="../docs/images/first-menu.jpg" alt="A white screen with a car, the game&#x27;s logo and bars in yellow, blue, cyan and green" loading="lazy" data-lightbox><figcaption>A white screen with a car, the game&#x27;s logo and bars in yellow, blue, cyan and green</figcaption></figure>
+            <p>A tidier one of the port&#x27;s own followed, and it was thrown away too. FUEL describes its menu pages in one of its own files, where every picture and line of text stands, on 146 pages. The port now reads that description and draws the original&#x27;s menus.</p>
+            <figure class="entry-figure"><img src="../docs/images/camp-menu.jpg" alt="The camp menu: career, challenges, change camp and save, on an orange picture of the camp" loading="lazy" data-lightbox><figcaption>The camp menu: career, challenges, change camp and save, on an orange picture of the camp</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-21-first-drive" data-category="project">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-21">21 December 2026</time>
+                <span class="devlog-topic">Project</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-21-first-drive" aria-label="Permalink to The first drive">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-21-first-drive">The first drive</a></h2>
+              <p>In the night a vehicle drove through the world in the emulator for the first time, and in the afternoon on a real PS Vita. White ground, a patchwork road and a flat green frame as a checkpoint: placeholders everywhere, and the game&#x27;s files only half understood.</p>
+            <figure class="entry-figure"><img src="../docs/images/first-drive.jpg" alt="A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate" loading="lazy" data-lightbox><figcaption>A vehicle on a road made of dark patches, white ground to the horizon, a green frame as a gate</figcaption></figure>
+            <p>That morning the first test programs had run on the console, with the same colours to the pixel as in the emulator.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-21-shader-pack" data-category="performance">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-21">21 December 2026</time>
+                <span class="devlog-topic">Performance</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-21-shader-pack" aria-label="Permalink to Half a second instead of 168">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-21-shader-pack">Half a second instead of 168</a></h2>
+              <p>The Vita compiles a shader program in about a second, so the compiled ones are kept. Loading 1,584 of them as single files from the memory card took 168 seconds; packed into one file it takes half a second. Programs that can throw away single pixels, for leaves and fences, turned out to be slow even where they throw away nothing: variants without that were 3 to 66 times faster in a test.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-20-shader-translator" data-category="build-tools">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-20">20 December 2026</time>
+                <span class="devlog-topic">Build &amp; Tools</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-20-shader-translator" aria-label="Permalink to The game&#x27;s own shaders, translated">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-20-shader-translator">The game&#x27;s own shaders, translated</a></h2>
+              <p>FUEL brings its shaders as source text for Windows, Xbox 360 and PlayStation 3. The Vita speaks a different dialect. A translator was written first in Python and then again in C++, so that the Vita can run it itself, and the two were compared until they gave the same text for all 1,603 different programs. In the evening the first picture was drawn with the game&#x27;s own shaders, and in the night the first 3D models came from its files. Here they are on the console the next day:</p>
+            <figure class="entry-figure"><img src="../docs/images/first-model.jpg" alt="A blue motorbike and a yellow question mark on a dark blue background" loading="lazy" data-lightbox><figcaption>A blue motorbike and a yellow question mark on a dark blue background</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="log-entry devlog-entry" id="2026-12-20-first-triangle" data-category="project">
+          <div class="devlog-rail" aria-hidden="true">
+            <span class="devlog-dot"></span>
+          </div>
+          <div class="card devlog-card">
+            <header class="devlog-card-head">
+              <div class="devlog-card-meta">
+                <time datetime="2026-12-20">20 December 2026</time>
+                <span class="devlog-topic">Project</span>
+                
+              </div>
+              <a class="log-anchor" href="#2026-12-20-first-triangle" aria-label="Permalink to The first commit and the first triangle">#</a>
+            </header>
+            <div class="log-content">
+              <h2><a href="#2026-12-20-first-triangle">The first commit and the first triangle</a></h2>
+              <p>FUEL exists for Windows, the Xbox 360 and the PlayStation 3. Its source code was never released, and there is no version for the PS Vita. So a port means writing a new program that understands the game&#x27;s files and behaves like the original. It began with the question how the game&#x27;s drawing part would look on the Vita&#x27;s graphics interface.</p>
+            <p>About half an hour after the first commit the emulator showed this:</p>
+            <figure class="entry-figure"><img src="../docs/images/first-triangle.jpg" alt="A coloured triangle and two checkerboard squares on a dark background" loading="lazy" data-lightbox><figcaption>A coloured triangle and two checkerboard squares on a dark background</figcaption></figure>
+            <p>It looks like nothing, and it proves a lot: the graphics chip is set up, textures work, one picture can be drawn into another, and the Vita&#x27;s shader compiler accepts programs written for this project. The whole story, with more of the wrong turns, is told in <a href="journey.html">the journey</a>.</p>
+            </div>
+          </div>
+        </article>
         <!-- END HISTORY_POSTS -->
       </div>
 
@@ -520,10 +1052,10 @@
           <img src="../docs/images/tornado.jpg" alt="" loading="lazy">
         </div>
         <div class="devlog-origin-copy">
-          <h2>Before the Devlog: 20&ndash;28 December 2026</h2>
+          <h2>The whole story</h2>
           <p>
-            How the port went from its first triangle on PlayStation Vita hardware to streaming the mirrored open world,
-            vehicle physics, original menus, procedural music and 30&nbsp;fps racing in nine days.
+            The entries above say what happened when. The story told by subject, from the first triangle to version 1.0
+            and with the wrong turns, is on its own page.
           </p>
           <a class="btn btn-primary" href="journey.html">Read How it was made &rarr;</a>
         </div>
