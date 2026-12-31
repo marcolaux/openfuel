@@ -2753,6 +2753,28 @@ td strong {
   }
 }
 
+/* ── What people say ─────────────────────────────────────────────────────── */
+.voice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.voice blockquote {
+  margin: 0;
+}
+
+.voice blockquote p {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--heading);
+}
+
+.voice .voice-by {
+  font-size: 0.85rem;
+}
+
 /* ── Release trailer ─────────────────────────────────────────────────────── */
 .trailer-stage {
   margin-top: clamp(2rem, 4vw, 3rem);
