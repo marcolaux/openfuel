@@ -609,27 +609,10 @@ kbd {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
   color: var(--heading);
   font-weight: 580;
   font-size: 1.02rem;
   letter-spacing: -0.02em;
-}
-
-.brand-mark {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--heading);
-}
-
-.brand-mark svg {
-  width: 100%;
-  height: 100%;
 }
 
 .nav-links {
@@ -2457,13 +2440,15 @@ td strong {
   padding-bottom: clamp(1.75rem, 4vw, 3.25rem);
 }
 
-.hero-wordmark {
+.hero-logo {
   margin: 0;
-  font-size: clamp(3rem, 8.6vw, 5.8rem);
-  font-weight: 540;
-  line-height: 0.96;
-  letter-spacing: -0.042em;
-  color: var(--heading);
+  width: min(100%, 44rem);
+  line-height: 0;
+}
+
+.hero-logo img {
+  width: 100%;
+  height: auto;
 }
 
 .hero-subnote {
